@@ -131,13 +131,114 @@
     { v1: 'write', v2: 'wrote', v3: 'written', group: 'ABC', example: 'He has written three bestselling books.' }
   ];
 
+  const VERBS_STORAGE_KEY = 'ega_irregular_verbs_v1';
+
+  const COMMON_SET = new Set([
+    'be', 'become', 'begin', 'break', 'bring', 'build', 'buy', 'catch', 'choose', 'come',
+    'cost', 'cut', 'do', 'drink', 'drive', 'eat', 'fall', 'feel', 'find', 'fly',
+    'forget', 'get', 'give', 'go', 'grow', 'have', 'hear', 'hold', 'keep', 'know',
+    'leave', 'lose', 'make', 'meet', 'pay', 'put', 'read', 'run', 'say', 'see',
+    'send', 'sit', 'sleep', 'speak', 'spend', 'stand', 'take', 'teach', 'tell', 'think',
+    'understand', 'wake', 'wear', 'win', 'write'
+  ]);
+
+  let activeTab = 'ref'; // 'ref' | 'practice'
   let activeGroup = 'all';
   let searchQuery = '';
   let initialized = false;
 
+  // Standalone trainer state
+  let verbProgress = loadVerbProgress();
+  let sessionCorrect = 0;
+  let sessionAttempts = 0;
+  let currentVerb = null;
+  let currentContextData = null; // { before, after, answer }
+  let currentQuizOptions = []; // [{ label, isCorrect }]
+  let selectedQuizIdx = null;
+  let vpChecked = false;
+  let vpHintVisible = false;
+  let recentV1s = [];
+
+  function defaultVerbProgress() {
+    return {
+      mastered: {},
+      missed: {},
+      streak: 0,
+      drillMode: 'forms', // 'forms' | 'context' | 'quiz'
+      pool: 'common' // 'common' | 'all' | 'AAA' | 'ABB' | 'ABC' | 'ABA' | 'unmastered'
+    };
+  }
+
+  function loadVerbProgress() {
+    try {
+      const raw = global.localStorage.getItem(VERBS_STORAGE_KEY);
+      if (!raw) return defaultVerbProgress();
+      const parsed = JSON.parse(raw);
+      return Object.assign(defaultVerbProgress(), parsed, {
+        mastered: parsed.mastered && typeof parsed.mastered === 'object' ? parsed.mastered : {},
+        missed: parsed.missed && typeof parsed.missed === 'object' ? parsed.missed : {}
+      });
+    } catch (_) {
+      return defaultVerbProgress();
+    }
+  }
+
+  function saveVerbProgress() {
+    try {
+      global.localStorage.setItem(VERBS_STORAGE_KEY, JSON.stringify(verbProgress));
+    } catch (_) {
+      // Ignore storage errors
+    }
+  }
+
   function escapeHtml(str) {
     return global.MarkdownParser ? global.MarkdownParser.escapeHtml(str) : String(str);
   }
+
+  function normalizeForm(str) {
+    return String(str || '')
+      .trim()
+      .toLowerCase()
+      .replace(/\s+/g, ' ')
+      .replace(/\s*\/\s*/g, ' / ');
+  }
+
+  function getAcceptedForms(fieldStr) {
+    const normFull = normalizeForm(fieldStr);
+    const parts = fieldStr.split('/').map(normalizeForm).filter(Boolean);
+    const set = new Set([normFull]);
+    parts.forEach(function (p) { set.add(p); });
+    if (parts.length > 1) {
+      set.add(parts.join('/'));
+      set.add(parts.join(' '));
+      set.add(parts.slice().reverse().join(' / '));
+      set.add(parts.slice().reverse().join('/'));
+    }
+    return set;
+  }
+
+  function matchesVerbField(userInput, fieldStr) {
+    const clean = normalizeForm(userInput);
+    if (!clean) return false;
+    return getAcceptedForms(fieldStr).has(clean);
+  }
+
+  function updateMasteredBadges() {
+    const count = Object.keys(verbProgress.mastered).length;
+    const pill = document.getElementById('verbs-mastered-pill');
+    const stat = document.getElementById('vp-mastered-text');
+    const streakEl = document.getElementById('vp-streak-text');
+    const sessionEl = document.getElementById('vp-session-text');
+
+    if (pill) pill.textContent = count + '/' + VERBS.length;
+    if (stat) stat.textContent = count + ' / ' + VERBS.length;
+    if (streakEl) streakEl.textContent = String(verbProgress.streak || 0);
+    if (sessionEl) sessionEl.textContent = sessionCorrect + ' / ' + sessionAttempts;
+  }
+
+  /* ========================================================================
+     TAB 1: REFERENCE TABLE
+     ======================================================================== */
 
   function renderTable() {
     const tbody = document.getElementById('verbs-table-body');
@@ -157,7 +258,9 @@
     });
 
     if (countLabel) {
-      countLabel.textContent = filtered.length + ' of ' + VERBS.length + ' verbs — click speaker to listen';
+      countLabel.textContent = activeTab === 'ref'
+        ? (filtered.length + ' of ' + VERBS.length + ' verbs — click speaker to listen')
+        : ('Standalone Irregular Verbs Trainer — separate from grammar lessons');
     }
 
     if (!filtered.length) {
@@ -167,9 +270,13 @@
 
     const html = filtered.map(function (v) {
       const speakPhrase = v.v1 + ', ' + v.v2.split('/')[0].trim() + ', ' + v.v3.split('/')[0].trim();
+      const isMastered = Boolean(verbProgress.mastered[v.v1]);
       return (
         '<tr>' +
-          '<td class="verb-form">' + escapeHtml(v.v1) + '</td>' +
+          '<td class="verb-form">' +
+            (isMastered ? '<span class="verb-mastered-check" title="Mastered in Practice Trainer">✓</span>' : '') +
+            escapeHtml(v.v1) +
+          '</td>' +
           '<td class="verb-form verb-form-v2">' + escapeHtml(v.v2) + '</td>' +
           '<td class="verb-form verb-form-v3">' + escapeHtml(v.v3) + '</td>' +
           '<td><span class="verb-pattern-pill">' + escapeHtml(v.group) + '</span></td>' +
@@ -189,6 +296,520 @@
     tbody.innerHTML = html;
   }
 
+  /* ========================================================================
+     TAB 2: STANDALONE PRACTICE TRAINER
+     ======================================================================== */
+
+  function getFilteredPool() {
+    const p = verbProgress.pool || 'common';
+    let list = VERBS;
+    if (p === 'common') {
+      list = VERBS.filter(function (v) { return COMMON_SET.has(v.v1); });
+    } else if (p === 'unmastered') {
+      list = VERBS.filter(function (v) { return !verbProgress.mastered[v.v1]; });
+    } else if (p === 'AAA' || p === 'ABB' || p === 'ABC' || p === 'ABA') {
+      list = VERBS.filter(function (v) { return v.group === p; });
+    }
+    return list;
+  }
+
+  function buildContextBlank(verb) {
+    const candidates = []
+      .concat(verb.v3.split('/').map(function (s) { return s.trim(); }))
+      .concat(verb.v2.split('/').map(function (s) { return s.trim(); }))
+      .filter(Boolean);
+
+    // Sort longest first so e.g. 'forgotten' matches before 'forgot'
+    candidates.sort(function (a, b) { return b.length - a.length; });
+
+    for (let i = 0; i < candidates.length; i += 1) {
+      const form = candidates[i];
+      const escaped = form.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+      const regex = new RegExp('\\b(' + escaped + ')\\b', 'i');
+      const m = verb.example.match(regex);
+      if (m && typeof m.index === 'number') {
+        const matched = m[1];
+        const before = verb.example.slice(0, m.index);
+        const after = verb.example.slice(m.index + matched.length);
+        // Determine whether the matched form is V2 or V3 (or both)
+        const v2Set = getAcceptedForms(verb.v2);
+        const v3Set = getAcceptedForms(verb.v3);
+        const lower = matched.toLowerCase();
+        const formRole = v2Set.has(lower) && v3Set.has(lower)
+          ? 'V2 / V3'
+          : (v3Set.has(lower) ? 'Past Participle (V3)' : 'Past Simple (V2)');
+        return { before: before, after: after, answer: matched, formRole: formRole };
+      }
+    }
+    return null;
+  }
+
+  function makeRegularTrap(v1) {
+    if (v1.endsWith('e')) return v1 + 'd';
+    if (/[^aeiou]y$/.test(v1)) return v1.slice(0, -1) + 'ied';
+    return v1 + 'ed';
+  }
+
+  function buildQuizOptions(verb) {
+    const correctLabel = verb.v2 + '  —  ' + verb.v3;
+    const seen = new Set([correctLabel.toLowerCase()]);
+    const distractors = [];
+
+    function tryAdd(v2, v3) {
+      const label = v2 + '  —  ' + v3;
+      const key = label.toLowerCase();
+      if (!seen.has(key)) {
+        seen.add(key);
+        distractors.push({ label: label, isCorrect: false });
+      }
+    }
+
+    const reg = makeRegularTrap(verb.v1);
+    const v2Primary = verb.v2.split('/')[0].trim();
+    const v3Primary = verb.v3.split('/')[0].trim();
+
+    // Realistic grammar traps
+    tryAdd(reg, reg);
+    if (v2Primary !== v3Primary) {
+      tryAdd(v2Primary, v2Primary);
+      tryAdd(v3Primary, v3Primary);
+      tryAdd(v3Primary, v2Primary);
+    } else {
+      tryAdd(verb.v1, v2Primary);
+      tryAdd(v2Primary, v2Primary + 'en');
+      tryAdd(reg, v2Primary);
+    }
+    tryAdd(verb.v1, verb.v1);
+
+    // Pick 3 distractors
+    const picked = distractors.slice(0, 3);
+    const all = [{ label: correctLabel, isCorrect: true }].concat(picked);
+    all.sort(function () { return Math.random() - 0.5; });
+    return all;
+  }
+
+  function pickNextVerb() {
+    let pool = getFilteredPool();
+    if (verbProgress.drillMode === 'context') {
+      const contextReady = pool.filter(function (v) { return Boolean(buildContextBlank(v)); });
+      if (contextReady.length) pool = contextReady;
+    }
+
+    if (!pool.length) {
+      currentVerb = null;
+      renderPracticeEmpty();
+      return;
+    }
+
+    // Prefer unmastered or missed verbs slightly, avoiding immediate repeats
+    let candidates = pool.filter(function (v) {
+      return recentV1s.indexOf(v.v1) === -1;
+    });
+    if (!candidates.length) {
+      recentV1s = [];
+      candidates = pool;
+    }
+
+    const missedPool = candidates.filter(function (v) { return Boolean(verbProgress.missed[v.v1]); });
+    const source = (missedPool.length && Math.random() < 0.45) ? missedPool : candidates;
+    const chosen = source[Math.floor(Math.random() * source.length)];
+
+    currentVerb = chosen;
+    recentV1s.push(chosen.v1);
+    if (recentV1s.length > Math.min(12, Math.floor(pool.length / 2))) {
+      recentV1s.shift();
+    }
+
+    currentContextData = verbProgress.drillMode === 'context' ? buildContextBlank(chosen) : null;
+    currentQuizOptions = verbProgress.drillMode === 'quiz' ? buildQuizOptions(chosen) : [];
+    selectedQuizIdx = null;
+    vpChecked = false;
+    vpHintVisible = false;
+
+    renderPracticeCard();
+  }
+
+  function renderPracticeEmpty() {
+    const stage = document.getElementById('verbs-practice-stage');
+    if (!stage) return;
+    stage.innerHTML =
+      '<div class="summary-card">' +
+        '<div class="summary-header">' +
+          '<div class="summary-badge-icon">✓</div>' +
+          '<div>' +
+            '<h2>All Verbs Mastered in This Pool!</h2>' +
+            '<p>Switch to <strong>All 122</strong> to keep practicing or reset your irregular verbs progress.</p>' +
+          '</div>' +
+        '</div>' +
+      '</div>';
+    updatePracticeActionBar();
+  }
+
+  function renderPracticeCard() {
+    const stage = document.getElementById('verbs-practice-stage');
+    if (!stage || !currentVerb) return;
+
+    const v = currentVerb;
+    const drill = verbProgress.drillMode || 'forms';
+    const isMastered = Boolean(verbProgress.mastered[v.v1]);
+
+    let bodyHtml = '';
+
+    if (drill === 'forms') {
+      bodyHtml =
+        '<div class="vp-top-row">' +
+          '<div class="vp-v1-wrap">' +
+            '<span class="vp-v1-label">Base Verb (V1)</span>' +
+            '<span class="vp-v1-word">' + escapeHtml(v.v1) + '</span>' +
+          '</div>' +
+          '<div style="display:flex;align-items:center;gap:8px;">' +
+            (isMastered ? '<span class="lesson-badge">Mastered ✓</span>' : '') +
+            '<span class="verb-pattern-pill" title="Conjugation pattern">' + escapeHtml(v.group) + '</span>' +
+          '</div>' +
+        '</div>' +
+        '<div class="vp-inputs-grid">' +
+          '<div class="vp-input-group">' +
+            '<label for="vp-input-v2">Past Simple (V2)</label>' +
+            '<input type="text" id="vp-input-v2" class="full-text-input" placeholder="e.g. ' + (v.v1 === 'write' ? 'wrote' : 'type V2…') + '" autocomplete="off" spellcheck="false">' +
+          '</div>' +
+          '<div class="vp-input-group">' +
+            '<label for="vp-input-v3">Past Participle (V3)</label>' +
+            '<input type="text" id="vp-input-v3" class="full-text-input" placeholder="e.g. ' + (v.v1 === 'write' ? 'written' : 'type V3…') + '" autocomplete="off" spellcheck="false">' +
+          '</div>' +
+        '</div>';
+    } else if (drill === 'context' && currentContextData) {
+      bodyHtml =
+        '<div class="vp-top-row">' +
+          '<span class="vp-v1-label">Complete the sentence with the correct irregular form</span>' +
+          '<span class="verb-pattern-pill">' + escapeHtml(currentContextData.formRole) + '</span>' +
+        '</div>' +
+        '<div class="vp-context-sentence">' +
+          escapeHtml(currentContextData.before) +
+          '<input type="text" id="vp-input-ctx" class="inline-blank-input" placeholder="…" autocomplete="off" spellcheck="false">' +
+          '<span class="vp-context-cue">(' + escapeHtml(v.v1) + ')</span>' +
+          escapeHtml(currentContextData.after) +
+        '</div>';
+    } else {
+      bodyHtml =
+        '<div class="vp-top-row">' +
+          '<div class="vp-v1-wrap">' +
+            '<span class="vp-v1-label">Choose V2 — V3 for</span>' +
+            '<span class="vp-v1-word">' + escapeHtml(v.v1) + '</span>' +
+          '</div>' +
+          '<span class="verb-pattern-pill">' + escapeHtml(v.group) + '</span>' +
+        '</div>' +
+        '<div class="vp-quiz-grid" id="vp-quiz-grid">' +
+          currentQuizOptions.map(function (opt, idx) {
+            return (
+              '<button type="button" class="vp-quiz-option" data-quiz-idx="' + idx + '">' +
+                '<span class="mc-key">' + (idx + 1) + '</span>' +
+                '<span>' + escapeHtml(opt.label) + '</span>' +
+              '</button>'
+            );
+          }).join('') +
+        '</div>';
+    }
+
+    stage.innerHTML =
+      '<div class="vp-card">' +
+        '<div class="vp-prompt-box">' + bodyHtml + '</div>' +
+        '<div id="vp-hint-slot" hidden></div>' +
+        '<div id="vp-feedback-slot" hidden></div>' +
+      '</div>';
+
+    // Wire inputs & quiz clicks
+    if (drill === 'forms') {
+      const i2 = document.getElementById('vp-input-v2');
+      const i3 = document.getElementById('vp-input-v3');
+      [i2, i3].forEach(function (inp) {
+        if (!inp) return;
+        inp.addEventListener('input', function () {
+          inp.classList.remove('input-correct', 'input-wrong');
+          if (vpChecked) {
+            vpChecked = false;
+            updatePracticeActionBar();
+          }
+        });
+      });
+      if (i2) setTimeout(function () { i2.focus(); }, 20);
+    } else if (drill === 'context') {
+      const ctxInp = document.getElementById('vp-input-ctx');
+      if (ctxInp) {
+        ctxInp.addEventListener('input', function () {
+          ctxInp.classList.remove('input-correct', 'input-wrong');
+          if (vpChecked) {
+            vpChecked = false;
+            updatePracticeActionBar();
+          }
+        });
+        setTimeout(function () { ctxInp.focus(); }, 20);
+      }
+    } else if (drill === 'quiz') {
+      const grid = document.getElementById('vp-quiz-grid');
+      if (grid) {
+        grid.addEventListener('click', function (e) {
+          const btn = e.target.closest('.vp-quiz-option');
+          if (!btn || vpChecked) return;
+          selectedQuizIdx = Number(btn.getAttribute('data-quiz-idx'));
+          grid.querySelectorAll('.vp-quiz-option').forEach(function (b, idx) {
+            b.classList.toggle('selected', idx === selectedQuizIdx);
+          });
+        });
+      }
+    }
+
+    updateMasteredBadges();
+    updatePracticeActionBar();
+  }
+
+  function updatePracticeActionBar() {
+    const primaryBtn = document.getElementById('vp-primary-btn');
+    const hintBtn = document.getElementById('vp-hint-btn');
+    const showBtn = document.getElementById('vp-show-btn');
+    const skipBtn = document.getElementById('vp-skip-btn');
+    const shortcutHint = document.getElementById('vp-shortcut-hint');
+
+    const disabled = !currentVerb;
+    if (hintBtn) hintBtn.disabled = disabled || vpHintVisible || vpChecked;
+    if (showBtn) showBtn.disabled = disabled || vpChecked;
+
+    if (primaryBtn) {
+      primaryBtn.disabled = disabled;
+      if (vpChecked) {
+        primaryBtn.classList.add('is-next-mode');
+        primaryBtn.innerHTML =
+          '<span>Next Verb</span>' +
+          '<svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
+            '<path d="M3.5 8h9M9 4.5L12.5 8 9 11.5"/>' +
+          '</svg>';
+      } else {
+        primaryBtn.classList.remove('is-next-mode');
+        primaryBtn.innerHTML =
+          '<svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
+            '<path d="M3 8.5l3.3 3.3L13 4.8"/>' +
+          '</svg>' +
+          '<span>Check Answer</span>';
+      }
+    }
+
+    if (skipBtn) skipBtn.hidden = vpChecked || disabled;
+    if (shortcutHint) {
+      shortcutHint.textContent = vpChecked ? 'Enter for next verb' : 'Enter to check';
+    }
+  }
+
+  function renderPracticeFeedback(kind) {
+    const slot = document.getElementById('vp-feedback-slot');
+    if (!slot || !currentVerb) return;
+
+    const v = currentVerb;
+    const speakPhrase = v.v1 + ', ' + v.v2.split('/')[0].trim() + ', ' + v.v3.split('/')[0].trim() + '. ' + v.example;
+    const statusLabel = kind === 'correct'
+      ? '✓ Correct! Verb mastered.'
+      : kind === 'revealed'
+        ? 'Answer Revealed'
+        : '✕ Not quite right — review the forms below.';
+
+    slot.hidden = false;
+    slot.innerHTML =
+      '<div class="feedback-banner ' + kind + '">' +
+        '<div class="feedback-top">' +
+          '<span class="feedback-status">' + escapeHtml(statusLabel) + '</span>' +
+          '<button type="button" class="btn-audio" id="vp-listen-btn" title="Listen to verb forms and example">' +
+            '<svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">' +
+              '<path d="M2.5 6v4h2.8l3.7 3V3L5.3 6H2.5z"/>' +
+              '<path d="M11.5 5.3a3.8 3.8 0 0 1 0 5.4"/>' +
+            '</svg>' +
+            '<span>Listen</span>' +
+          '</button>' +
+        '</div>' +
+        '<div class="vp-forms-recap">' +
+          '<span class="vp-form-chip">V1: <strong>' + escapeHtml(v.v1) + '</strong></span>' +
+          '<span class="vp-form-chip v2">V2: <strong>' + escapeHtml(v.v2) + '</strong></span>' +
+          '<span class="vp-form-chip v3">V3: <strong>' + escapeHtml(v.v3) + '</strong></span>' +
+        '</div>' +
+        '<p class="feedback-explanation">Example: <em>' + escapeHtml(v.example) + '</em></p>' +
+      '</div>';
+
+    const listenBtn = document.getElementById('vp-listen-btn');
+    if (listenBtn) {
+      listenBtn.addEventListener('click', function () {
+        if (global.SpeechManager) global.SpeechManager.speak(speakPhrase, listenBtn);
+      });
+    }
+  }
+
+  function handlePracticeCheck() {
+    if (!currentVerb) return;
+    const v = currentVerb;
+    const drill = verbProgress.drillMode || 'forms';
+    let isCorrect = false;
+
+    if (drill === 'forms') {
+      const i2 = document.getElementById('vp-input-v2');
+      const i3 = document.getElementById('vp-input-v3');
+      if (!i2 || !i3) return;
+      if (!i2.value.trim() && !i3.value.trim()) {
+        i2.focus();
+        return;
+      }
+      const ok2 = matchesVerbField(i2.value, v.v2);
+      const ok3 = matchesVerbField(i3.value, v.v3);
+      i2.classList.add(ok2 ? 'input-correct' : 'input-wrong');
+      i3.classList.add(ok3 ? 'input-correct' : 'input-wrong');
+      isCorrect = ok2 && ok3;
+    } else if (drill === 'context' && currentContextData) {
+      const ctxInp = document.getElementById('vp-input-ctx');
+      if (!ctxInp) return;
+      if (!ctxInp.value.trim()) {
+        ctxInp.focus();
+        return;
+      }
+      isCorrect = normalizeForm(ctxInp.value) === normalizeForm(currentContextData.answer) ||
+        (currentContextData.formRole.indexOf('V2') !== -1 && matchesVerbField(ctxInp.value, v.v2)) ||
+        (currentContextData.formRole.indexOf('V3') !== -1 && matchesVerbField(ctxInp.value, v.v3));
+      ctxInp.classList.add(isCorrect ? 'input-correct' : 'input-wrong');
+    } else if (drill === 'quiz') {
+      if (selectedQuizIdx === null) return;
+      const grid = document.getElementById('vp-quiz-grid');
+      const chosen = currentQuizOptions[selectedQuizIdx];
+      isCorrect = Boolean(chosen && chosen.isCorrect);
+      if (grid) {
+        grid.querySelectorAll('.vp-quiz-option').forEach(function (btn, idx) {
+          const opt = currentQuizOptions[idx];
+          btn.classList.remove('selected');
+          if (opt && opt.isCorrect) btn.classList.add('correct');
+          else if (idx === selectedQuizIdx) btn.classList.add('wrong');
+        });
+      }
+    }
+
+    vpChecked = true;
+    sessionAttempts += 1;
+
+    if (isCorrect) {
+      sessionCorrect += 1;
+      verbProgress.streak = (verbProgress.streak || 0) + 1;
+      verbProgress.mastered[v.v1] = Date.now();
+      delete verbProgress.missed[v.v1];
+    } else {
+      verbProgress.streak = 0;
+      verbProgress.missed[v.v1] = (verbProgress.missed[v.v1] || 0) + 1;
+    }
+
+    saveVerbProgress();
+    updateMasteredBadges();
+    renderPracticeFeedback(isCorrect ? 'correct' : 'wrong');
+    updatePracticeActionBar();
+  }
+
+  function handlePracticeHint() {
+    if (!currentVerb || vpHintVisible) return;
+    const slot = document.getElementById('vp-hint-slot');
+    if (!slot) return;
+    const v = currentVerb;
+    vpHintVisible = true;
+    slot.hidden = false;
+
+    const patternNote = v.group === 'AAA'
+      ? 'Pattern AAA: all three forms are identical!'
+      : v.group === 'ABB'
+        ? 'Pattern ABB: V2 and V3 are identical.'
+        : v.group === 'ABA'
+          ? 'Pattern ABA: V3 returns to the base form (V1).'
+          : 'Pattern ABC: all three forms are different.';
+
+    const v2First = v.v2.split('/')[0].trim();
+    const v3First = v.v3.split('/')[0].trim();
+    const startsHint = 'Starts with: V2 → "' + v2First.slice(0, 2) + '…", V3 → "' + v3First.slice(0, 2) + '…"';
+
+    slot.innerHTML =
+      '<div class="hint-box">' +
+        '<span class="hint-box-label">Hint:</span>' +
+        '<span>' + escapeHtml(patternNote + ' ' + startsHint) + '</span>' +
+      '</div>';
+    updatePracticeActionBar();
+  }
+
+  function handlePracticeShowAnswer() {
+    if (!currentVerb) return;
+    const v = currentVerb;
+    const drill = verbProgress.drillMode || 'forms';
+
+    if (drill === 'forms') {
+      const i2 = document.getElementById('vp-input-v2');
+      const i3 = document.getElementById('vp-input-v3');
+      if (i2) { i2.value = v.v2.split('/')[0].trim(); i2.classList.add('input-correct'); }
+      if (i3) { i3.value = v.v3.split('/')[0].trim(); i3.classList.add('input-correct'); }
+    } else if (drill === 'context' && currentContextData) {
+      const ctxInp = document.getElementById('vp-input-ctx');
+      if (ctxInp) { ctxInp.value = currentContextData.answer; ctxInp.classList.add('input-correct'); }
+    } else if (drill === 'quiz') {
+      const grid = document.getElementById('vp-quiz-grid');
+      if (grid) {
+        grid.querySelectorAll('.vp-quiz-option').forEach(function (btn, idx) {
+          btn.classList.remove('selected');
+          if (currentQuizOptions[idx] && currentQuizOptions[idx].isCorrect) {
+            btn.classList.add('correct');
+          }
+        });
+      }
+    }
+
+    vpChecked = true;
+    verbProgress.streak = 0;
+    verbProgress.missed[v.v1] = (verbProgress.missed[v.v1] || 0) + 1;
+    saveVerbProgress();
+    updateMasteredBadges();
+    renderPracticeFeedback('revealed');
+    updatePracticeActionBar();
+  }
+
+  function switchTab(tab) {
+    activeTab = tab === 'practice' ? 'practice' : 'ref';
+    const refTab = document.getElementById('verbs-tab-ref');
+    const pracTab = document.getElementById('verbs-tab-practice');
+    const refPanel = document.getElementById('verbs-panel-ref');
+    const pracPanel = document.getElementById('verbs-panel-practice');
+
+    if (refTab) {
+      refTab.classList.toggle('active', activeTab === 'ref');
+      refTab.setAttribute('aria-selected', String(activeTab === 'ref'));
+    }
+    if (pracTab) {
+      pracTab.classList.toggle('active', activeTab === 'practice');
+      pracTab.setAttribute('aria-selected', String(activeTab === 'practice'));
+    }
+    if (refPanel) refPanel.hidden = activeTab !== 'ref';
+    if (pracPanel) pracPanel.hidden = activeTab !== 'practice';
+
+    updateMasteredBadges();
+    if (activeTab === 'ref') {
+      renderTable();
+      const input = document.getElementById('verbs-search-input');
+      if (input) setTimeout(function () { input.focus(); }, 25);
+    } else {
+      syncPracticeChips();
+      if (!currentVerb) pickNextVerb();
+      else renderPracticeCard();
+    }
+  }
+
+  function syncPracticeChips() {
+    const drillWrap = document.getElementById('verbs-drill-modes');
+    if (drillWrap) {
+      drillWrap.querySelectorAll('.filter-chip').forEach(function (c) {
+        c.classList.toggle('active', c.getAttribute('data-drill') === verbProgress.drillMode);
+      });
+    }
+    const poolWrap = document.getElementById('verbs-practice-pool');
+    if (poolWrap) {
+      poolWrap.querySelectorAll('.filter-chip').forEach(function (c) {
+        c.classList.toggle('active', c.getAttribute('data-pool') === verbProgress.pool);
+      });
+    }
+  }
+
   function syncAccentLabels() {
     const label = global.SpeechManager ? global.SpeechManager.getAccentLabel() : 'US';
     const modalLabel = document.getElementById('verbs-accent-label');
@@ -197,17 +818,14 @@
     if (mainLabel) mainLabel.textContent = label;
   }
 
-  function open() {
+  function open(initialTab) {
     init();
     const modal = document.getElementById('irregular-verbs-modal');
     if (!modal) return;
     modal.hidden = false;
     syncAccentLabels();
-    renderTable();
-    const input = document.getElementById('verbs-search-input');
-    if (input) {
-      setTimeout(function () { input.focus(); }, 30);
-    }
+    updateMasteredBadges();
+    switchTab(initialTab || activeTab || 'ref');
   }
 
   function close() {
@@ -232,15 +850,28 @@
     const tbody = document.getElementById('verbs-table-body');
     const accentBtn = document.getElementById('verbs-accent-toggle');
 
-    if (closeBtn) {
-      closeBtn.addEventListener('click', close);
-    }
+    const refTab = document.getElementById('verbs-tab-ref');
+    const pracTab = document.getElementById('verbs-tab-practice');
+    const jumpPracticeBtn = document.getElementById('verbs-jump-practice-btn');
+    const drillWrap = document.getElementById('verbs-drill-modes');
+    const poolWrap = document.getElementById('verbs-practice-pool');
+    const vpPrimaryBtn = document.getElementById('vp-primary-btn');
+    const vpHintBtn = document.getElementById('vp-hint-btn');
+    const vpShowBtn = document.getElementById('vp-show-btn');
+    const vpSkipBtn = document.getElementById('vp-skip-btn');
+    const vpResetBtn = document.getElementById('vp-reset-progress-btn');
+
+    if (closeBtn) closeBtn.addEventListener('click', close);
 
     if (modal) {
       modal.addEventListener('click', function (e) {
         if (e.target === modal) close();
       });
     }
+
+    if (refTab) refTab.addEventListener('click', function () { switchTab('ref'); });
+    if (pracTab) pracTab.addEventListener('click', function () { switchTab('practice'); });
+    if (jumpPracticeBtn) jumpPracticeBtn.addEventListener('click', function () { switchTab('practice'); });
 
     if (searchInput) {
       searchInput.addEventListener('input', function () {
@@ -280,6 +911,87 @@
         }
       });
     }
+
+    if (drillWrap) {
+      drillWrap.addEventListener('click', function (e) {
+        const chip = e.target.closest('.filter-chip');
+        if (!chip) return;
+        verbProgress.drillMode = chip.getAttribute('data-drill') || 'forms';
+        saveVerbProgress();
+        syncPracticeChips();
+        pickNextVerb();
+      });
+    }
+
+    if (poolWrap) {
+      poolWrap.addEventListener('click', function (e) {
+        const chip = e.target.closest('.filter-chip');
+        if (!chip) return;
+        verbProgress.pool = chip.getAttribute('data-pool') || 'common';
+        recentV1s = [];
+        saveVerbProgress();
+        syncPracticeChips();
+        pickNextVerb();
+      });
+    }
+
+    if (vpPrimaryBtn) {
+      vpPrimaryBtn.addEventListener('click', function () {
+        if (vpChecked) pickNextVerb();
+        else handlePracticeCheck();
+      });
+    }
+    if (vpHintBtn) vpHintBtn.addEventListener('click', handlePracticeHint);
+    if (vpShowBtn) vpShowBtn.addEventListener('click', handlePracticeShowAnswer);
+    if (vpSkipBtn) vpSkipBtn.addEventListener('click', pickNextVerb);
+
+    if (vpResetBtn) {
+      vpResetBtn.addEventListener('click', function () {
+        const ok = global.confirm('Reset your Irregular Verbs mastery and streak? Grammar lessons progress will not be affected.');
+        if (!ok) return;
+        const prevDrill = verbProgress.drillMode;
+        const prevPool = verbProgress.pool;
+        verbProgress = defaultVerbProgress();
+        verbProgress.drillMode = prevDrill;
+        verbProgress.pool = prevPool;
+        sessionCorrect = 0;
+        sessionAttempts = 0;
+        recentV1s = [];
+        saveVerbProgress();
+        updateMasteredBadges();
+        pickNextVerb();
+      });
+    }
+
+    // Keyboard shortcuts inside Practice Trainer (Enter to check / next, 1-4 in Quick Quiz)
+    document.addEventListener('keydown', function (e) {
+      if (!isOpen() || activeTab !== 'practice' || !currentVerb) return;
+
+      if (e.key === 'Enter') {
+        const tag = document.activeElement ? document.activeElement.tagName : '';
+        if (tag === 'BUTTON' && !document.activeElement.classList.contains('vp-quiz-option')) return;
+        e.preventDefault();
+        if (vpChecked) pickNextVerb();
+        else handlePracticeCheck();
+        return;
+      }
+
+      if (verbProgress.drillMode === 'quiz' && !vpChecked && /^[1-4]$/.test(e.key)) {
+        const idx = Number(e.key) - 1;
+        if (idx < currentQuizOptions.length) {
+          e.preventDefault();
+          selectedQuizIdx = idx;
+          const grid = document.getElementById('vp-quiz-grid');
+          if (grid) {
+            grid.querySelectorAll('.vp-quiz-option').forEach(function (b, i) {
+              b.classList.toggle('selected', i === selectedQuizIdx);
+            });
+          }
+        }
+      }
+    });
+
+    updateMasteredBadges();
   }
 
   global.IrregularVerbs = {

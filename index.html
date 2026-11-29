@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="English Grammar Academy — Interactive dark-themed English grammar trainer with live theory, 6 exercise types, mixed exams, mistake review, and audio pronunciation.">
+  <meta name="description" content="English Grammar Academy — Interactive dark-themed English grammar trainer with live theory, 6 exercise types, mixed exams, mistake review, irregular verbs trainer, and audio pronunciation.">
   <title>English Grammar Academy — Interactive Grammar Trainer</title>
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%231b1b1d'/%3E%3Cpath d='M16 4L5 8.5v7.2c0 6.4 4.7 12.3 11 13.8 6.3-1.5 11-7.4 11-13.8V8.5L16 4z' fill='%2351b848'/%3E%3Cpath d='M10.5 12.2c1.9-.6 3.8-.3 5.5.8 1.7-1.1 3.6-1.4 5.5-.8v7.6c-1.8-.5-3.7-.2-5.5.9-1.8-1.1-3.7-1.4-5.5-.9v-7.6z' fill='%231b1b1d'/%3E%3C/svg%3E">
   <link rel="stylesheet" href="./css/styles.css">
@@ -49,7 +49,7 @@
           </div>
         </div>
 
-        <span class="step-pill" id="step-pill" title="Current lesson position">1 / 18</span>
+        <span class="step-pill" id="step-pill" title="Current lesson position">1 / 23</span>
 
         <button type="button" class="nav-arrow-btn" id="next-lesson-btn" title="Next lesson" aria-label="Next lesson">
           <svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -60,6 +60,37 @@
     </div>
 
     <div class="topbar-right">
+      <!-- TASKS DROPDOWN (Moved to Top Menu) -->
+      <div class="tasks-dropdown-wrap" id="tasks-dropdown-wrap">
+        <button type="button" class="topbar-btn topbar-tasks-btn" id="tasks-selector-btn" aria-haspopup="true" aria-expanded="false" title="View tasks checklist for current session">
+          <svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M2.5 4.2l1.4 1.4 2.4-2.6"/>
+            <path d="M8.5 4.5h5"/>
+            <path d="M2.5 8.5l1.4 1.4 2.4-2.6"/>
+            <path d="M8.5 8.8h5"/>
+            <path d="M2.5 12.8h3.8"/>
+            <path d="M8.5 12.8h5"/>
+          </svg>
+          <span class="topbar-btn-label">Tasks</span>
+          <span class="tasks-pill-count" id="topbar-tasks-count">0/0</span>
+          <svg class="chevron-icon" viewBox="0 0 16 16" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M4 6l4 4 4-4"/>
+          </svg>
+        </button>
+
+        <div class="tasks-dropdown-menu" id="tasks-dropdown-menu" role="menu" hidden>
+          <div class="dropdown-header tasks-dd-header">
+            <span class="dropdown-header-title" id="tasks-header-title">Tasks (completed 0 of 0)</span>
+            <div class="tasks-progress-track" aria-hidden="true">
+              <div class="tasks-progress-fill" id="tasks-progress-fill" style="width: 0%"></div>
+            </div>
+          </div>
+          <div class="tasks-dropdown-body">
+            <ul class="tasks-list" id="tasks-list"></ul>
+          </div>
+        </div>
+      </div>
+
       <button type="button" class="topbar-btn" id="mixed-exam-btn" title="Start a 15-question randomized Mixed Exam across all lessons">
         <svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <path d="M2 4h3l2 4 2-4h5"/>
@@ -80,7 +111,7 @@
         <span class="badge-count" id="mistakes-count-badge" hidden>0</span>
       </button>
 
-      <button type="button" class="topbar-btn" id="irregular-verbs-btn" title="Searchable table of 122 essential irregular verbs with audio">
+      <button type="button" class="topbar-btn" id="irregular-verbs-btn" title="Irregular Verbs Reference & Standalone Practice Trainer">
         <svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <path d="M2.5 3.5h11v9h-11z"/>
           <path d="M2.5 6.5h11M6.2 6.5v6M9.8 6.5v6"/>
@@ -98,7 +129,7 @@
     </div>
   </header>
 
-  <!-- MAIN SPLIT-SCREEN WORKSPACE -->
+  <!-- MAIN SPLIT-SCREEN WORKSPACE (with HTML Academy-style left framing) -->
   <main class="workspace" id="workspace">
     <!-- LEFT VERTICAL RAIL ("Theory" tab like HTML Academy's "Теория") -->
     <aside class="theory-rail" aria-label="Theory panel toggle">
@@ -136,7 +167,7 @@
     <!-- VERTICAL DRAG SPLITTER -->
     <div class="splitter" id="pane-splitter" role="separator" aria-orientation="vertical" aria-label="Resize theory and practice panels" tabindex="0"></div>
 
-    <!-- RIGHT PANEL: PRACTICE STAGE + ACTION BAR + BOTTOM TASKS DRAWER -->
+    <!-- RIGHT PANEL: PRACTICE STAGE + ACTION BAR -->
     <section class="practice-pane" id="practice-pane" aria-label="Interactive Grammar Practice">
       <!-- PRACTICE SUB-BAR -->
       <div class="practice-subbar">
@@ -164,7 +195,7 @@
         <div class="loading-state">Loading exercises…</div>
       </div>
 
-      <!-- BOTTOM ACTION BAR -->
+      <!-- BOTTOM ACTION BAR (Check morphs into Next Task in-place!) -->
       <div class="action-bar" id="action-bar">
         <div class="action-bar-left">
           <button type="button" class="btn btn-primary" id="btn-check">
@@ -184,43 +215,36 @@
         </div>
         <div class="action-bar-right">
           <span class="shortcut-hint" id="shortcut-hint">Enter to check</span>
-          <button type="button" class="btn btn-next" id="btn-next">
-            <span>Next Task</span>
-            <svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <button type="button" class="btn btn-ghost btn-skip" id="btn-next" title="Skip to next task">
+            <span>Skip</span>
+            <svg viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <path d="M3.5 8h9M9 4.5L12.5 8 9 11.5"/>
             </svg>
           </button>
         </div>
       </div>
-
-      <!-- BOTTOM COLLAPSIBLE TASKS DRAWER (HTML Academy style: "Tasks (completed X of Y)") -->
-      <div class="tasks-drawer" id="tasks-drawer">
-        <button type="button" class="tasks-drawer-header" id="tasks-drawer-toggle" aria-expanded="true">
-          <div class="tasks-header-left">
-            <svg class="tasks-chevron" viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <path d="M4 6l4 4 4-4"/>
-            </svg>
-            <span class="tasks-header-title" id="tasks-header-title">Tasks (completed 0 of 0)</span>
-          </div>
-          <div class="tasks-progress-track" aria-hidden="true">
-            <div class="tasks-progress-fill" id="tasks-progress-fill" style="width: 0%"></div>
-          </div>
-        </button>
-        <div class="tasks-drawer-body" id="tasks-drawer-body">
-          <ul class="tasks-list" id="tasks-list"></ul>
-        </div>
-      </div>
     </section>
   </main>
 
-  <!-- IRREGULAR VERBS MODAL -->
+  <!-- IRREGULAR VERBS MODAL (Reference Table + Standalone Practice Trainer) -->
   <div class="modal-overlay" id="irregular-verbs-modal" role="dialog" aria-modal="true" aria-labelledby="verbs-modal-title" hidden>
     <div class="modal-dialog verbs-modal-dialog">
       <div class="modal-header">
         <div class="modal-title-group">
-          <h2 id="verbs-modal-title">Irregular Verbs Reference</h2>
-          <span class="modal-subtitle" id="verbs-count-label">122 essential verbs — click speaker to listen</span>
+          <h2 id="verbs-modal-title">Irregular Verbs</h2>
+          <span class="modal-subtitle" id="verbs-count-label">122 essential verbs — reference &amp; standalone trainer</span>
         </div>
+
+        <div class="verbs-mode-tabs" role="tablist" aria-label="Irregular verbs views">
+          <button type="button" class="verbs-tab-btn active" id="verbs-tab-ref" role="tab" aria-selected="true">
+            <span>Reference (122)</span>
+          </button>
+          <button type="button" class="verbs-tab-btn" id="verbs-tab-practice" role="tab" aria-selected="false">
+            <span>Practice Trainer</span>
+            <span class="verbs-tab-badge" id="verbs-mastered-pill">0/122</span>
+          </button>
+        </div>
+
         <div class="modal-header-actions">
           <button type="button" class="accent-toggle-btn" id="verbs-accent-toggle" title="Switch US / UK pronunciation">
             <svg viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -237,37 +261,97 @@
         </div>
       </div>
 
-      <div class="verbs-toolbar">
-        <div class="search-input-wrap">
-          <svg class="search-icon" viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
-            <circle cx="7" cy="7" r="4.5"/>
-            <path d="M10.5 10.5L14 14"/>
-          </svg>
-          <input type="search" id="verbs-search-input" class="verbs-search-input" placeholder="Search any form (e.g. go, went, gone, bought, written)…" autocomplete="off">
+      <!-- TAB 1: REFERENCE TABLE -->
+      <div class="verbs-panel" id="verbs-panel-ref">
+        <div class="verbs-toolbar">
+          <div class="search-input-wrap">
+            <svg class="search-icon" viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+              <circle cx="7" cy="7" r="4.5"/>
+              <path d="M10.5 10.5L14 14"/>
+            </svg>
+            <input type="search" id="verbs-search-input" class="verbs-search-input" placeholder="Search any form (e.g. go, went, gone, bought, written)…" autocomplete="off">
+          </div>
+          <div class="verbs-filter-chips" id="verbs-filter-chips">
+            <button type="button" class="filter-chip active" data-group="all">All</button>
+            <button type="button" class="filter-chip" data-group="AAA" title="All three forms identical (cut–cut–cut)">AAA</button>
+            <button type="button" class="filter-chip" data-group="ABB" title="V2 and V3 identical (buy–bought–bought)">ABB</button>
+            <button type="button" class="filter-chip" data-group="ABC" title="All three forms different (go–went–gone)">ABC</button>
+            <button type="button" class="filter-chip" data-group="ABA" title="V1 and V3 identical (come–came–come)">ABA</button>
+          </div>
+          <button type="button" class="btn btn-primary verbs-start-practice-cta" id="verbs-jump-practice-btn">
+            <span>Practice →</span>
+          </button>
         </div>
-        <div class="verbs-filter-chips" id="verbs-filter-chips">
-          <button type="button" class="filter-chip active" data-group="all">All</button>
-          <button type="button" class="filter-chip" data-group="AAA" title="All three forms identical (cut–cut–cut)">AAA</button>
-          <button type="button" class="filter-chip" data-group="ABB" title="V2 and V3 identical (buy–bought–bought)">ABB</button>
-          <button type="button" class="filter-chip" data-group="ABC" title="All three forms different (go–went–gone)">ABC</button>
-          <button type="button" class="filter-chip" data-group="ABA" title="V1 and V3 identical (come–came–come)">ABA</button>
+
+        <div class="verbs-table-wrap">
+          <table class="verbs-table">
+            <thead>
+              <tr>
+                <th>Base (V1)</th>
+                <th>Past Simple (V2)</th>
+                <th>Past Participle (V3)</th>
+                <th>Pattern</th>
+                <th>Example</th>
+                <th class="col-audio">Audio</th>
+              </tr>
+            </thead>
+            <tbody id="verbs-table-body"></tbody>
+          </table>
         </div>
       </div>
 
-      <div class="verbs-table-wrap">
-        <table class="verbs-table">
-          <thead>
-            <tr>
-              <th>Base (V1)</th>
-              <th>Past Simple (V2)</th>
-              <th>Past Participle (V3)</th>
-              <th>Pattern</th>
-              <th>Example</th>
-              <th class="col-audio">Audio</th>
-            </tr>
-          </thead>
-          <tbody id="verbs-table-body"></tbody>
-        </table>
+      <!-- TAB 2: STANDALONE PRACTICE TRAINER -->
+      <div class="verbs-panel verbs-practice-panel" id="verbs-panel-practice" hidden>
+        <div class="verbs-practice-controls">
+          <div class="verbs-control-group">
+            <span class="verbs-control-label">Drill Mode</span>
+            <div class="verbs-filter-chips" id="verbs-drill-modes">
+              <button type="button" class="filter-chip active" data-drill="forms">Type V2 &amp; V3</button>
+              <button type="button" class="filter-chip" data-drill="context">In Context</button>
+              <button type="button" class="filter-chip" data-drill="quiz">Quick Quiz</button>
+            </div>
+          </div>
+          <div class="verbs-control-group">
+            <span class="verbs-control-label">Verb Pool</span>
+            <div class="verbs-filter-chips" id="verbs-practice-pool">
+              <button type="button" class="filter-chip active" data-pool="common">Top 40</button>
+              <button type="button" class="filter-chip" data-pool="all">All 122</button>
+              <button type="button" class="filter-chip" data-pool="AAA">AAA</button>
+              <button type="button" class="filter-chip" data-pool="ABB">ABB</button>
+              <button type="button" class="filter-chip" data-pool="ABC">ABC</button>
+              <button type="button" class="filter-chip" data-pool="ABA">ABA</button>
+              <button type="button" class="filter-chip" data-pool="unmastered">To Learn</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="verbs-practice-statsbar">
+          <div class="verbs-stats-left">
+            <span class="verbs-stat-pill">Mastered: <strong id="vp-mastered-text">0 / 122</strong></span>
+            <span class="verbs-stat-pill">Streak: <strong id="vp-streak-text">0</strong></span>
+            <span class="verbs-stat-pill">Session: <strong id="vp-session-text">0 / 0</strong></span>
+          </div>
+          <button type="button" class="dropdown-reset-btn verbs-reset-btn" id="vp-reset-progress-btn">Reset Verbs Progress</button>
+        </div>
+
+        <div class="verbs-practice-stage" id="verbs-practice-stage"></div>
+
+        <div class="verbs-practice-actionbar">
+          <div class="action-bar-left">
+            <button type="button" class="btn btn-primary" id="vp-primary-btn">
+              <svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M3 8.5l3.3 3.3L13 4.8"/>
+              </svg>
+              <span>Check Answer</span>
+            </button>
+            <button type="button" class="btn btn-secondary" id="vp-hint-btn">Hint</button>
+            <button type="button" class="btn btn-secondary" id="vp-show-btn">Show Answer</button>
+          </div>
+          <div class="action-bar-right">
+            <span class="shortcut-hint" id="vp-shortcut-hint">Enter to check</span>
+            <button type="button" class="btn btn-ghost btn-skip" id="vp-skip-btn">Skip →</button>
+          </div>
+        </div>
       </div>
     </div>
   </div>

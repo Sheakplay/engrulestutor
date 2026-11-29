@@ -129,7 +129,7 @@ input:focus-visible,
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 0 12px;
+  padding: 0 14px 0 18px;
   gap: 10px;
   position: relative;
   z-index: 40;
@@ -498,7 +498,7 @@ input:focus-visible,
 }
 
 /* ==========================================================================
-   MAIN SPLIT-SCREEN WORKSPACE
+   MAIN SPLIT-SCREEN WORKSPACE (with HTML Academy-style left gutter/margin)
    ========================================================================== */
 .workspace {
   height: calc(100vh - var(--topbar-h));
@@ -506,19 +506,21 @@ input:focus-visible,
   flex-direction: row;
   position: relative;
   overflow: hidden;
-  background: var(--bg-app);
+  background: #131315;
+  padding-left: 14px;
 }
 
 /* Left Vertical Theory Rail (HTML Academy's "Теория" tab) */
 .theory-rail {
-  width: var(--rail-w);
+  width: 40px;
   flex-shrink: 0;
   background: var(--bg-rail);
+  border-left: 1px solid var(--border);
   border-right: 1px solid var(--border);
   display: flex;
   flex-direction: column;
   align-items: center;
-  padding-top: 8px;
+  padding-top: 10px;
   z-index: 25;
 }
 
@@ -573,7 +575,7 @@ input:focus-visible,
   align-items: center;
   justify-content: space-between;
   gap: 10px;
-  padding: 10px 16px;
+  padding: 11px 18px 11px 26px;
   background: var(--bg-panel-alt);
   border-bottom: 1px solid var(--border);
   flex-shrink: 0;
@@ -644,7 +646,7 @@ input:focus-visible,
 .theory-body {
   flex: 1;
   overflow-y: auto;
-  padding: 20px 24px 36px;
+  padding: 24px 26px 42px 30px;
   color: var(--text-primary);
   font-size: 14px;
   line-height: 1.68;
@@ -2363,6 +2365,12 @@ input:focus-visible,
 }
 
 @media (max-width: 600px) {
+  .workspace {
+    padding-left: 0;
+  }
+  .topbar {
+    padding: 0 10px;
+  }
   .step-pill {
     display: none;
   }
@@ -2373,13 +2381,405 @@ input:focus-visible,
     max-width: 155px;
     padding: 0 7px;
   }
-  .tasks-drawer-body {
-    height: 145px;
-  }
   .verbs-table thead th:nth-child(4),
   .verbs-table tbody td:nth-child(4),
   .verbs-table thead th:nth-child(5),
   .verbs-table tbody td:nth-child(5) {
     display: none;
+  }
+}
+
+/* ==========================================================================
+   TOPBAR TASKS DROPDOWN (Moved from bottom drawer to top menu)
+   ========================================================================== */
+.tasks-dropdown-wrap {
+  position: relative;
+}
+
+.topbar-tasks-btn {
+  gap: 6px;
+}
+.topbar-tasks-btn[aria-expanded="true"] {
+  background: var(--bg-surface-hover);
+  border-color: var(--green-border);
+  color: var(--text-bright);
+}
+.topbar-tasks-btn[aria-expanded="true"] .chevron-icon {
+  transform: rotate(180deg);
+}
+
+.tasks-pill-count {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--green);
+  background: var(--green-bg);
+  border: 1px solid var(--green-border);
+  padding: 1px 6px;
+  border-radius: 999px;
+}
+
+.tasks-dropdown-menu {
+  position: absolute;
+  top: calc(100% + 6px);
+  right: 0;
+  width: 440px;
+  max-width: calc(100vw - 24px);
+  max-height: 72vh;
+  background: #202024;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-dropdown);
+  display: flex;
+  flex-direction: column;
+  z-index: 105;
+  overflow: hidden;
+}
+
+.tasks-dd-header {
+  gap: 12px;
+}
+
+.tasks-dropdown-body {
+  overflow-y: auto;
+  max-height: 58vh;
+  background: #1b1b1e;
+}
+
+/* Action Bar: In-place Check -> Next & subtle Skip */
+.btn-skip {
+  height: 32px;
+  padding: 0 12px;
+  font-size: 12.5px;
+  color: var(--text-muted);
+}
+.btn-skip:hover:not(:disabled) {
+  color: var(--text-bright);
+}
+
+.btn-primary.is-next-mode {
+  background: var(--green);
+  color: #0d190c;
+  border-color: var(--green-dark);
+  box-shadow: 0 0 0 2px rgba(81, 184, 72, 0.22);
+}
+
+/* ==========================================================================
+   IRREGULAR VERBS MODAL: TABS & STANDALONE PRACTICE TRAINER
+   ========================================================================== */
+.verbs-modal-dialog {
+  max-width: 940px;
+  height: min(86vh, 760px);
+}
+
+.verbs-mode-tabs {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  background: var(--bg-app);
+  padding: 4px;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+}
+
+.verbs-tab-btn {
+  height: 30px;
+  padding: 0 12px;
+  border: none;
+  border-radius: 7px;
+  background: transparent;
+  color: var(--text-secondary);
+  font-size: 12.5px;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  transition: background 0.14s, color 0.14s;
+}
+.verbs-tab-btn:hover {
+  color: var(--text-bright);
+}
+.verbs-tab-btn.active {
+  background: var(--bg-surface-hover);
+  color: var(--text-bright);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.35);
+}
+
+.verbs-tab-badge {
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  font-weight: 700;
+  padding: 1px 6px;
+  border-radius: 999px;
+  background: var(--green-bg);
+  color: var(--green);
+  border: 1px solid var(--green-border);
+}
+
+.verbs-panel {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.verbs-start-practice-cta {
+  height: 34px;
+  padding: 0 14px;
+  font-size: 12.5px;
+  flex-shrink: 0;
+}
+
+.verb-mastered-check {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: var(--green-bg);
+  color: var(--green);
+  font-size: 10px;
+  font-weight: 700;
+  margin-right: 6px;
+  vertical-align: middle;
+}
+
+/* Practice Controls & Stats Bar */
+.verbs-practice-controls {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  flex-wrap: wrap;
+  padding: 12px 18px;
+  background: var(--bg-panel-alt);
+  border-bottom: 1px solid var(--border);
+  flex-shrink: 0;
+}
+
+.verbs-control-group {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.verbs-control-label {
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--text-muted);
+}
+
+.verbs-practice-statsbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  padding: 8px 18px;
+  background: #1a1a1d;
+  border-bottom: 1px solid var(--border-subtle);
+  flex-shrink: 0;
+}
+
+.verbs-stats-left {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+.verbs-stat-pill {
+  font-size: 12px;
+  color: var(--text-secondary);
+}
+.verbs-stat-pill strong {
+  font-family: var(--font-mono);
+  color: var(--green);
+  margin-left: 3px;
+}
+
+.verbs-reset-btn {
+  width: auto;
+  padding: 4px 10px;
+  font-size: 11.5px;
+}
+
+.verbs-practice-stage {
+  flex: 1;
+  overflow-y: auto;
+  padding: 24px 26px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.vp-card {
+  width: 100%;
+  max-width: 660px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.vp-prompt-box {
+  background: var(--bg-panel);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 22px 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.vp-top-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.vp-v1-wrap {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.vp-v1-label {
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--text-muted);
+}
+
+.vp-v1-word {
+  font-family: var(--font-mono);
+  font-size: 28px;
+  font-weight: 700;
+  color: var(--text-bright);
+  letter-spacing: -0.02em;
+}
+
+.vp-inputs-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+}
+
+.vp-input-group {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.vp-input-group label {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text-secondary);
+}
+
+.vp-context-sentence {
+  font-size: 18px;
+  line-height: 1.75;
+  color: var(--text-bright);
+  background: var(--bg-input);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 16px 18px;
+}
+
+.vp-context-cue {
+  display: inline-block;
+  margin-left: 4px;
+  font-family: var(--font-mono);
+  font-size: 14px;
+  color: var(--amber);
+}
+
+.vp-quiz-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.vp-quiz-option {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 14px;
+  background: var(--bg-input);
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius-md);
+  color: var(--text-primary);
+  font-family: var(--font-mono);
+  font-size: 14.5px;
+  font-weight: 600;
+  text-align: left;
+  transition: border-color 0.14s, background 0.14s;
+}
+.vp-quiz-option:hover {
+  background: var(--bg-surface);
+  border-color: var(--border-strong);
+}
+.vp-quiz-option.selected {
+  background: var(--amber-bg);
+  border-color: var(--amber);
+  color: var(--text-bright);
+}
+.vp-quiz-option.correct {
+  background: var(--green-bg);
+  border-color: var(--green);
+  color: #a6f29f;
+}
+.vp-quiz-option.wrong {
+  background: var(--red-bg);
+  border-color: var(--red);
+  color: #ffb0b0;
+}
+
+.vp-forms-recap {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  font-family: var(--font-mono);
+  font-size: 14px;
+}
+
+.vp-form-chip {
+  padding: 3px 9px;
+  border-radius: 7px;
+  background: rgba(0, 0, 0, 0.3);
+  border: 1px solid var(--border);
+}
+.vp-form-chip.v2 { color: var(--amber-soft); }
+.vp-form-chip.v3 { color: var(--teal); }
+
+.verbs-practice-actionbar {
+  padding: 12px 18px;
+  background: var(--bg-rail);
+  border-top: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-shrink: 0;
+  flex-wrap: wrap;
+}
+
+@media (max-width: 720px) {
+  .vp-inputs-grid,
+  .vp-quiz-grid {
+    grid-template-columns: 1fr;
+  }
+  .modal-header {
+    flex-wrap: wrap;
   }
 }

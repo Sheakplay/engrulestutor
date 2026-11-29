@@ -38,10 +38,11 @@
       completed: {},
       mistakes: {},
       lastLessonId: null,
+      lastTaskIndex: 0,
+      lastLessonTasks: {},
       streak: 0,
       bestStreak: 0,
       theoryOpen: true,
-      tasksOpen: true,
       theoryWidthPct: 42
     };
   }
@@ -53,7 +54,8 @@
       const parsed = JSON.parse(raw);
       return Object.assign(defaultProgress(), parsed, {
         completed: parsed.completed && typeof parsed.completed === 'object' ? parsed.completed : {},
-        mistakes: parsed.mistakes && typeof parsed.mistakes === 'object' ? parsed.mistakes : {}
+        mistakes: parsed.mistakes && typeof parsed.mistakes === 'object' ? parsed.mistakes : {},
+        lastLessonTasks: parsed.lastLessonTasks && typeof parsed.lastLessonTasks === 'object' ? parsed.lastLessonTasks : {}
       });
     } catch (_) {
       return defaultProgress();
@@ -156,8 +158,6 @@
     const splitter = document.getElementById('pane-splitter');
     const railBtn = document.getElementById('theory-rail-btn');
     const backdrop = document.getElementById('theory-backdrop');
-    const tasksDrawer = document.getElementById('tasks-drawer');
-    const tasksToggle = document.getElementById('tasks-drawer-toggle');
 
     const open = isMobileViewport() ? false : Boolean(progress.theoryOpen);
     setTheoryOpen(open, false);
@@ -176,10 +176,6 @@
     if (backdrop) {
       backdrop.hidden = true;
     }
-
-    const tasksOpen = Boolean(progress.tasksOpen);
-    if (tasksDrawer) tasksDrawer.classList.toggle('collapsed', !tasksOpen);
-    if (tasksToggle) tasksToggle.setAttribute('aria-expanded', String(tasksOpen));
   }
 
   function setTheoryOpen(open, persist) {
@@ -421,17 +417,42 @@
     if (btn) btn.setAttribute('aria-expanded', 'false');
   }
 
+  function closeTasksDropdown() {
+    const menu = document.getElementById('tasks-dropdown-menu');
+    const btn = document.getElementById('tasks-selector-btn');
+    if (menu) menu.hidden = true;
+    if (btn) btn.setAttribute('aria-expanded', 'false');
+  }
+
   function toggleLessonDropdown() {
     const menu = document.getElementById('lesson-dropdown-menu');
     const btn = document.getElementById('lesson-selector-btn');
     if (!menu || !btn) return;
     const willOpen = menu.hidden;
     if (willOpen) {
+      closeTasksDropdown();
       renderLessonDropdown();
       menu.hidden = false;
       btn.setAttribute('aria-expanded', 'true');
     } else {
       closeLessonDropdown();
+    }
+  }
+
+  function toggleTasksDropdown() {
+    const menu = document.getElementById('tasks-dropdown-menu');
+    const btn = document.getElementById('tasks-selector-btn');
+    if (!menu || !btn) return;
+    const willOpen = menu.hidden;
+    if (willOpen) {
+      closeLessonDropdown();
+      renderPracticeChrome();
+      menu.hidden = false;
+      btn.setAttribute('aria-expanded', 'true');
+      const activeRow = menu.querySelector('.task-row.active');
+      if (activeRow) activeRow.scrollIntoView({ block: 'nearest' });
+    } else {
+      closeTasksDropdown();
     }
   }
 
@@ -497,7 +518,7 @@
      SESSION MANAGEMENT: LESSON / MIXED EXAM / MISTAKES REVIEW
      ======================================================================== */
 
-  async function openLesson(lessonId, startAtFirstUnsolved) {
+  async function openLesson(lessonId, startMode) {
     const meta = getLessonMeta(lessonId);
     if (!meta) return;
 
@@ -507,6 +528,7 @@
     saveProgress();
 
     closeLessonDropdown();
+    closeTasksDropdown();
     updateTopbarLessonInfo();
     updateGlobalStatsUI();
 
@@ -541,11 +563,21 @@
       });
 
       let startIdx = 0;
-      if (startAtFirstUnsolved) {
-        const firstPending = sessionItems.findIndex(function (it) {
-          return !progress.completed[it.exercise.id];
-        });
-        startIdx = firstPending !== -1 ? firstPending : 0;
+      const savedIdx = progress.lastLessonTasks && typeof progress.lastLessonTasks[meta.id] === 'number'
+        ? progress.lastLessonTasks[meta.id]
+        : (progress.lastLessonId === meta.id && typeof progress.lastTaskIndex === 'number' ? progress.lastTaskIndex : null);
+
+      if (startMode === 'exact' && savedIdx !== null && savedIdx >= 0 && savedIdx < sessionItems.length) {
+        startIdx = savedIdx;
+      } else if (startMode === true) {
+        if (savedIdx !== null && savedIdx >= 0 && savedIdx < sessionItems.length) {
+          startIdx = savedIdx;
+        } else {
+          const firstPending = sessionItems.findIndex(function (it) {
+            return !progress.completed[it.exercise.id];
+          });
+          startIdx = firstPending !== -1 ? firstPending : 0;
+        }
       }
 
       sessionIndex = startIdx;
@@ -741,7 +773,11 @@
         : 'READY';
     }
 
-    // Tasks Drawer header ("Tasks (completed X of Y)")
+    // Topbar Tasks dropdown pill & header ("Tasks (completed X of Y)")
+    const topbarTasksCount = document.getElementById('topbar-tasks-count');
+    if (topbarTasksCount) {
+      topbarTasksCount.textContent = solvedCount + '/' + total;
+    }
     if (tasksTitle) {
       tasksTitle.textContent = 'Tasks (completed ' + solvedCount + ' of ' + total + ')';
     }
@@ -807,35 +843,56 @@
     const isLast = sessionIndex >= sessionItems.length - 1;
     const item = sessionItems[sessionIndex];
 
+    let nextLabel = 'Next Task';
+    if (isLast && mode === 'exam') {
+      nextLabel = 'View Exam Results';
+    } else if (isLast && mode === 'mistakes') {
+      nextLabel = 'Finish Review';
+    } else if (isLast && mode === 'lesson') {
+      nextLabel = 'Lesson Summary';
+    }
+
     if (btnHint) {
-      btnHint.disabled = !item || !item.exercise.hint || sessionMeta.hintVisible;
+      btnHint.disabled = !item || !item.exercise.hint || sessionMeta.hintVisible || sessionMeta.checked;
+    }
+
+    if (btnShow) {
+      btnShow.disabled = sessionMeta.checked;
+    }
+
+    if (btnCheck) {
+      btnCheck.disabled = false;
+      if (sessionMeta.checked) {
+        btnCheck.classList.add('is-next-mode');
+        btnCheck.innerHTML =
+          '<span>' + escapeHtml(nextLabel) + '</span>' +
+          '<svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
+            '<path d="M3.5 8h9M9 4.5L12.5 8 9 11.5"/>' +
+          '</svg>';
+      } else {
+        btnCheck.classList.remove('is-next-mode');
+        btnCheck.innerHTML =
+          '<svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
+            '<path d="M3 8.5l3.3 3.3L13 4.8"/>' +
+          '</svg>' +
+          '<span>Check Answer</span>';
+      }
     }
 
     if (btnNext) {
+      btnNext.hidden = sessionMeta.checked;
       const nextSpan = btnNext.querySelector('span');
       if (nextSpan) {
-        if (isLast && mode === 'exam') {
-          nextSpan.textContent = 'View Exam Results';
-        } else if (isLast && mode === 'mistakes') {
-          nextSpan.textContent = 'Finish Review';
-        } else if (isLast && mode === 'lesson') {
-          nextSpan.textContent = 'Lesson Summary';
-        } else {
-          nextSpan.textContent = 'Next Task';
-        }
+        nextSpan.textContent = isLast ? nextLabel : 'Skip';
       }
-      const isDone = sessionMeta.checked && (sessionStatus[sessionIndex] === 'solved' || sessionMeta.revealed);
-      btnNext.classList.toggle('highlighted', isDone);
     }
 
     if (shortcutHint) {
-      shortcutHint.textContent = (sessionMeta.checked && (sessionStatus[sessionIndex] === 'solved' || sessionMeta.revealed))
+      shortcutHint.textContent = sessionMeta.checked
         ? 'Enter for next task'
         : 'Enter to check';
     }
 
-    if (btnCheck) btnCheck.disabled = false;
-    if (btnShow) btnShow.disabled = false;
     if (btnReset) btnReset.disabled = false;
   }
 
@@ -902,6 +959,17 @@
     sessionMeta.revealed = false;
     sessionMeta.hadWrongAttempt = false;
     sessionMeta.showingSummary = false;
+
+    // Persist exact open task so page reload returns to this exact exercise
+    if (mode === 'lesson' && currentLessonId) {
+      progress.lastLessonId = currentLessonId;
+      progress.lastTaskIndex = sessionIndex;
+      if (!progress.lastLessonTasks || typeof progress.lastLessonTasks !== 'object') {
+        progress.lastLessonTasks = {};
+      }
+      progress.lastLessonTasks[currentLessonId] = sessionIndex;
+      saveProgress();
+    }
 
     // Update Theory panel depending on mode
     if (mode === 'exam') {
@@ -1001,7 +1069,8 @@
         ? 'Answer Revealed'
         : '✕ Not quite right. Check the rule below.';
 
-    const showCorrectLine = kind !== 'correct' && correctDisplay;
+    const showAnswerLine = Boolean(correctDisplay);
+    const answerLabel = kind === 'correct' ? 'Answer: ' : 'Correct answer: ';
 
     slot.hidden = false;
     slot.innerHTML =
@@ -1018,8 +1087,8 @@
               '</button>'
             : '') +
         '</div>' +
-        (showCorrectLine
-          ? '<div class="feedback-correct-answer">Correct answer: <strong>' + escapeHtml(correctDisplay) + '</strong></div>'
+        (showAnswerLine
+          ? '<div class="feedback-correct-answer">' + answerLabel + '<strong>' + escapeHtml(correctDisplay) + '</strong></div>'
           : '') +
         (ex.explanation
           ? '<p class="feedback-explanation">' + escapeHtml(ex.explanation) + '</p>'
@@ -1430,25 +1499,45 @@
       });
     }
 
-    // Close dropdown on outside click
+    // Close dropdowns on outside click
     document.addEventListener('click', function (e) {
-      const wrap = document.getElementById('lesson-dropdown-wrap');
-      if (wrap && !wrap.contains(e.target)) {
+      const lessonWrap = document.getElementById('lesson-dropdown-wrap');
+      if (lessonWrap && !lessonWrap.contains(e.target)) {
         closeLessonDropdown();
+      }
+      const tasksWrap = document.getElementById('tasks-dropdown-wrap');
+      if (tasksWrap && !tasksWrap.contains(e.target)) {
+        closeTasksDropdown();
       }
     });
 
+    // Topbar Tasks dropdown toggle
+    const tasksSelectorBtn = document.getElementById('tasks-selector-btn');
+    if (tasksSelectorBtn) {
+      tasksSelectorBtn.addEventListener('click', function (e) {
+        e.stopPropagation();
+        toggleTasksDropdown();
+      });
+    }
+
     // Topbar right buttons
     const examBtn = document.getElementById('mixed-exam-btn');
-    if (examBtn) examBtn.addEventListener('click', startMixedExam);
+    if (examBtn) examBtn.addEventListener('click', function () {
+      closeTasksDropdown();
+      startMixedExam();
+    });
 
     const mistakesBtn = document.getElementById('mistakes-btn');
-    if (mistakesBtn) mistakesBtn.addEventListener('click', startMistakesReview);
+    if (mistakesBtn) mistakesBtn.addEventListener('click', function () {
+      closeTasksDropdown();
+      startMistakesReview();
+    });
 
     const verbsBtn = document.getElementById('irregular-verbs-btn');
     if (verbsBtn) {
       verbsBtn.addEventListener('click', function () {
         closeLessonDropdown();
+        closeTasksDropdown();
         if (global.IrregularVerbs) global.IrregularVerbs.open();
       });
     }
@@ -1514,19 +1603,8 @@
       tasksList.addEventListener('click', function (e) {
         const row = e.target.closest('.task-row');
         if (!row) return;
+        closeTasksDropdown();
         jumpToTask(Number(row.getAttribute('data-task-idx')));
-      });
-    }
-
-    // Tasks Drawer collapse toggle
-    const tasksToggle = document.getElementById('tasks-drawer-toggle');
-    const tasksDrawer = document.getElementById('tasks-drawer');
-    if (tasksToggle && tasksDrawer) {
-      tasksToggle.addEventListener('click', function () {
-        const collapsed = tasksDrawer.classList.toggle('collapsed');
-        tasksToggle.setAttribute('aria-expanded', String(!collapsed));
-        progress.tasksOpen = !collapsed;
-        saveProgress();
       });
     }
 
@@ -1537,7 +1615,15 @@
     const btnReset = document.getElementById('btn-reset');
     const btnNext = document.getElementById('btn-next');
 
-    if (btnCheck) btnCheck.addEventListener('click', handleCheckAnswer);
+    if (btnCheck) {
+      btnCheck.addEventListener('click', function () {
+        if (sessionMeta.checked) {
+          handleNextTask();
+        } else {
+          handleCheckAnswer();
+        }
+      });
+    }
     if (btnHint) btnHint.addEventListener('click', handleShowHint);
     if (btnShow) btnShow.addEventListener('click', handleShowAnswer);
     if (btnReset) btnReset.addEventListener('click', handleResetExercise);
@@ -1545,13 +1631,14 @@
 
     // Keyboard shortcuts
     document.addEventListener('keydown', function (e) {
-      // Escape closes modal or dropdown
+      // Escape closes modal or dropdowns
       if (e.key === 'Escape') {
         if (global.IrregularVerbs && global.IrregularVerbs.isOpen()) {
           global.IrregularVerbs.close();
           return;
         }
         closeLessonDropdown();
+        closeTasksDropdown();
         if (isMobileViewport()) {
           setTheoryOpen(false, false);
         }
@@ -1567,15 +1654,14 @@
       const item = sessionItems[sessionIndex];
       const widgetEl = document.getElementById('active-widget-box');
 
-      // Enter checks answer (or advances if already solved/revealed)
+      // Enter checks answer (or advances directly to next task if already checked!)
       if (e.key === 'Enter') {
-        // Ignore if focused on a specific button other than input/body
+        // Ignore if focused on a specific button other than input/body/mc option
         if (activeTag === 'BUTTON' && !document.activeElement.classList.contains('mc-option-btn')) {
           return;
         }
         e.preventDefault();
-        const isSolvedOrRevealed = sessionMeta.checked && (sessionStatus[sessionIndex] === 'solved' || sessionMeta.revealed);
-        if (isSolvedOrRevealed) {
+        if (sessionMeta.checked) {
           handleNextTask();
         } else {
           handleCheckAnswer();
@@ -1652,7 +1738,7 @@
         ? progress.lastLessonId
         : flatLessons[0].id;
 
-      await openLesson(initialLesson, true);
+      await openLesson(initialLesson, 'exact');
 
       // Lazily preload all remaining exercise files in background so global progress counts & dropdown are 100% accurate
       loadAllExerciseFiles().then(function () {
