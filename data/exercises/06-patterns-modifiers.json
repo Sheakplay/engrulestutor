@@ -1,0 +1,1091 @@
+{
+  "19-prepositions-of-time": [
+    {
+      "id": "pt-1",
+      "type": "multiple-choice",
+      "taskTitle": "Deadlines: 'by' vs. 'until'",
+      "instruction": "Choose the correct preposition of time to complete the sentence.",
+      "prompt": "Please submit your expense receipts ___ Friday afternoon so accounting can process them.",
+      "options": [
+        "until",
+        "by",
+        "during",
+        "for"
+      ],
+      "correctIndex": 1,
+      "hint": "Does submitting receipts happen continuously up to Friday, or is Friday afternoon a deadline ('not later than')?",
+      "explanation": "Use 'by' for a deadline meaning 'at or before / not later than'. Submitting receipts is a single completion event that must happen on or before Friday afternoon, not a continuous activity ('until').",
+      "audioText": "Please submit your expense receipts by Friday afternoon so accounting can process them."
+    },
+    {
+      "id": "pt-2",
+      "type": "multiple-choice",
+      "taskTitle": "Within a Named Event: 'during' vs. 'while' & 'for'",
+      "instruction": "Choose the correct word to complete the sentence.",
+      "prompt": "Several passengers fell asleep ___ the overnight flight to Reykjavik.",
+      "options": [
+        "while",
+        "for",
+        "during",
+        "until"
+      ],
+      "correctIndex": 2,
+      "hint": "Look at what follows the blank: 'the overnight flight' is a noun phrase, not a clause or a measured number of hours.",
+      "explanation": "Use 'during' before a noun representing a period or event ('during the overnight flight'). 'While' requires a clause (subject + verb) or -ing form, and 'for' is used with a measured duration like 'for five hours'.",
+      "audioText": "Several passengers fell asleep during the overnight flight to Reykjavik."
+    },
+    {
+      "id": "pt-3",
+      "type": "fill-blank",
+      "taskTitle": "Continuous State Up to a Limit",
+      "instruction": "Fill in the blank with 'by' or 'until'.",
+      "prompt": "The campus library stays open ___ 11 p.m. during exam week.",
+      "answers": [
+        "until",
+        "till"
+      ],
+      "hint": "Does the library remain open continuously up to 11 p.m., or does it open once before 11 p.m.?",
+      "explanation": "Use 'until' (or informal 'till') to show that a state or activity continues up to a specific point in time and then stops. Staying open is continuous up to 11 p.m.",
+      "audioText": "The campus library stays open until 11 p.m. during exam week."
+    },
+    {
+      "id": "pt-4",
+      "type": "fill-blank",
+      "taskTitle": "Not Later Than (Deadline)",
+      "instruction": "Fill in the blank with 'by' or 'until'.",
+      "prompt": "You need to reply to the invitation ___ Tuesday at the latest.",
+      "answers": [
+        "by"
+      ],
+      "hint": "The phrase 'at the latest' signals a deadline ('not later than Tuesday').",
+      "explanation": "Use 'by' for deadlines ('not later than'). Replying is a single completed action that must happen on or before Tuesday.",
+      "audioText": "You need to reply to the invitation by Tuesday at the latest."
+    },
+    {
+      "id": "pt-5",
+      "type": "fill-blank",
+      "taskTitle": "Measuring Duration",
+      "instruction": "Fill in the blank with 'for' or 'during'.",
+      "prompt": "My aunt worked as a marine biologist in Norway ___ six years.",
+      "answers": [
+        "for"
+      ],
+      "hint": "'Six years' answers the question 'How long?'",
+      "explanation": "Use 'for' with a measured length of time ('for six years', 'for ten minutes'). Never use 'during' before a counted duration.",
+      "audioText": "My aunt worked as a marine biologist in Norway for six years."
+    },
+    {
+      "id": "pt-6",
+      "type": "word-builder",
+      "taskTitle": "Build a Sentence: Setting a Deadline",
+      "instruction": "Arrange the tiles in the correct order to form a natural English sentence.",
+      "prompt": "Form a sentence about a noon deadline using 'by'.",
+      "tiles": [
+        "finish",
+        "by",
+        "All",
+        "draft",
+        "must",
+        "members",
+        "noon.",
+        "the",
+        "team"
+      ],
+      "answers": [
+        "All team members must finish the draft by noon."
+      ],
+      "hint": "Start with 'All team members' and place the deadline phrase 'by noon.' at the end.",
+      "explanation": "'Finish the draft by noon' uses 'by' to mean not later than 12:00 p.m., which fits the completion verb 'finish'.",
+      "audioText": "All team members must finish the draft by noon."
+    },
+    {
+      "id": "pt-7",
+      "type": "word-builder",
+      "taskTitle": "Build a Sentence: 'on' and 'at' Together",
+      "instruction": "Arrange the tiles in the correct order to form a natural English sentence.",
+      "prompt": "Form a sentence giving a ferry's departure day and exact time.",
+      "tiles": [
+        "morning",
+        "departs",
+        "at",
+        "The",
+        "eight.",
+        "on",
+        "ferry",
+        "Saturday"
+      ],
+      "answers": [
+        "The ferry departs on Saturday morning at eight."
+      ],
+      "hint": "Use 'on' before a specific day + part of day ('on Saturday morning') and 'at' before the clock time.",
+      "explanation": "Specific days and day parts take 'on' ('on Saturday morning'), while exact clock times take 'at' ('at eight').",
+      "audioText": "The ferry departs on Saturday morning at eight."
+    },
+    {
+      "id": "pt-8",
+      "type": "fix-mistake",
+      "taskTitle": "Deadline vs. Continuation Trap",
+      "instruction": "Spot the grammar mistake and type the corrected word/phrase or full sentence.",
+      "sentence": "Could you send me the revised slides until 5 p.m.?",
+      "mistakePart": "until 5 p.m.",
+      "correction": "by 5 p.m.",
+      "answers": [
+        "by 5 p.m.",
+        "by",
+        "Could you send me the revised slides by 5 p.m.?"
+      ],
+      "hint": "Sending slides is a single action that must happen at or before 5 p.m.",
+      "explanation": "Use 'by 5 p.m.' (= not later than 5 p.m.) for a deadline. 'Until 5 p.m.' would wrongly imply continuously sending slides up to 5 p.m.",
+      "audioText": "Could you send me the revised slides by 5 p.m.?"
+    },
+    {
+      "id": "pt-9",
+      "type": "fix-mistake",
+      "taskTitle": "Duration Trap: 'during' vs. 'for'",
+      "instruction": "Spot the grammar mistake and type the corrected word/phrase or full sentence.",
+      "sentence": "We stayed at my grandparents' cottage during two weeks last August.",
+      "mistakePart": "during two weeks",
+      "correction": "for two weeks",
+      "answers": [
+        "for two weeks",
+        "for",
+        "We stayed at my grandparents' cottage for two weeks last August."
+      ],
+      "hint": "'Two weeks' is a measured length of time, not a named event.",
+      "explanation": "Use 'for' before a duration of time ('for two weeks'). Use 'during' only before a named period or event (e.g., 'during the summer').",
+      "audioText": "We stayed at my grandparents' cottage for two weeks last August."
+    },
+    {
+      "id": "pt-10",
+      "type": "transform",
+      "taskTitle": "Expressing 'Not Later Than' with 'by'",
+      "instruction": "Rewrite the sentence as requested.",
+      "sourceSentence": "You must return these library books no later than Monday.",
+      "targetInstruction": "Rewrite the sentence using 'by' instead of 'no later than'.",
+      "answers": [
+        "You must return these library books by Monday."
+      ],
+      "hint": "Replace the entire phrase 'no later than' with a single time preposition.",
+      "explanation": "'By Monday' means exactly 'on or before Monday / no later than Monday', making it the natural English way to state a deadline.",
+      "audioText": "You must return these library books by Monday."
+    },
+    {
+      "id": "pt-11",
+      "type": "transform",
+      "taskTitle": "Converting 'while' + Clause to 'during' + Noun",
+      "instruction": "Rewrite the sentence as requested.",
+      "sourceSentence": "Nobody is allowed to use a phone while the exam is taking place.",
+      "targetInstruction": "Rewrite the sentence using 'during the exam' instead of 'while the exam is taking place'.",
+      "answers": [
+        "Nobody is allowed to use a phone during the exam."
+      ],
+      "hint": "Keep the first part of the sentence unchanged and end with 'during the exam.'.",
+      "explanation": "'During' + noun ('during the exam') expresses the same time frame more concisely than 'while' + full clause ('while the exam is taking place').",
+      "audioText": "Nobody is allowed to use a phone during the exam."
+    },
+    {
+      "id": "pt-12",
+      "type": "context-cloze",
+      "taskTitle": "Conference Schedule Details",
+      "instruction": "Complete the announcement with the correct time prepositions.",
+      "text": "Our annual conference begins {{0}} (in / on / at) Wednesday morning {{1}} (in / on / at) 9:00 a.m. The registration desk will stay open {{2}} (by / until) midday, so please pick up your badge {{3}} (by / until) 12:00 at the latest.",
+      "blanks": [
+        {
+          "answers": [
+            "on"
+          ]
+        },
+        {
+          "answers": [
+            "at"
+          ]
+        },
+        {
+          "answers": [
+            "until",
+            "till"
+          ]
+        },
+        {
+          "answers": [
+            "by"
+          ]
+        }
+      ],
+      "hint": "Check day + part of day ('on'), exact clock time ('at'), continuous opening ('until'), and deadline ('by').",
+      "explanation": "Use 'on' with a specific day part ('on Wednesday morning'), 'at' with a clock time ('at 9:00 a.m.'), 'until' for staying open continuously up to midday, and 'by' for the 12:00 deadline ('not later than 12:00').",
+      "audioText": "Our annual conference begins on Wednesday morning at 9:00 a.m. The registration desk will stay open until midday, so please pick up your badge by 12:00 at the latest."
+    }
+  ],
+  "20-relative-clauses": [
+    {
+      "id": "rc-1",
+      "type": "multiple-choice",
+      "taskTitle": "Relative Pronoun for People",
+      "instruction": "Choose the correct relative pronoun to complete the sentence.",
+      "prompt": "The paramedic ___ arrived first on the scene remained remarkably calm.",
+      "options": [
+        "which",
+        "who",
+        "whose",
+        "where"
+      ],
+      "correctIndex": 1,
+      "hint": "'The paramedic' is a person acting as the subject of 'arrived'.",
+      "explanation": "Use 'who' (or 'that' in defining clauses) to refer to people. Never use 'which' for people; 'whose' shows possession, and 'where' refers to places.",
+      "audioText": "The paramedic who arrived first on the scene remained remarkably calm."
+    },
+    {
+      "id": "rc-2",
+      "type": "multiple-choice",
+      "taskTitle": "Non-Defining Relative Clause (After a Comma)",
+      "instruction": "Choose the correct relative pronoun for this non-defining clause.",
+      "prompt": "Our new electric ferry, ___ runs entirely on solar power, crosses the bay in twenty minutes.",
+      "options": [
+        "that",
+        "who",
+        "which",
+        "where"
+      ],
+      "correctIndex": 2,
+      "hint": "Notice the commas around the extra information — one common pronoun is forbidden after a comma!",
+      "explanation": "In a non-defining relative clause (set off by commas), use 'which' for things. You can NEVER use 'that' after a comma.",
+      "audioText": "Our new electric ferry, which runs entirely on solar power, crosses the bay in twenty minutes."
+    },
+    {
+      "id": "rc-3",
+      "type": "fill-blank",
+      "taskTitle": "Showing Possession with 'whose'",
+      "instruction": "Fill in the blank with the correct relative pronoun.",
+      "prompt": "I work with an illustrator ___ drawings appear in international magazines.",
+      "answers": [
+        "whose"
+      ],
+      "hint": "Which relative pronoun replaces 'his/her' before the noun 'drawings'?",
+      "explanation": "Use 'whose' to show possession ('the illustrator's drawings'). Never confuse possessive 'whose' with 'who's' (= who is / who has).",
+      "audioText": "I work with an illustrator whose drawings appear in international magazines."
+    },
+    {
+      "id": "rc-4",
+      "type": "fill-blank",
+      "taskTitle": "Relative Adverb for Places",
+      "instruction": "Fill in the blank with the correct relative word.",
+      "prompt": "That tiny bakery on the corner is the place ___ we bought our wedding cake.",
+      "answers": [
+        "where"
+      ],
+      "hint": "We bought our wedding cake IN/AT that place.",
+      "explanation": "Use 'where' (= in/at which) when an action happens inside or at a place. Here, 'we bought our wedding cake at that place'.",
+      "audioText": "That tiny bakery on the corner is the place where we bought our wedding cake."
+    },
+    {
+      "id": "rc-5",
+      "type": "fill-blank",
+      "taskTitle": "Non-Defining Clause About a Person",
+      "instruction": "Fill in the blank with the correct relative pronoun.",
+      "prompt": "Professor Lin, ___ teaches astrophysics at Oxford, gave a fascinating lecture yesterday.",
+      "answers": [
+        "who"
+      ],
+      "hint": "This is a non-defining clause (after a comma) referring to a person.",
+      "explanation": "Use 'who' for people in a non-defining relative clause. Because there is a comma, 'that' cannot be used, and the pronoun cannot be omitted.",
+      "audioText": "Professor Lin, who teaches astrophysics at Oxford, gave a fascinating lecture yesterday."
+    },
+    {
+      "id": "rc-6",
+      "type": "word-builder",
+      "taskTitle": "Build a Sentence: Identifying a Person",
+      "instruction": "Arrange the tiles in the correct order to form a natural English sentence.",
+      "prompt": "Form a sentence with a defining relative clause about a chef.",
+      "tiles": [
+        "runs",
+        "restaurant",
+        "The",
+        "in",
+        "who",
+        "trained",
+        "this",
+        "chef",
+        "Lyon."
+      ],
+      "answers": [
+        "The chef who runs this restaurant trained in Lyon."
+      ],
+      "hint": "Place the relative clause 'who runs this restaurant' directly after 'The chef'.",
+      "explanation": "A defining relative clause sits immediately after the noun it identifies ('The chef who runs this restaurant'), with no commas.",
+      "audioText": "The chef who runs this restaurant trained in Lyon."
+    },
+    {
+      "id": "rc-7",
+      "type": "word-builder",
+      "taskTitle": "Build a Sentence: Identifying a Thing",
+      "instruction": "Arrange the tiles in the correct order to form a natural English sentence.",
+      "prompt": "Form a sentence introducing a guide using 'that'.",
+      "tiles": [
+        "explains",
+        "Here",
+        "bus",
+        "a",
+        "routes.",
+        "that",
+        "guide",
+        "is",
+        "local",
+        "our"
+      ],
+      "answers": [
+        "Here is a guide that explains our local bus routes."
+      ],
+      "hint": "Start with 'Here is a guide' followed by 'that explains...'.",
+      "explanation": "In a defining relative clause about a thing ('a guide'), 'that' (or 'which') connects the noun directly to the verb 'explains'.",
+      "audioText": "Here is a guide that explains our local bus routes."
+    },
+    {
+      "id": "rc-8",
+      "type": "fix-mistake",
+      "taskTitle": "People Take 'who', Not 'which'",
+      "instruction": "Spot the grammar mistake and type the corrected word/phrase or full sentence.",
+      "sentence": "The technician which repaired our heating system was very thorough.",
+      "mistakePart": "which",
+      "correction": "who",
+      "answers": [
+        "who",
+        "that",
+        "The technician who repaired our heating system was very thorough.",
+        "The technician that repaired our heating system was very thorough."
+      ],
+      "hint": "Is 'the technician' a person or an object?",
+      "explanation": "'Which' is used only for things and animals, never for people. Use 'who' (or 'that' in defining clauses) for people.",
+      "audioText": "The technician who repaired our heating system was very thorough."
+    },
+    {
+      "id": "rc-9",
+      "type": "fix-mistake",
+      "taskTitle": "No 'that' After a Comma",
+      "instruction": "Spot the grammar mistake and type the corrected word/phrase or full sentence.",
+      "sentence": "Vienna, that is famous for its classical music, is a wonderful city to explore.",
+      "mistakePart": "that",
+      "correction": "which",
+      "answers": [
+        "which",
+        "Vienna, which is famous for its classical music, is a wonderful city to explore."
+      ],
+      "hint": "Check the commas: this is a non-defining relative clause giving extra info about Vienna.",
+      "explanation": "In non-defining relative clauses (between commas), you must use 'which' for places/things (when acting as the subject) and NEVER 'that'.",
+      "audioText": "Vienna, which is famous for its classical music, is a wonderful city to explore."
+    },
+    {
+      "id": "rc-10",
+      "type": "transform",
+      "taskTitle": "Combining Sentences with 'who'",
+      "instruction": "Rewrite the sentences as requested.",
+      "sourceSentence": "I spoke to a woman. She designed the museum's new logo.",
+      "targetInstruction": "Combine the two sentences into one defining relative clause using 'who' (start with 'I spoke to the woman').",
+      "answers": [
+        "I spoke to the woman who designed the museum's new logo."
+      ],
+      "hint": "Replace 'She' with 'who' and join the clause directly after 'the woman' with no comma.",
+      "explanation": "'Who' replaces the subject pronoun 'She' to connect the identifying clause directly to 'the woman'.",
+      "audioText": "I spoke to the woman who designed the museum's new logo."
+    },
+    {
+      "id": "rc-11",
+      "type": "transform",
+      "taskTitle": "Omitting the Object Relative Pronoun",
+      "instruction": "Rewrite the sentence as requested.",
+      "sourceSentence": "The podcast that I listened to on the train was really inspiring.",
+      "targetInstruction": "Rewrite the sentence by omitting the optional object relative pronoun.",
+      "answers": [
+        "The podcast I listened to on the train was really inspiring."
+      ],
+      "hint": "Because 'I' is the subject of 'listened to', 'that' is the object pronoun and can simply be dropped.",
+      "explanation": "In defining relative clauses, when the relative pronoun is followed by another subject ('I'), it is the object of the clause and is commonly omitted in natural English.",
+      "audioText": "The podcast I listened to on the train was really inspiring."
+    },
+    {
+      "id": "rc-12",
+      "type": "context-cloze",
+      "taskTitle": "A Weekend in Lisbon",
+      "instruction": "Complete the story with the correct relative pronouns or adverbs.",
+      "text": "Last month I visited my cousin Marco, {{0}} (who / which / that) works as a marine photographer in Lisbon. He introduced me to a boat captain {{1}} (who's / whose) family has fished along that coast for generations. We drove to a quiet harbor {{2}} (where / which) the fishing boats dock at dawn, and we saw an old lighthouse, {{3}} (that / which) was built in 1875.",
+      "blanks": [
+        {
+          "answers": [
+            "who"
+          ]
+        },
+        {
+          "answers": [
+            "whose"
+          ]
+        },
+        {
+          "answers": [
+            "where"
+          ]
+        },
+        {
+          "answers": [
+            "which"
+          ]
+        }
+      ],
+      "hint": "Watch for commas (non-defining clauses forbid 'that'), possession ('whose'), and actions happening at a place ('where').",
+      "explanation": "Use 'who' for a person after a comma ('Marco, who...'), 'whose' for possession ('whose family'), 'where' because the boats dock at the harbor, and 'which' (never 'that') for a thing after a comma ('an old lighthouse, which...').",
+      "audioText": "Last month I visited my cousin Marco, who works as a marine photographer in Lisbon. He introduced me to a boat captain whose family has fished along that coast for generations. We drove to a quiet harbor where the fishing boats dock at dawn, and we saw an old lighthouse, which was built in 1875."
+    }
+  ],
+  "21-comparatives-superlatives": [
+    {
+      "id": "cs-1",
+      "type": "multiple-choice",
+      "taskTitle": "Long Adjective Comparative + 'than'",
+      "instruction": "Choose the correct comparative phrase to complete the sentence.",
+      "prompt": "Taking the high-speed train is much ___ flying when you include airport security.",
+      "options": [
+        "convenienter than",
+        "more convenient than",
+        "most convenient than",
+        "more convenient then"
+      ],
+      "correctIndex": 1,
+      "hint": "'Convenient' has three syllables, and check the spelling of the comparison word 'than'.",
+      "explanation": "Multi-syllable adjectives take 'more + adjective + than' ('more convenient than'). Never add '-er' to a three-syllable word, and always spell the connector 'than' (not 'then').",
+      "audioText": "Taking the high-speed train is much more convenient than flying when you include airport security."
+    },
+    {
+      "id": "cs-2",
+      "type": "multiple-choice",
+      "taskTitle": "Irregular Comparative ('bad')",
+      "instruction": "Choose the correct comparative form to complete the sentence.",
+      "prompt": "Traffic on the ring road was even ___ yesterday because of the heavy fog.",
+      "options": [
+        "badder than",
+        "more bad than",
+        "worse than",
+        "worst than"
+      ],
+      "correctIndex": 2,
+      "hint": "'Bad' is irregular — it does not take '-er' or 'more'.",
+      "explanation": "The irregular forms of 'bad' are 'worse' (comparative) and 'the worst' (superlative). Since we are comparing today's traffic with yesterday's, use 'worse than'.",
+      "audioText": "Traffic on the ring road was even worse than yesterday because of the heavy fog."
+    },
+    {
+      "id": "cs-3",
+      "type": "fill-blank",
+      "taskTitle": "CVC Doubling Rule ('big')",
+      "instruction": "Fill in the blank with the comparative form of the adjective in parentheses.",
+      "prompt": "Our new studio is ___ (big) than the tiny office we rented last year.",
+      "answers": [
+        "bigger"
+      ],
+      "hint": "'Big' ends in consonant-vowel-consonant (CVC) — remember to double the final letter before adding '-er'.",
+      "explanation": "One-syllable adjectives ending in a single short vowel + single consonant double the final consonant before '-er': big -> bigger, hot -> hotter.",
+      "audioText": "Our new studio is bigger than the tiny office we rented last year."
+    },
+    {
+      "id": "cs-4",
+      "type": "fill-blank",
+      "taskTitle": "'-y' to '-ier' Spelling Rule",
+      "instruction": "Fill in the blank with the comparative form of the adjective in parentheses.",
+      "prompt": "The train station is always ___ (busy) on Friday evenings than on Tuesday mornings.",
+      "answers": [
+        "busier"
+      ],
+      "hint": "Two-syllable adjectives ending in consonant + '-y' change '-y' to '-ier'.",
+      "explanation": "Adjectives ending in a consonant + '-y' drop the 'y' and add '-ier': busy -> busier, happy -> happier, easy -> easier.",
+      "audioText": "The train station is always busier on Friday evenings than on Tuesday mornings."
+    },
+    {
+      "id": "cs-5",
+      "type": "fill-blank",
+      "taskTitle": "Irregular Superlative ('good')",
+      "instruction": "Fill in the blank with the superlative form (include 'the') of the adjective in parentheses.",
+      "prompt": "In my opinion, that documentary was ___ (good) film of the entire festival.",
+      "answers": [
+        "the best"
+      ],
+      "hint": "'Good' is irregular (good -> better -> ???), and superlatives need 'the'.",
+      "explanation": "The superlative of 'good' is 'the best'. Remember to include 'the' before superlatives when comparing one item against a whole group.",
+      "audioText": "In my opinion, that documentary was the best film of the entire festival."
+    },
+    {
+      "id": "cs-6",
+      "type": "word-builder",
+      "taskTitle": "Build a Sentence: Comparative with Modifier",
+      "instruction": "Arrange the tiles in the correct order to form a natural English sentence.",
+      "prompt": "Form a sentence comparing a cafe and a hotel using 'much' + comparative + 'than'.",
+      "tiles": [
+        "cheaper",
+        "This",
+        "hotel.",
+        "is",
+        "than",
+        "cafe",
+        "much",
+        "that",
+        "quiet"
+      ],
+      "answers": [
+        "This quiet cafe is much cheaper than that hotel."
+      ],
+      "hint": "Start with 'This quiet cafe is' and put 'much' directly before 'cheaper than'.",
+      "explanation": "Use 'much' before a comparative ('much cheaper than') to emphasize a big difference between two things.",
+      "audioText": "This quiet cafe is much cheaper than that hotel."
+    },
+    {
+      "id": "cs-7",
+      "type": "word-builder",
+      "taskTitle": "Build a Sentence: Small Difference Modifier",
+      "instruction": "Arrange the tiles in the correct order to form a natural English sentence.",
+      "prompt": "Form a sentence comparing two phones with 'slightly'.",
+      "tiles": [
+        "heavier",
+        "older",
+        "than",
+        "My",
+        "yours.",
+        "is",
+        "phone",
+        "slightly"
+      ],
+      "answers": [
+        "My older phone is slightly heavier than yours."
+      ],
+      "hint": "Start with 'My older phone is' and place 'slightly' before the comparative 'heavier'.",
+      "explanation": "'Slightly', 'a bit', and 'a little' soften a comparative to show a small difference ('slightly heavier than').",
+      "audioText": "My older phone is slightly heavier than yours."
+    },
+    {
+      "id": "cs-8",
+      "type": "fix-mistake",
+      "taskTitle": "No Double Comparatives",
+      "instruction": "Spot the grammar mistake and type the corrected word/phrase or full sentence.",
+      "sentence": "The upgraded laptop boots up more faster than my old desktop.",
+      "mistakePart": "more faster",
+      "correction": "faster",
+      "answers": [
+        "faster",
+        "much faster",
+        "The upgraded laptop boots up faster than my old desktop.",
+        "The upgraded laptop boots up much faster than my old desktop."
+      ],
+      "hint": "Can you combine 'more' and '-er' on the same word?",
+      "explanation": "Never double-mark a comparative by combining 'more' with '-er'. Use 'faster' alone, or add a modifier like 'much faster' for emphasis.",
+      "audioText": "The upgraded laptop boots up faster than my old desktop."
+    },
+    {
+      "id": "cs-9",
+      "type": "fix-mistake",
+      "taskTitle": "Modifier Trap: 'very' vs. 'much'",
+      "instruction": "Spot the grammar mistake and type the corrected word/phrase or full sentence.",
+      "sentence": "The new apartment tower is very taller than every building around it.",
+      "mistakePart": "very taller",
+      "correction": "much taller",
+      "answers": [
+        "much taller",
+        "far taller",
+        "a lot taller",
+        "The new apartment tower is much taller than every building around it.",
+        "The new apartment tower is far taller than every building around it.",
+        "The new apartment tower is a lot taller than every building around it."
+      ],
+      "hint": "'Very' works with base adjectives ('very tall'), NOT comparatives. What modifier intensifies comparatives?",
+      "explanation": "Never put 'very' directly before a comparative. Use 'much', 'far', or 'a lot' instead ('much taller than', 'far taller than').",
+      "audioText": "The new apartment tower is much taller than every building around it."
+    },
+    {
+      "id": "cs-10",
+      "type": "transform",
+      "taskTitle": "Rewriting with 'not as ... as'",
+      "instruction": "Rewrite the sentence as requested.",
+      "sourceSentence": "The afternoon workshop was more crowded than the morning session.",
+      "targetInstruction": "Rewrite the sentence using 'not as ... as' (start with 'The morning session').",
+      "answers": [
+        "The morning session was not as crowded as the afternoon workshop.",
+        "The morning session wasn't as crowded as the afternoon workshop."
+      ],
+      "hint": "Use the base adjective 'crowded' between 'not as' and 'as'.",
+      "explanation": "When expressing the reverse comparison with 'not as ... as', always use the base form of the adjective ('not as crowded as'), never the comparative.",
+      "audioText": "The morning session was not as crowded as the afternoon workshop."
+    },
+    {
+      "id": "cs-11",
+      "type": "transform",
+      "taskTitle": "Converting Comparative to Superlative",
+      "instruction": "Rewrite the sentence as requested.",
+      "sourceSentence": "No other mountain in Japan is higher than Mount Fuji.",
+      "targetInstruction": "Rewrite the sentence using a superlative (start with 'Mount Fuji is').",
+      "answers": [
+        "Mount Fuji is the highest mountain in Japan."
+      ],
+      "hint": "Use 'the + adjective-est' + 'mountain in Japan'.",
+      "explanation": "Use 'the highest' for the top extreme in a group, and use 'in' before a singular place ('in Japan').",
+      "audioText": "Mount Fuji is the highest mountain in Japan."
+    },
+    {
+      "id": "cs-12",
+      "type": "context-cloze",
+      "taskTitle": "Comparing Two Summer Trips",
+      "instruction": "Complete the travel review with the correct comparative, 'as ... as', or superlative forms.",
+      "text": "Comparing our two summer trips, Edinburgh felt {{0}} (cool) than Rome, and its historic streets were {{1}} (more / most) walkable than I had imagined. However, the coastal train ride wasn't as {{2}} (fast) as the direct flight, even though it offered {{3}} (the + good) views of the whole vacation.",
+      "blanks": [
+        {
+          "answers": [
+            "cooler"
+          ]
+        },
+        {
+          "answers": [
+            "more"
+          ]
+        },
+        {
+          "answers": [
+            "fast"
+          ]
+        },
+        {
+          "answers": [
+            "the best"
+          ]
+        }
+      ],
+      "hint": "Check short comparative ('cooler'), long comparative ('more'), base form in 'as ... as' ('fast'), and irregular superlative ('the best').",
+      "explanation": "Use 'cooler' (short comparative before 'than'), 'more' before the multi-syllable adjective 'walkable', the base adjective 'fast' inside 'not as ... as', and the irregular superlative 'the best' for the whole vacation.",
+      "audioText": "Comparing our two summer trips, Edinburgh felt cooler than Rome, and its historic streets were more walkable than I had imagined. However, the coastal train ride wasn't as fast as the direct flight, even though it offered the best views of the whole vacation."
+    }
+  ],
+  "22-reflexive-pronouns": [
+    {
+      "id": "rp-1",
+      "type": "multiple-choice",
+      "taskTitle": "Emphatic Plural Reflexive ('ourselves')",
+      "instruction": "Choose the correct pronoun to complete the sentence.",
+      "prompt": "We didn't hire a catering company; we cooked the entire dinner ___.",
+      "options": [
+        "ourself",
+        "ourselves",
+        "us",
+        "by us"
+      ],
+      "correctIndex": 1,
+      "hint": "The subject is plural ('we') — remember that plural reflexive pronouns always end in '-selves'.",
+      "explanation": "Use 'ourselves' for emphasis with 'we' to stress that we personally cooked the meal. 'Ourself' is not a standard English form.",
+      "audioText": "We didn't hire a catering company; we cooked the entire dinner ourselves."
+    },
+    {
+      "id": "rp-2",
+      "type": "multiple-choice",
+      "taskTitle": "Emphatic Reflexive Right After Subject",
+      "instruction": "Choose the correct pronoun to emphasize who welcomed the students.",
+      "prompt": "The museum director ___ welcomed our student group at the entrance.",
+      "options": [
+        "hisself",
+        "him",
+        "himself",
+        "themselves"
+      ],
+      "correctIndex": 2,
+      "hint": "Which standard singular reflexive form matches a male subject ('he')?",
+      "explanation": "Placing 'himself' directly after 'the museum director' emphasizes that the director personally came out to greet the group. 'Hisself' is never correct in standard English.",
+      "audioText": "The museum director himself welcomed our student group at the entrance."
+    },
+    {
+      "id": "rp-3",
+      "type": "fill-blank",
+      "taskTitle": "Emphatic 'myself' (Did It Personally)",
+      "instruction": "Fill in the blank with the correct reflexive pronoun.",
+      "prompt": "I didn't ask anyone for help — I assembled the whole bookshelf ___.",
+      "answers": [
+        "myself"
+      ],
+      "hint": "Match the emphatic reflexive pronoun to the subject 'I'.",
+      "explanation": "Use 'myself' at the end of the clause to emphasize that 'I' personally completed the task without anyone else doing it for me.",
+      "audioText": "I didn't ask anyone for help — I assembled the whole bookshelf myself."
+    },
+    {
+      "id": "rp-4",
+      "type": "fill-blank",
+      "taskTitle": "Emphatic 'yourself' (Checking Personally)",
+      "instruction": "Fill in the blank with the correct reflexive pronoun (addressing one colleague).",
+      "prompt": "If you want to be sure the numbers are accurate, you should double-check the spreadsheet ___.",
+      "answers": [
+        "yourself"
+      ],
+      "hint": "We are addressing one person ('you'), emphasizing that they should check it personally.",
+      "explanation": "Use singular 'yourself' for emphasis when speaking to one person ('do it yourself'). If speaking to a group, use 'yourselves'.",
+      "audioText": "If you want to be sure the numbers are accurate, you should double-check the spreadsheet yourself."
+    },
+    {
+      "id": "rp-5",
+      "type": "fill-blank",
+      "taskTitle": "'by' + Reflexive (= Alone)",
+      "instruction": "Fill in the blank with the correct reflexive pronoun.",
+      "prompt": "Since her roommates moved out, Elena has been living by ___ in a bright loft.",
+      "answers": [
+        "herself"
+      ],
+      "hint": "'By' + reflexive pronoun matching 'Elena' means 'alone'.",
+      "explanation": "'By herself' means 'alone / without anyone else'. Always match the reflexive pronoun to the subject ('Elena' -> 'herself').",
+      "audioText": "Since her roommates moved out, Elena has been living by herself in a bright loft."
+    },
+    {
+      "id": "rp-6",
+      "type": "word-builder",
+      "taskTitle": "Build a Sentence: Self-Directed Action",
+      "instruction": "Arrange the tiles in the correct order to form a natural English sentence.",
+      "prompt": "Form a sentence about someone learning a language on her own.",
+      "tiles": [
+        "podcasts",
+        "herself",
+        "Spanish",
+        "She",
+        "stories.",
+        "using",
+        "taught",
+        "short",
+        "and"
+      ],
+      "answers": [
+        "She taught herself Spanish using podcasts and short stories."
+      ],
+      "hint": "Start with 'She taught herself Spanish' followed by how she did it.",
+      "explanation": "When the subject and indirect object are the same person, use a reflexive pronoun ('She taught herself Spanish').",
+      "audioText": "She taught herself Spanish using podcasts and short stories."
+    },
+    {
+      "id": "rp-7",
+      "type": "word-builder",
+      "taskTitle": "Build a Sentence: Emphatic 'ourselves'",
+      "instruction": "Arrange the tiles in the correct order to form a natural English sentence.",
+      "prompt": "Form a sentence emphasizing that 'we' painted the apartment personally.",
+      "tiles": [
+        "apartment",
+        "every",
+        "We",
+        "ourselves.",
+        "in",
+        "room",
+        "painted",
+        "the"
+      ],
+      "answers": [
+        "We painted every room in the apartment ourselves."
+      ],
+      "hint": "Start with 'We painted every room in the apartment' and put the emphatic pronoun at the end.",
+      "explanation": "Placing 'ourselves' at the end of the sentence emphasizes that we did the painting personally rather than hiring painters.",
+      "audioText": "We painted every room in the apartment ourselves."
+    },
+    {
+      "id": "rp-8",
+      "type": "fix-mistake",
+      "taskTitle": "Plural Ending Trap ('ourself')",
+      "instruction": "Spot the grammar mistake and type the corrected word/phrase or full sentence.",
+      "sentence": "We packed all the moving boxes ourself before the truck arrived.",
+      "mistakePart": "ourself",
+      "correction": "ourselves",
+      "answers": [
+        "ourselves",
+        "We packed all the moving boxes ourselves before the truck arrived."
+      ],
+      "hint": "'We' is plural — check the ending of the reflexive pronoun.",
+      "explanation": "Plural reflexive pronouns ALWAYS end in '-selves' ('ourselves', 'yourselves', 'themselves'). 'Ourself' is incorrect.",
+      "audioText": "We packed all the moving boxes ourselves before the truck arrived."
+    },
+    {
+      "id": "rp-9",
+      "type": "fix-mistake",
+      "taskTitle": "Non-Standard Form Trap ('theirselves')",
+      "instruction": "Spot the grammar mistake and type the corrected word/phrase or full sentence.",
+      "sentence": "The volunteers built the community garden entirely by theirselves.",
+      "mistakePart": "theirselves",
+      "correction": "themselves",
+      "answers": [
+        "themselves",
+        "The volunteers built the community garden entirely by themselves."
+      ],
+      "hint": "Like 'himself', the 'they' reflexive form uses the object pronoun ('them'), NOT the possessive ('their').",
+      "explanation": "Always use 'themselves' (and 'himself'), never 'theirselves' or 'hisself'. 'By themselves' means independently, without outside help.",
+      "audioText": "The volunteers built the community garden entirely by themselves."
+    },
+    {
+      "id": "rp-10",
+      "type": "transform",
+      "taskTitle": "Adding Emphasis with 'myself'",
+      "instruction": "Rewrite the sentence as requested.",
+      "sourceSentence": "I repaired the cracked bicycle frame without asking a mechanic.",
+      "targetInstruction": "Rewrite the sentence using the emphatic reflexive pronoun 'myself' instead of 'without asking a mechanic'.",
+      "answers": [
+        "I repaired the cracked bicycle frame myself.",
+        "I myself repaired the cracked bicycle frame."
+      ],
+      "hint": "Drop 'without asking a mechanic' and add 'myself' at the end (or directly after 'I').",
+      "explanation": "An emphatic reflexive pronoun ('myself') concisely highlights that the speaker personally did the repair rather than having someone else do it.",
+      "audioText": "I repaired the cracked bicycle frame myself."
+    },
+    {
+      "id": "rp-11",
+      "type": "transform",
+      "taskTitle": "Replacing 'alone' with 'by' + Reflexive",
+      "instruction": "Rewrite the sentence as requested.",
+      "sourceSentence": "My grandmother loves traveling alone through northern Italy.",
+      "targetInstruction": "Rewrite the sentence replacing 'alone' with 'by' + the correct reflexive pronoun.",
+      "answers": [
+        "My grandmother loves traveling by herself through northern Italy."
+      ],
+      "hint": "Match 'by' + reflexive pronoun to 'My grandmother' ('she').",
+      "explanation": "'By herself' is a natural, idiomatic synonym for 'alone' when referring to a female subject.",
+      "audioText": "My grandmother loves traveling by herself through northern Italy."
+    },
+    {
+      "id": "rp-12",
+      "type": "context-cloze",
+      "taskTitle": "At the DIY Woodworking Workshop",
+      "instruction": "Complete the welcome speech with the correct reflexive pronouns.",
+      "text": "Welcome to our DIY workshop! I built this workbench {{0}} (I) last autumn, and today we are going to design small wooden shelves {{1}} (we). Please take a pair of safety goggles so you don't accidentally scratch {{2}} (you, singular). Last week, two teenagers even crafted matching lamps entirely by {{3}} (they)!",
+      "blanks": [
+        {
+          "answers": [
+            "myself"
+          ]
+        },
+        {
+          "answers": [
+            "ourselves"
+          ]
+        },
+        {
+          "answers": [
+            "yourself"
+          ]
+        },
+        {
+          "answers": [
+            "themselves"
+          ]
+        }
+      ],
+      "hint": "Match each pronoun to its subject and watch singular ('-self') vs. plural ('-selves').",
+      "explanation": "Use 'myself' (emphatic for 'I'), 'ourselves' (emphatic for 'we'), 'yourself' (singular reflexive action for 'you'), and 'themselves' (after 'by' for plural 'two teenagers').",
+      "audioText": "Welcome to our DIY workshop! I built this workbench myself last autumn, and today we are going to design small wooden shelves ourselves. Please take a pair of safety goggles so you don't accidentally scratch yourself. Last week, two teenagers even crafted matching lamps entirely by themselves!"
+    }
+  ],
+  "23-gerunds-infinitives": [
+    {
+      "id": "gi-1",
+      "type": "multiple-choice",
+      "taskTitle": "Preposition + Gerund ('without + -ing')",
+      "instruction": "Choose the correct verb form after the preposition 'without'.",
+      "prompt": "He drove all the way across the city without ___ at the GPS once.",
+      "options": [
+        "look",
+        "to look",
+        "looking",
+        "looked"
+      ],
+      "correctIndex": 2,
+      "hint": "'Without' is a preposition — what verb form MUST follow every preposition in English?",
+      "explanation": "After ANY preposition ('without', 'before', 'after', 'by', 'instead of'), a verb must take the gerund ('-ing') form: 'without looking'.",
+      "audioText": "He drove all the way across the city without looking at the GPS once."
+    },
+    {
+      "id": "gi-2",
+      "type": "multiple-choice",
+      "taskTitle": "Meaning Change: 'stop + -ing' vs. 'stop + to V1'",
+      "instruction": "Choose the verb form that matches the intended meaning.",
+      "prompt": "After driving for four hours, we stopped ___ some coffee and stretch our legs.",
+      "options": [
+        "buying",
+        "to buy",
+        "buy",
+        "bought"
+      ],
+      "correctIndex": 1,
+      "hint": "Did they quit buying coffee forever, or did they pause driving IN ORDER TO buy coffee?",
+      "explanation": "Use 'stop + to V1' when you pause one activity (driving) in order to do another ('to buy some coffee'). 'Stop buying' would mean quitting the habit of buying coffee.",
+      "audioText": "After driving for four hours, we stopped to buy some coffee and stretch our legs."
+    },
+    {
+      "id": "gi-3",
+      "type": "fill-blank",
+      "taskTitle": "Using 'without + -ing'",
+      "instruction": "Fill in the blank with the correct form of the verb in parentheses.",
+      "prompt": "She walked straight past the reception desk without ___ (say) a single word.",
+      "answers": [
+        "saying"
+      ],
+      "hint": "Remember the golden rule: preposition + V-ing.",
+      "explanation": "Because 'without' is a preposition, it must be followed by a gerund ('without saying'), never 'without to say' or 'without say'.",
+      "audioText": "She walked straight past the reception desk without saying a single word."
+    },
+    {
+      "id": "gi-4",
+      "type": "fill-blank",
+      "taskTitle": "Tricky Preposition 'to': 'look forward to + -ing'",
+      "instruction": "Fill in the blank with the correct form of the verb in parentheses.",
+      "prompt": "We are really looking forward to ___ (meet) the design team in Zurich next month.",
+      "answers": [
+        "meeting"
+      ],
+      "hint": "In 'look forward to', is 'to' an infinitive marker or a preposition?",
+      "explanation": "In 'look forward to', the word 'to' is a preposition (you can say 'look forward to the trip'), so any verb after it MUST be a gerund: 'looking forward to meeting'.",
+      "audioText": "We are really looking forward to meeting the design team in Zurich next month."
+    },
+    {
+      "id": "gi-5",
+      "type": "fill-blank",
+      "taskTitle": "Infinitive Verb Pattern ('manage')",
+      "instruction": "Fill in the blank with the correct form of the verb in parentheses (include 'to' if needed).",
+      "prompt": "Despite the heavy snowstorm, our driver managed ___ (reach) the terminal on time.",
+      "answers": [
+        "to reach"
+      ],
+      "hint": "Does 'manage' take a gerund (-ing) or 'to' + infinitive?",
+      "explanation": "'Manage' is followed by 'to + infinitive' ('managed to reach') to show succeeding at something difficult.",
+      "audioText": "Despite the heavy snowstorm, our driver managed to reach the terminal on time."
+    },
+    {
+      "id": "gi-6",
+      "type": "word-builder",
+      "taskTitle": "Build a Sentence: Method with 'by + -ing'",
+      "instruction": "Arrange the tiles in the correct order to form a natural English sentence.",
+      "prompt": "Form a sentence explaining how to improve pronunciation using 'by + -ing'.",
+      "tiles": [
+        "listening",
+        "podcasts.",
+        "You",
+        "pronunciation",
+        "improve",
+        "to",
+        "can",
+        "by",
+        "native",
+        "your"
+      ],
+      "answers": [
+        "You can improve your pronunciation by listening to native podcasts."
+      ],
+      "hint": "Start with 'You can improve your pronunciation' and explain the method with 'by listening...'.",
+      "explanation": "'By + V-ing' ('by listening') explains the method or way of achieving a result, following the Preposition + Gerund rule.",
+      "audioText": "You can improve your pronunciation by listening to native podcasts."
+    },
+    {
+      "id": "gi-7",
+      "type": "word-builder",
+      "taskTitle": "Build a Sentence: Alternative with 'instead of + -ing'",
+      "instruction": "Arrange the tiles in the correct order to form a natural English sentence.",
+      "prompt": "Form a sentence showing an alternative choice using 'instead of + -ing'.",
+      "tiles": [
+        "a",
+        "instead",
+        "They",
+        "train",
+        "car.",
+        "took",
+        "of",
+        "the",
+        "renting"
+      ],
+      "answers": [
+        "They took the train instead of renting a car."
+      ],
+      "hint": "Start with 'They took the train' followed by 'instead of renting...'.",
+      "explanation": "'Instead of' ends with the preposition 'of', so the following verb must be a gerund ('instead of renting').",
+      "audioText": "They took the train instead of renting a car."
+    },
+    {
+      "id": "gi-8",
+      "type": "fix-mistake",
+      "taskTitle": "Fix Preposition + Infinitive Error",
+      "instruction": "Spot the grammar mistake and type the corrected word/phrase or full sentence.",
+      "sentence": "Never sign a rental agreement without to read the fine print carefully.",
+      "mistakePart": "without to read",
+      "correction": "without reading",
+      "answers": [
+        "without reading",
+        "reading",
+        "Never sign a rental agreement without reading the fine print carefully."
+      ],
+      "hint": "Can 'to + infinitive' follow the preposition 'without'?",
+      "explanation": "Never use 'to + infinitive' after a preposition. Always use a gerund after 'without': 'without reading'.",
+      "audioText": "Never sign a rental agreement without reading the fine print carefully."
+    },
+    {
+      "id": "gi-9",
+      "type": "fix-mistake",
+      "taskTitle": "Fix Gerund-Only Verb ('enjoy')",
+      "instruction": "Spot the grammar mistake and type the corrected word/phrase or full sentence.",
+      "sentence": "My brother really enjoys to bake sourdough bread on Sunday mornings.",
+      "mistakePart": "to bake",
+      "correction": "baking",
+      "answers": [
+        "baking",
+        "My brother really enjoys baking sourdough bread on Sunday mornings."
+      ],
+      "hint": "Does 'enjoy' take a gerund (-ing) or a to-infinitive?",
+      "explanation": "'Enjoy' is strictly a gerund verb — it must always be followed by 'V-ing' ('enjoys baking'), never 'to + V1'.",
+      "audioText": "My brother really enjoys baking sourdough bread on Sunday mornings."
+    },
+    {
+      "id": "gi-10",
+      "type": "transform",
+      "taskTitle": "Shortening with 'before + -ing'",
+      "instruction": "Rewrite the sentence as requested.",
+      "sourceSentence": "Always back up your files before you update the operating system.",
+      "targetInstruction": "Rewrite the sentence using 'before + -ing' (remove 'you').",
+      "answers": [
+        "Always back up your files before updating the operating system."
+      ],
+      "hint": "Drop 'you' and turn 'update' into its '-ing' form right after 'before'.",
+      "explanation": "When both clauses share the same subject, 'before + V-ing' ('before updating') is crisp, natural English — and drop the silent '-e' in 'update -> updating'.",
+      "audioText": "Always back up your files before updating the operating system."
+    },
+    {
+      "id": "gi-11",
+      "type": "transform",
+      "taskTitle": "Reporting an Idea with 'suggest + -ing'",
+      "instruction": "Rewrite the sentence as requested.",
+      "sourceSentence": "'Let's take the coastal road instead of the highway,' Nora said.",
+      "targetInstruction": "Report Nora's idea using 'Nora suggested' + gerund (V-ing).",
+      "answers": [
+        "Nora suggested taking the coastal road instead of the highway."
+      ],
+      "hint": "'Suggest' takes a gerund directly ('suggested + V-ing'), never 'suggested us to...'.",
+      "explanation": "'Suggest' is followed directly by a gerund ('suggested taking') or a 'that'-clause — never 'object + to-infinitive'.",
+      "audioText": "Nora suggested taking the coastal road instead of the highway."
+    },
+    {
+      "id": "gi-12",
+      "type": "context-cloze",
+      "taskTitle": "Training for a Half-Marathon",
+      "instruction": "Complete the story with the correct gerund (V-ing) or to-infinitive (to + V1) forms.",
+      "text": "Earlier this year, I decided {{0}} (run) my first half-marathon. My coach warned me to avoid {{1}} (increase) my weekly distance too quickly, and she reminded me never to start a long run without {{2}} (warm) up first. Although I have never been good at {{3}} (wake) up at dawn, those early morning runs quickly became my favorite habit.",
+      "blanks": [
+        {
+          "answers": [
+            "to run"
+          ]
+        },
+        {
+          "answers": [
+            "increasing"
+          ]
+        },
+        {
+          "answers": [
+            "warming"
+          ]
+        },
+        {
+          "answers": [
+            "waking"
+          ]
+        }
+      ],
+      "hint": "Check 'decide + to V1', 'avoid + V-ing', and two prepositions ('without', 'good at') that always require V-ing.",
+      "explanation": "Use 'to run' after 'decide' (infinitive verb), 'increasing' after 'avoid' (gerund verb), 'warming' after the preposition 'without', and 'waking' after the preposition 'at' ('good at waking up').",
+      "audioText": "Earlier this year, I decided to run my first half-marathon. My coach warned me to avoid increasing my weekly distance too quickly, and she reminded me never to start a long run without warming up first. Although I have never been good at waking up at dawn, those early morning runs quickly became my favorite habit."
+    }
+  ]
+}

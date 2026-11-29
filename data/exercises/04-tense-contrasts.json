@@ -1,0 +1,438 @@
+{
+  "13-past-simple-vs-present-perfect": [
+    {
+      "id": "pspp-1",
+      "type": "multiple-choice",
+      "taskTitle": "Finished Past Time vs Life Experience",
+      "instruction": "Choose the correct tense based on the time expression.",
+      "prompt": "My brother ___ his own bakery in Portland three years ago.",
+      "options": [
+        "has opened",
+        "opened",
+        "has been opening",
+        "opens"
+      ],
+      "correctIndex": 1,
+      "hint": "Look at the time marker 'three years ago'—is that time period finished or still open?",
+      "explanation": "'Three years ago' marks a specific, finished point in the past, so you MUST use Past Simple ('opened'). Present Perfect ('has opened') cannot be paired with 'ago'.",
+      "audioText": "My brother opened his own bakery in Portland three years ago."
+    },
+    {
+      "id": "pspp-2",
+      "type": "multiple-choice",
+      "taskTitle": "'been to' vs 'gone to'",
+      "instruction": "Choose the option that accurately matches the situation.",
+      "prompt": "\"Is Hannah in the office today?\" — \"No, she ___ to Milan for a design fair; she won't be back until Thursday.\"",
+      "options": [
+        "has been",
+        "has gone",
+        "went",
+        "was going"
+      ],
+      "correctIndex": 1,
+      "hint": "Hannah is STILL in Milan right now—she hasn't returned yet.",
+      "explanation": "Use 'has gone to' when someone went to a place and is STILL there (or on the way). 'Has been to' means they visited and already came back.",
+      "audioText": "Is Hannah in the office today? No, she has gone to Milan for a design fair; she won't be back until Thursday."
+    },
+    {
+      "id": "pspp-3",
+      "type": "fill-blank",
+      "taskTitle": "Unfinished Time Today",
+      "instruction": "Complete the sentence with Past Simple or Present Perfect using the verb in brackets.",
+      "prompt": "So far this week, our support team ___ (resolve) over ninety customer tickets.",
+      "answers": [
+        "has resolved",
+        "'s resolved",
+        "have resolved"
+      ],
+      "hint": "'So far this week' refers to an unfinished time period stretching right up to the present moment.",
+      "explanation": "Use Present Perfect ('has resolved'—or 'have resolved' in British collective-noun usage) with 'so far this week' because the week is not over yet and more tickets could still be resolved.",
+      "audioText": "So far this week, our support team has resolved over ninety customer tickets."
+    },
+    {
+      "id": "pspp-4",
+      "type": "fill-blank",
+      "taskTitle": "'When' Question in the Past",
+      "instruction": "Complete the question using Past Simple or Present Perfect.",
+      "prompt": "When ___ (you / buy) that vintage leather jacket?",
+      "answers": [
+        "did you buy"
+      ],
+      "hint": "Questions starting with 'When...?' ask for a specific finished moment in the past.",
+      "explanation": "'When' asks for a definite past time, so it takes Past Simple: 'did you buy' (never 'have you bought').",
+      "audioText": "When did you buy that vintage leather jacket?"
+    },
+    {
+      "id": "pspp-5",
+      "type": "fill-blank",
+      "taskTitle": "Present Perfect + 'since' + Past Simple",
+      "instruction": "Complete the sentence with the correct form of the verb in brackets.",
+      "prompt": "We have lived in this neighborhood since my daughter ___ (start) primary school.",
+      "answers": [
+        "started"
+      ],
+      "hint": "The main clause is in Present Perfect ('have lived'). What tense marks the exact starting point after 'since'?",
+      "explanation": "A clause following 'since' identifies a single completed starting point in the past, so it takes Past Simple ('started').",
+      "audioText": "We have lived in this neighborhood since my daughter started primary school."
+    },
+    {
+      "id": "pspp-6",
+      "type": "word-builder",
+      "taskTitle": "Asking About Life Experience",
+      "instruction": "Arrange the tiles to form a natural Present Perfect question.",
+      "prompt": "Ask someone whether they have ever tried scuba diving.",
+      "tiles": [
+        "ever",
+        "you",
+        "scuba",
+        "Have",
+        "tried",
+        "diving?"
+      ],
+      "answers": [
+        "Have you ever tried scuba diving?"
+      ],
+      "hint": "Question order: Have + subject + ever + V3 + object?",
+      "explanation": "Place 'ever' between the subject ('you') and the past participle ('tried') to ask about general life experiences up to now: 'Have you ever tried scuba diving?'",
+      "audioText": "Have you ever tried scuba diving?"
+    },
+    {
+      "id": "pspp-7",
+      "type": "word-builder",
+      "taskTitle": "Past Simple with a Finished Time Marker",
+      "instruction": "Arrange the tiles into a grammatical Past Simple sentence.",
+      "prompt": "State that you didn't see Oliver at the meeting yesterday.",
+      "tiles": [
+        "see",
+        "didn't",
+        "Oliver",
+        "yesterday.",
+        "I",
+        "at",
+        "the",
+        "meeting"
+      ],
+      "answers": [
+        "I didn't see Oliver at the meeting yesterday."
+      ],
+      "hint": "Subject + didn't + V1 + object + place + time.",
+      "explanation": "Because 'yesterday' is finished past time, use Past Simple negative ('didn't see' + base verb): 'I didn't see Oliver at the meeting yesterday.'",
+      "audioText": "I didn't see Oliver at the meeting yesterday."
+    },
+    {
+      "id": "pspp-8",
+      "type": "fix-mistake",
+      "taskTitle": "Present Perfect with 'last night'",
+      "instruction": "Spot the grammar mistake and type the corrected word/phrase or full sentence.",
+      "sentence": "We have watched an incredible documentary about volcanoes last night.",
+      "mistakePart": "have watched",
+      "correction": "watched",
+      "answers": [
+        "watched",
+        "We watched an incredible documentary about volcanoes last night."
+      ],
+      "hint": "Check the time expression at the end of the sentence: 'last night'.",
+      "explanation": "'Last night' is a closed, finished past time, which cannot be used with Present Perfect. Replace 'have watched' with Past Simple 'watched'.",
+      "audioText": "We watched an incredible documentary about volcanoes last night."
+    },
+    {
+      "id": "pspp-9",
+      "type": "fix-mistake",
+      "taskTitle": "Present Simple Instead of Present Perfect with 'since'",
+      "instruction": "Spot the grammar mistake and type the corrected word/phrase or full sentence.",
+      "sentence": "I know my best friend Daniel since we were twelve years old.",
+      "mistakePart": "know",
+      "correction": "have known",
+      "answers": [
+        "have known",
+        "'ve known",
+        "I have known my best friend Daniel since we were twelve years old.",
+        "I've known my best friend Daniel since we were twelve years old."
+      ],
+      "hint": "When a state started in the past ('since we were twelve') and is still true now, which tense does English require?",
+      "explanation": "Unlike many other languages, English does NOT use Present Simple with 'since' or 'for' to express duration up to now. Use Present Perfect: 'have known'.",
+      "audioText": "I have known my best friend Daniel since we were twelve years old."
+    },
+    {
+      "id": "pspp-10",
+      "type": "transform",
+      "taskTitle": "From Past Duration to Ongoing Duration",
+      "instruction": "Rewrite the sentence as requested.",
+      "sourceSentence": "She worked as a marine biologist for six years, and then she retired.",
+      "targetInstruction": "Rewrite using Present Perfect so it means she STILL works as a marine biologist (started six years ago).",
+      "answers": [
+        "She has worked as a marine biologist for six years.",
+        "She's worked as a marine biologist for six years."
+      ],
+      "hint": "Change Past Simple ('worked') to Present Perfect ('has worked') and remove the retirement clause.",
+      "explanation": "Past Simple ('worked for six years') means the job is over, whereas Present Perfect ('has worked for six years') means she began six years ago and is still working in that role today.",
+      "audioText": "She has worked as a marine biologist for six years."
+    },
+    {
+      "id": "pspp-11",
+      "type": "transform",
+      "taskTitle": "Switch to Past Simple with 'ago'",
+      "instruction": "Rewrite the sentence as requested.",
+      "sourceSentence": "They have moved into a bigger studio.",
+      "targetInstruction": "Add the specific past time 'two months ago' and adjust the tense accordingly.",
+      "answers": [
+        "They moved into a bigger studio two months ago."
+      ],
+      "hint": "Adding 'two months ago' locks the event into finished past time—change Present Perfect to Past Simple!",
+      "explanation": "Once you specify a finished past time ('two months ago'), you must switch from Present Perfect ('have moved') to Past Simple ('moved').",
+      "audioText": "They moved into a bigger studio two months ago."
+    },
+    {
+      "id": "pspp-12",
+      "type": "context-cloze",
+      "taskTitle": "Announcing News & Giving Details",
+      "instruction": "Complete the dialogue using Past Simple or Present Perfect.",
+      "text": "Mia: Guess what! I {{0}} (just / get) accepted into the nursing program! Leo: That's amazing news! When {{1}} (you / receive) the email? Mia: It {{2}} (arrive) about an hour ago while I was on the bus. I {{3}} (not / tell) my parents yet—I'm calling them right after lunch!",
+      "blanks": [
+        {
+          "answers": [
+            "have just got",
+            "'ve just got",
+            "have just gotten",
+            "'ve just gotten"
+          ]
+        },
+        {
+          "answers": [
+            "did you receive"
+          ]
+        },
+        {
+          "answers": [
+            "arrived"
+          ]
+        },
+        {
+          "answers": [
+            "haven't told",
+            "have not told"
+          ]
+        }
+      ],
+      "hint": "Blank 0: announcing fresh news with 'just'. Blanks 1–2: specific past details ('When...?', 'an hour ago'). Blank 3: 'yet' (unfinished up to now).",
+      "explanation": "1) 'have just got' (or 'have just gotten') announces hot news in Present Perfect. 2) 'did you receive' uses Past Simple after 'When'. 3) 'arrived' uses Past Simple with 'an hour ago'. 4) 'haven't told' uses Present Perfect with 'yet'.",
+      "audioText": "Mia: Guess what! I've just got accepted into the nursing program! Leo: That's amazing news! When did you receive the email? Mia: It arrived about an hour ago while I was on the bus. I haven't told my parents yet—I'm calling them right after lunch!"
+    }
+  ],
+  "14-present-simple-vs-continuous": [
+    {
+      "id": "psc-1",
+      "type": "multiple-choice",
+      "taskTitle": "Stative Verb Right Now",
+      "instruction": "Choose the grammatically correct option.",
+      "prompt": "Could you explain step three again? I ___ how this formula works right now.",
+      "options": [
+        "am not understanding",
+        "don't understand",
+        "not understand",
+        "doesn't understand"
+      ],
+      "correctIndex": 1,
+      "hint": "Even with 'right now', mental state verbs like 'understand' cannot take continuous (-ing) forms.",
+      "explanation": "'Understand' is a stative verb describing a mental state, so it stays in Present Simple ('don't understand') even when paired with 'right now'. 'Am not understanding' is incorrect in standard English.",
+      "audioText": "Could you explain step three again? I don't understand how this formula works right now."
+    },
+    {
+      "id": "psc-2",
+      "type": "multiple-choice",
+      "taskTitle": "Dual-Meaning Verb: 'think'",
+      "instruction": "Choose the tense that matches the meaning of 'think' in this sentence.",
+      "prompt": "Why are you staring out the window? — Sorry, I ___ about how to solve this coding bug.",
+      "options": [
+        "think",
+        "am thinking",
+        "thinks",
+        "am think"
+      ],
+      "correctIndex": 1,
+      "hint": "Here 'think about' means actively reflecting or considering right now—not stating a fixed opinion.",
+      "explanation": "When 'think' means 'have an opinion', it is stative ('I think this movie is great'). When 'think about' means 'actively consider or reflect', it is dynamic and takes Present Continuous ('am thinking').",
+      "audioText": "Why are you staring out the window? Sorry, I am thinking about how to solve this coding bug."
+    },
+    {
+      "id": "psc-3",
+      "type": "fill-blank",
+      "taskTitle": "Habit vs Temporary Exception",
+      "instruction": "Complete the sentence using Present Simple or Present Continuous.",
+      "prompt": "Normally I cycle to the studio, but this week I ___ (take) the bus because my bike is at the repair shop.",
+      "answers": [
+        "am taking",
+        "'m taking"
+      ],
+      "hint": "'This week' signals a temporary situation that differs from the usual routine.",
+      "explanation": "Use Present Continuous ('am taking' / ''m taking') for temporary actions happening around the present period ('this week'), in contrast to the permanent habit ('Normally I cycle').",
+      "audioText": "Normally I cycle to the studio, but this week I'm taking the bus because my bike is at the repair shop."
+    },
+    {
+      "id": "psc-4",
+      "type": "fill-blank",
+      "taskTitle": "Dual-Meaning Verb: 'taste'",
+      "instruction": "Complete the sentence using Present Simple or Present Continuous of the verb in brackets.",
+      "prompt": "Watch closely—the head chef ___ (taste) the risotto to check whether it needs more salt.",
+      "answers": [
+        "is tasting",
+        "'s tasting"
+      ],
+      "hint": "Is the chef actively performing an action right now, or describing the flavor of food?",
+      "explanation": "When 'taste' describes an active, deliberate test of food ('the chef is testing it'), it is dynamic and uses Present Continuous ('is tasting'). When describing flavor ('The risotto tastes salty'), it is stative.",
+      "audioText": "Watch closely—the head chef is tasting the risotto to check whether it needs more salt."
+    },
+    {
+      "id": "psc-5",
+      "type": "fill-blank",
+      "taskTitle": "Annoying Habit with 'always'",
+      "instruction": "Complete the sentence to express irritation about a repeated annoying habit.",
+      "prompt": "My flatmate ___ (always / leave) wet towels on the sofa—it drives me crazy!",
+      "answers": [
+        "is always leaving",
+        "'s always leaving"
+      ],
+      "hint": "Use Present Continuous + 'always' (placed between 'is' and 'V-ing') to complain about an irritating habit.",
+      "explanation": "'Be + always + V-ing' ('is always leaving') expresses annoyance or frustration at a frequent habit. Neutral habits use Present Simple ('always leaves').",
+      "audioText": "My flatmate is always leaving wet towels on the sofa—it drives me crazy!"
+    },
+    {
+      "id": "psc-6",
+      "type": "word-builder",
+      "taskTitle": "Stative Possession Sentence",
+      "instruction": "Arrange the tiles into a natural Present Simple sentence.",
+      "prompt": "State who owns the blue backpack.",
+      "tiles": [
+        "belongs",
+        "backpack",
+        "to",
+        "my",
+        "This",
+        "blue",
+        "brother."
+      ],
+      "answers": [
+        "This blue backpack belongs to my brother."
+      ],
+      "hint": "'Belong' is a stative verb of possession—use Present Simple (Subject + belongs to + owner).",
+      "explanation": "'Belong' describes possession and is never used in continuous tenses: 'This blue backpack belongs to my brother.'",
+      "audioText": "This blue backpack belongs to my brother."
+    },
+    {
+      "id": "psc-7",
+      "type": "word-builder",
+      "taskTitle": "Temporary Behavior with 'being'",
+      "instruction": "Arrange the tiles into a sentence about unusual temporary behavior.",
+      "prompt": "Say that Liam is acting unusually quiet today.",
+      "tiles": [
+        "unusually",
+        "being",
+        "is",
+        "quiet",
+        "Liam",
+        "today."
+      ],
+      "answers": [
+        "Liam is being unusually quiet today."
+      ],
+      "hint": "Use 'is being + adjective' to describe temporary behavior right now, not permanent character.",
+      "explanation": "'Liam is quiet' describes his permanent personality, whereas 'Liam is being unusually quiet today.' describes temporary, out-of-character behavior.",
+      "audioText": "Liam is being unusually quiet today."
+    },
+    {
+      "id": "psc-8",
+      "type": "fix-mistake",
+      "taskTitle": "Stative 'have' (Possession)",
+      "instruction": "Spot the grammar mistake and type the corrected word/phrase or full sentence.",
+      "sentence": "Our neighbors are having three rescue dogs and a huge garden.",
+      "mistakePart": "are having",
+      "correction": "have",
+      "answers": [
+        "have",
+        "Our neighbors have three rescue dogs and a huge garden."
+      ],
+      "hint": "Does 'have' here mean 'own/possess' or 'eat/experience'?",
+      "explanation": "When 'have' means possession or ownership ('three rescue dogs and a huge garden'), it is a stative verb and must be in Present Simple ('have'), NOT Present Continuous.",
+      "audioText": "Our neighbors have three rescue dogs and a huge garden."
+    },
+    {
+      "id": "psc-9",
+      "type": "fix-mistake",
+      "taskTitle": "Opinion Question with 'think'",
+      "instruction": "Spot the grammar mistake and type the corrected word/phrase or full sentence.",
+      "sentence": "What are you thinking of the new coffee shop across the street?",
+      "mistakePart": "are you thinking",
+      "correction": "do you think",
+      "answers": [
+        "do you think",
+        "What do you think of the new coffee shop across the street?"
+      ],
+      "hint": "Asking 'What ... of ...?' asks for someone's opinion, not an active mental process.",
+      "explanation": "Asking for an opinion uses stative 'think' in Present Simple: 'What do you think of...?' (Compare with 'What are you thinking about?' for what is currently on someone's mind.)",
+      "audioText": "What do you think of the new coffee shop across the street?"
+    },
+    {
+      "id": "psc-10",
+      "type": "transform",
+      "taskTitle": "From Permanent Character to Temporary Behavior",
+      "instruction": "Rewrite the sentence as requested.",
+      "sourceSentence": "Owen is very selfish.",
+      "targetInstruction": "Rewrite using Present Continuous and 'today' to show this is only temporary behavior, not his usual personality.",
+      "answers": [
+        "Owen is being very selfish today.",
+        "Owen's being very selfish today."
+      ],
+      "hint": "Use 'is being + adjective + today'.",
+      "explanation": "Changing 'is' to 'is being' shifts the meaning from a permanent character trait to temporary behavior happening right now: 'Owen is being very selfish today.'",
+      "audioText": "Owen is being very selfish today."
+    },
+    {
+      "id": "psc-11",
+      "type": "transform",
+      "taskTitle": "From Possession to Active Experience with 'have'",
+      "instruction": "Rewrite the sentence as requested.",
+      "sourceSentence": "They have lunch at noon every day.",
+      "targetInstruction": "Change 'at noon every day' to 'right now' and update the verb tense.",
+      "answers": [
+        "They are having lunch right now.",
+        "They're having lunch right now."
+      ],
+      "hint": "In the expression 'have lunch', 'have' means 'eat' (dynamic!), so it CAN take Present Continuous.",
+      "explanation": "'Have lunch' is a dynamic action (eating), so when happening right now it takes Present Continuous: 'They are having lunch right now.'",
+      "audioText": "They are having lunch right now."
+    },
+    {
+      "id": "psc-12",
+      "type": "context-cloze",
+      "taskTitle": "At the Farmers' Market",
+      "instruction": "Complete the scene using Present Simple or Present Continuous (watch out for stative and dual-meaning verbs!).",
+      "text": "Every Saturday morning, Clara {{0}} (shop) at the outdoor farmers' market. Today she {{1}} (look) for fresh herbs and honey. Right now, a vendor is offering her a free sample of spiced apple cider. \"Mmm, this cider {{2}} (smell) incredible!\" she says. Clara {{3}} (believe) supporting local farmers is worth every penny.",
+      "blanks": [
+        {
+          "answers": [
+            "shops"
+          ]
+        },
+        {
+          "answers": [
+            "is looking",
+            "'s looking"
+          ]
+        },
+        {
+          "answers": [
+            "smells"
+          ]
+        },
+        {
+          "answers": [
+            "believes"
+          ]
+        }
+      ],
+      "hint": "Blank 0: Saturday routine. Blank 1: active search today. Blank 2: quality/aroma of the cider (stative!). Blank 3: mental state/opinion (stative!).",
+      "explanation": "1) 'shops' = weekly routine (Present Simple). 2) 'is looking' = active search happening today (Present Continuous). 3) 'smells' = stative quality of the drink (Present Simple, NOT 'is smelling'). 4) 'believes' = stative verb of opinion (Present Simple).",
+      "audioText": "Every Saturday morning, Clara shops at the outdoor farmers' market. Today she is looking for fresh herbs and honey. Right now, a vendor is offering her a free sample of spiced apple cider. Mmm, this cider smells incredible! she says. Clara believes supporting local farmers is worth every penny."
+    }
+  ]
+}

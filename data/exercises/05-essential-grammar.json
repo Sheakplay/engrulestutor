@@ -1,0 +1,887 @@
+{
+  "15-articles": [
+    {
+      "id": "art-1",
+      "type": "multiple-choice",
+      "taskTitle": "Zero Article with Abstract Nouns",
+      "instruction": "Choose the correct article to complete the sentence.",
+      "prompt": "___ patience is essential when you are teaching young children.",
+      "options": [
+        "A",
+        "An",
+        "The",
+        "— (no article)"
+      ],
+      "correctIndex": 3,
+      "hint": "Is 'patience' referring to a specific instance of patience or to the general quality?",
+      "explanation": "Use the zero article before uncountable abstract nouns like 'patience' when speaking in general. 'A/an' cannot be used with uncountable nouns, and 'the' would only fit if 'patience' were defined specifically (e.g., 'The patience she showed was remarkable').",
+      "audioText": "Patience is essential when you are teaching young children."
+    },
+    {
+      "id": "art-2",
+      "type": "multiple-choice",
+      "taskTitle": "Articles with Geographic Names",
+      "instruction": "Choose the correct article for the ocean name.",
+      "prompt": "Last summer we hiked near Mount Fuji and sailed across ___ Pacific Ocean.",
+      "options": [
+        "a",
+        "an",
+        "the",
+        "— (no article)"
+      ],
+      "correctIndex": 2,
+      "hint": "Oceans, seas, and rivers follow a strict rule with the definite article.",
+      "explanation": "Always use 'the' before the names of oceans, seas, rivers, and deserts (the Pacific Ocean, the Nile, the Sahara). Single mountains like Mount Fuji take no article.",
+      "audioText": "Last summer we hiked near Mount Fuji and sailed across the Pacific Ocean."
+    },
+    {
+      "id": "art-3",
+      "type": "fill-blank",
+      "taskTitle": "Sound Rule: Silent 'h'",
+      "instruction": "Fill in the blank with 'a', 'an', or 'the'.",
+      "prompt": "We waited for ___ hour outside the embassy before the doors opened.",
+      "answers": [
+        "an"
+      ],
+      "hint": "Pay attention to the first sound of 'hour', not its spelling.",
+      "explanation": "The 'h' in 'hour' is silent, so the word begins with a vowel sound (/aʊ/). Because 'a' vs. 'an' depends on sound rather than spelling, we say 'an hour'.",
+      "audioText": "We waited for an hour outside the embassy before the doors opened."
+    },
+    {
+      "id": "art-4",
+      "type": "fill-blank",
+      "taskTitle": "Sound Rule: Consonant /j/ Sound",
+      "instruction": "Fill in the blank with 'a', 'an', or 'the'.",
+      "prompt": "My cousin won a scholarship to study at ___ European university.",
+      "answers": [
+        "a"
+      ],
+      "hint": "Say 'European' aloud — does it start with a vowel sound or a 'y' consonant sound?",
+      "explanation": "Although 'European' starts with the vowel letter 'E', it is pronounced starting with the consonant sound /j/ ('yoo'). Therefore, it takes 'a', just like 'a university' and 'a useful idea'.",
+      "audioText": "My cousin won a scholarship to study at a European university."
+    },
+    {
+      "id": "art-5",
+      "type": "fill-blank",
+      "taskTitle": "Definite Article with Ordinals",
+      "instruction": "Fill in the blank with 'a', 'an', or 'the'.",
+      "prompt": "I read two reviews of the new restaurant, and ___ second review convinced me to book a table.",
+      "answers": [
+        "the"
+      ],
+      "hint": "Ordinal numbers like 'first', 'second', and 'third' point to one specific item.",
+      "explanation": "Use 'the' before ordinal numbers ('the first', 'the second') and when referring back to a specific item already identified in context.",
+      "audioText": "I read two reviews of the new restaurant, and the second review convinced me to book a table."
+    },
+    {
+      "id": "art-6",
+      "type": "word-builder",
+      "taskTitle": "Build a Sentence: Jobs & Professions",
+      "instruction": "Arrange the tiles in the correct order to form a natural English sentence.",
+      "prompt": "Form a sentence about someone's profession.",
+      "tiles": [
+        "in",
+        "works",
+        "an",
+        "My",
+        "Prague.",
+        "sister",
+        "architect",
+        "older",
+        "as"
+      ],
+      "answers": [
+        "My older sister works as an architect in Prague."
+      ],
+      "hint": "Start with 'My older sister' and remember to place 'an' before the profession 'architect'.",
+      "explanation": "Singular jobs and professions take 'a' or 'an' ('an architect'), while city names like 'Prague' take no article.",
+      "audioText": "My older sister works as an architect in Prague."
+    },
+    {
+      "id": "art-7",
+      "type": "word-builder",
+      "taskTitle": "Build a Sentence: Musical Instruments",
+      "instruction": "Arrange the tiles in the correct order to form a natural English sentence.",
+      "prompt": "Form a sentence about playing a musical instrument.",
+      "tiles": [
+        "on",
+        "violin",
+        "She",
+        "stage.",
+        "plays",
+        "a",
+        "beautifully",
+        "the",
+        "wooden"
+      ],
+      "answers": [
+        "She plays the violin beautifully on a wooden stage."
+      ],
+      "hint": "Musical instruments take 'the' after 'play', and 'wooden stage' is a singular countable noun mentioned for the first time.",
+      "explanation": "We use 'the' when talking about playing a musical instrument ('plays the violin') and 'a' before a non-specific singular countable noun ('a wooden stage').",
+      "audioText": "She plays the violin beautifully on a wooden stage."
+    },
+    {
+      "id": "art-8",
+      "type": "fix-mistake",
+      "taskTitle": "Uncountable Noun Trap",
+      "instruction": "Spot the grammar mistake and type the corrected word/phrase or full sentence.",
+      "sentence": "Could you give me an advice on how to prepare for the interview?",
+      "mistakePart": "an advice",
+      "correction": "some advice",
+      "answers": [
+        "some advice",
+        "advice",
+        "a piece of advice",
+        "Could you give me some advice on how to prepare for the interview?",
+        "Could you give me advice on how to prepare for the interview?",
+        "Could you give me a piece of advice on how to prepare for the interview?"
+      ],
+      "hint": "'Advice' is uncountable in English — can it take 'an'?",
+      "explanation": "'Advice' is an uncountable noun, so it can never follow 'a' or 'an'. Use 'some advice', 'advice', or 'a piece of advice' instead.",
+      "audioText": "Could you give me some advice on how to prepare for the interview?"
+    },
+    {
+      "id": "art-9",
+      "type": "fix-mistake",
+      "taskTitle": "Fix the Indefinite Article",
+      "instruction": "Spot the grammar mistake and type the corrected word/phrase or full sentence.",
+      "sentence": "He hopes to attend an university in Scotland next autumn.",
+      "mistakePart": "an university",
+      "correction": "a university",
+      "answers": [
+        "a university",
+        "He hopes to attend a university in Scotland next autumn."
+      ],
+      "hint": "Listen to the starting sound of 'university'.",
+      "explanation": "'University' begins with the consonant sound /j/ ('yoo-ni-ver-si-ty'), so it requires 'a university', not 'an university'.",
+      "audioText": "He hopes to attend a university in Scotland next autumn."
+    },
+    {
+      "id": "art-10",
+      "type": "transform",
+      "taskTitle": "Institution vs. Specific Building",
+      "instruction": "Rewrite the sentence as requested.",
+      "sourceSentence": "She went to hospital because she broke her arm.",
+      "targetInstruction": "Rewrite the sentence to show she went to the building as a visitor (replace 'because she broke her arm' with 'to visit her friend' and adjust the article).",
+      "answers": [
+        "She went to the hospital to visit her friend."
+      ],
+      "hint": "When someone visits a hospital (not as a patient), we refer to the specific building using 'the'.",
+      "explanation": "'Go to hospital' (zero article, especially in British English) emphasizes receiving medical treatment as a patient. Going there as a visitor refers to the physical building, so we use 'the hospital'.",
+      "audioText": "She went to the hospital to visit her friend."
+    },
+    {
+      "id": "art-11",
+      "type": "transform",
+      "taskTitle": "Naming a Profession",
+      "instruction": "Rewrite the sentence as requested.",
+      "sourceSentence": "He works in engineering.",
+      "targetInstruction": "Rewrite using the profession noun 'engineer' with the correct article (start with 'He is').",
+      "answers": [
+        "He is an engineer.",
+        "He's an engineer."
+      ],
+      "hint": "Remember that singular jobs always require 'a' or 'an', and check the first sound of 'engineer'.",
+      "explanation": "Unlike some other languages, English always requires 'a' or 'an' before a singular profession. Since 'engineer' starts with a vowel sound, use 'an engineer'.",
+      "audioText": "He is an engineer."
+    },
+    {
+      "id": "art-12",
+      "type": "context-cloze",
+      "taskTitle": "At the Weekend Market",
+      "instruction": "Complete the passage with the correct articles (a, an, or the).",
+      "text": "Yesterday I bought {{0}} (a / an / the) vintage camera at {{1}} (a / an / the) outdoor market near the river. {{2}} (A / An / The) seller was {{3}} (a / an / the) honest retired photographer who explained how every dial works.",
+      "blanks": [
+        {
+          "answers": [
+            "a"
+          ]
+        },
+        {
+          "answers": [
+            "an"
+          ]
+        },
+        {
+          "answers": [
+            "The",
+            "the"
+          ]
+        },
+        {
+          "answers": [
+            "an"
+          ]
+        }
+      ],
+      "hint": "Check first mentions vs. specific context, and listen for the silent 'h' in 'honest'.",
+      "explanation": "Use 'a' before 'vintage camera' (first mention, consonant sound), 'an' before 'outdoor market' (first mention, vowel sound), 'The' before 'seller' (specific person who sold that camera), and 'an' before 'honest' (silent 'h', vowel sound).",
+      "audioText": "Yesterday I bought a vintage camera at an outdoor market near the river. The seller was an honest retired photographer who explained how every dial works."
+    }
+  ],
+  "16-modal-verbs": [
+    {
+      "id": "mod-1",
+      "type": "multiple-choice",
+      "taskTitle": "Prohibition vs. Lack of Necessity",
+      "instruction": "Choose the modal verb that matches the meaning of the sentence.",
+      "prompt": "You ___ pay for the museum exhibition today because admission is free on Sundays.",
+      "options": [
+        "mustn't",
+        "don't have to",
+        "can't",
+        "shouldn't"
+      ],
+      "correctIndex": 1,
+      "hint": "Is paying forbidden, or is it simply not necessary?",
+      "explanation": "Use 'don't have to' when something is unnecessary or optional. 'Mustn't' means something is prohibited or against the rules, which does not match free admission.",
+      "audioText": "You don't have to pay for the museum exhibition today because admission is free on Sundays."
+    },
+    {
+      "id": "mod-2",
+      "type": "multiple-choice",
+      "taskTitle": "Negative Present Deduction",
+      "instruction": "Choose the correct modal to express strong negative certainty.",
+      "prompt": "That ___ be Liam at the front door; he is on a flight to Tokyo right now.",
+      "options": [
+        "mustn't",
+        "shouldn't",
+        "can't",
+        "doesn't have to"
+      ],
+      "correctIndex": 2,
+      "hint": "Which modal is the logical opposite of 'must' when expressing certainty?",
+      "explanation": "Use 'can't' when you are almost 100% sure something is impossible. Never use 'mustn't' for logical deduction.",
+      "audioText": "That can't be Liam at the front door; he is on a flight to Tokyo right now."
+    },
+    {
+      "id": "mod-3",
+      "type": "fill-blank",
+      "taskTitle": "Past Deduction from Evidence",
+      "instruction": "Complete the sentence with the correct past modal form of the words in brackets.",
+      "prompt": "The ground is covered in fresh snow, so it ___ (must / snow) heavily during the night.",
+      "answers": [
+        "must have snowed"
+      ],
+      "hint": "Past deduction uses 'modal + have + past participle (V3)'.",
+      "explanation": "Use 'must have + V3' ('must have snowed') when you have strong present evidence that something happened in the past.",
+      "audioText": "The ground is covered in fresh snow, so it must have snowed heavily during the night."
+    },
+    {
+      "id": "mod-4",
+      "type": "fill-blank",
+      "taskTitle": "Past Obligation",
+      "instruction": "Complete the sentence with the correct past form of the words in brackets.",
+      "prompt": "The elevator was out of order yesterday, so we ___ (have to / climb) six flights of stairs.",
+      "answers": [
+        "had to climb"
+      ],
+      "hint": "What is the Past Simple form of 'have to'?",
+      "explanation": "To express past obligation, use 'had to + base verb' ('had to climb'). Remember that 'must' has no past form for obligation.",
+      "audioText": "The elevator was out of order yesterday, so we had to climb six flights of stairs."
+    },
+    {
+      "id": "mod-5",
+      "type": "fill-blank",
+      "taskTitle": "Past Criticism & Regret",
+      "instruction": "Complete the sentence with the correct past modal form of the words in brackets.",
+      "prompt": "You ___ (should / check) the train timetable before leaving the hotel.",
+      "answers": [
+        "should have checked"
+      ],
+      "hint": "To criticize or regret a past action that did not happen, use 'should + have + V3'.",
+      "explanation": "'Should have + V3' ('should have checked') shows that checking the timetable was the right thing to do in the past, but it was not done.",
+      "audioText": "You should have checked the train timetable before leaving the hotel."
+    },
+    {
+      "id": "mod-6",
+      "type": "word-builder",
+      "taskTitle": "Build a Sentence: Polite Request",
+      "instruction": "Arrange the tiles in the correct order to form a polite question.",
+      "prompt": "Make a polite request for a document.",
+      "tiles": [
+        "contract",
+        "you",
+        "send",
+        "Could",
+        "today?",
+        "the",
+        "me",
+        "possibly",
+        "updated"
+      ],
+      "answers": [
+        "Could you possibly send me the updated contract today?"
+      ],
+      "hint": "Start with 'Could you possibly...' followed by the bare infinitive 'send'.",
+      "explanation": "Modal questions invert the modal and subject ('Could you...') and never use 'do/does'. Adding 'possibly' makes a request even more polite.",
+      "audioText": "Could you possibly send me the updated contract today?"
+    },
+    {
+      "id": "mod-7",
+      "type": "word-builder",
+      "taskTitle": "Build a Sentence: Specific Past Achievement",
+      "instruction": "Arrange the tiles in the correct order to form a natural English sentence.",
+      "prompt": "Describe a single successful past action in difficult conditions.",
+      "tiles": [
+        "able",
+        "pilot",
+        "heavy",
+        "safely.",
+        "was",
+        "Despite",
+        "to",
+        "the",
+        "fog,",
+        "land"
+      ],
+      "answers": [
+        "Despite heavy fog, the pilot was able to land safely."
+      ],
+      "hint": "Begin with 'Despite heavy fog,' and use 'was able to + V1'.",
+      "explanation": "For a single successful achievement on a specific past occasion, use 'was/were able to' (or 'managed to'), not 'could'.",
+      "audioText": "Despite heavy fog, the pilot was able to land safely."
+    },
+    {
+      "id": "mod-8",
+      "type": "fix-mistake",
+      "taskTitle": "No 'to' After Pure Modals",
+      "instruction": "Spot the grammar mistake and type the corrected word/phrase or full sentence.",
+      "sentence": "Every employee must to complete the safety training by Friday.",
+      "mistakePart": "must to complete",
+      "correction": "must complete",
+      "answers": [
+        "must complete",
+        "Every employee must complete the safety training by Friday."
+      ],
+      "hint": "Pure modals like 'must', 'can', and 'should' are followed directly by the base verb.",
+      "explanation": "Pure modal verbs never take 'to' before the main verb. Write 'must complete' (or use the semi-modal 'has to complete').",
+      "audioText": "Every employee must complete the safety training by Friday."
+    },
+    {
+      "id": "mod-9",
+      "type": "fix-mistake",
+      "taskTitle": "Negative Past Deduction",
+      "instruction": "Spot the grammar mistake and type the corrected word/phrase or full sentence.",
+      "sentence": "She mustn't have seen your message because her phone was turned off.",
+      "mistakePart": "mustn't have seen",
+      "correction": "can't have seen",
+      "answers": [
+        "can't have seen",
+        "couldn't have seen",
+        "cannot have seen",
+        "could not have seen",
+        "She can't have seen your message because her phone was turned off.",
+        "She couldn't have seen your message because her phone was turned off.",
+        "She cannot have seen your message because her phone was turned off.",
+        "She could not have seen your message because her phone was turned off."
+      ],
+      "hint": "We do not use 'mustn't have' to say something was impossible in the past.",
+      "explanation": "To express strong certainty that something did NOT happen in the past, use 'can't have + V3' or 'couldn't have + V3', never 'mustn't have'.",
+      "audioText": "She can't have seen your message because her phone was turned off."
+    },
+    {
+      "id": "mod-10",
+      "type": "transform",
+      "taskTitle": "Expressing Past Regret",
+      "instruction": "Rewrite the sentence as requested.",
+      "sourceSentence": "It was a mistake for you to leave your bike unlocked.",
+      "targetInstruction": "Rewrite using 'shouldn't have' (start with 'You').",
+      "answers": [
+        "You shouldn't have left your bike unlocked.",
+        "You should not have left your bike unlocked."
+      ],
+      "hint": "Use 'shouldn't have' + the past participle of 'leave' ('left').",
+      "explanation": "'Shouldn't have + V3' expresses criticism or regret about a past action that was a bad idea.",
+      "audioText": "You shouldn't have left your bike unlocked."
+    },
+    {
+      "id": "mod-11",
+      "type": "transform",
+      "taskTitle": "Continuous Deduction",
+      "instruction": "Rewrite the sentence as requested.",
+      "sourceSentence": "I am almost certain that Nadia is working in the lab right now.",
+      "targetInstruction": "Rewrite using 'must be' to express strong present deduction (start with 'Nadia').",
+      "answers": [
+        "Nadia must be working in the lab right now."
+      ],
+      "hint": "For an action happening right now, use 'must + be + V-ing'.",
+      "explanation": "Use 'must be + V-ing' ('must be working') to make a strong deduction about an activity in progress at the present moment.",
+      "audioText": "Nadia must be working in the lab right now."
+    },
+    {
+      "id": "mod-12",
+      "type": "context-cloze",
+      "taskTitle": "The Night of the Power Outage",
+      "instruction": "Complete the passage with the correct modal forms of the verbs in brackets.",
+      "text": "When the power went out last night, we {{0}} (have to / use) flashlights to find our way downstairs. My brother {{1}} (must / forget) to charge the emergency lantern, because it wouldn't turn on. Luckily, our neighbor {{2}} (be able to / lend) us spare batteries. Next time, we {{3}} (should / keep) extra batteries in the kitchen drawer.",
+      "blanks": [
+        {
+          "answers": [
+            "had to use"
+          ]
+        },
+        {
+          "answers": [
+            "must have forgotten"
+          ]
+        },
+        {
+          "answers": [
+            "was able to lend"
+          ]
+        },
+        {
+          "answers": [
+            "should keep"
+          ]
+        }
+      ],
+      "hint": "Match each blank to its time and meaning: past obligation, past deduction, specific past success, and future advice.",
+      "explanation": "Use 'had to use' (past obligation), 'must have forgotten' (past deduction from evidence), 'was able to lend' (single past achievement), and 'should keep' (advice/recommendation).",
+      "audioText": "When the power went out last night, we had to use flashlights to find our way downstairs. My brother must have forgotten to charge the emergency lantern, because it wouldn't turn on. Luckily, our neighbor was able to lend us spare batteries. Next time, we should keep extra batteries in the kitchen drawer."
+    }
+  ],
+  "17-conditionals": [
+    {
+      "id": "con-1",
+      "type": "multiple-choice",
+      "taskTitle": "Second Conditional Advice",
+      "instruction": "Choose the correct verb form for this hypothetical advice.",
+      "prompt": "If I ___ you, I would read the lease carefully before signing it.",
+      "options": [
+        "am",
+        "were",
+        "will be",
+        "would be"
+      ],
+      "correctIndex": 1,
+      "hint": "Which form of 'be' is standard in Second Conditional advice?",
+      "explanation": "In the Second Conditional, use Past Simple in the 'if'-clause, and use 'were' in the fixed advice expression 'If I were you'. Never put 'will' or 'would' inside the 'if'-clause.",
+      "audioText": "If I were you, I would read the lease carefully before signing it."
+    },
+    {
+      "id": "con-2",
+      "type": "multiple-choice",
+      "taskTitle": "Mixed Conditional (Past → Present)",
+      "instruction": "Choose the verb form that links an unreal past decision to a present result.",
+      "prompt": "If Maya had accepted the job in Berlin three years ago, she ___ in Germany now.",
+      "options": [
+        "will live",
+        "would have lived",
+        "would live",
+        "lived"
+      ],
+      "correctIndex": 2,
+      "hint": "Notice the time marker 'now' at the end of the result clause!",
+      "explanation": "This is a Mixed Conditional: an unreal past condition ('had accepted') paired with an imaginary present result ('would live ... now'). 'Would have lived' would refer only to the past.",
+      "audioText": "If Maya had accepted the job in Berlin three years ago, she would live in Germany now."
+    },
+    {
+      "id": "con-3",
+      "type": "fill-blank",
+      "taskTitle": "First Conditional Condition Clause",
+      "instruction": "Complete the sentence with the correct form of the verb in brackets.",
+      "prompt": "If the parcel ___ (arrive) before noon, I will bring it to your office.",
+      "answers": [
+        "arrives"
+      ],
+      "hint": "First Conditional uses Present Simple in the 'if'-clause — remember third-person singular '-s'.",
+      "explanation": "Even though the event is in the future, the 'if'-clause in a First Conditional uses Present Simple ('arrives'), never 'will arrive'.",
+      "audioText": "If the parcel arrives before noon, I will bring it to your office."
+    },
+    {
+      "id": "con-4",
+      "type": "fill-blank",
+      "taskTitle": "Third Conditional Result Clause",
+      "instruction": "Complete the sentence with the correct Third Conditional form of the verb in brackets.",
+      "prompt": "If they had booked the hotel earlier, they ___ (pay) half the price.",
+      "answers": [
+        "would have paid",
+        "'d have paid"
+      ],
+      "hint": "Third Conditional result clause formula: 'would + have + V3'. What is V3 of 'pay'?",
+      "explanation": "Third Conditional imagines a different past result using 'would have + past participle' ('would have paid'). Note the irregular spelling 'paid' (not 'payed').",
+      "audioText": "If they had booked the hotel earlier, they would have paid half the price."
+    },
+    {
+      "id": "con-5",
+      "type": "fill-blank",
+      "taskTitle": "Past Regret with 'Wish'",
+      "instruction": "Complete the sentence with the correct form of the verb in brackets.",
+      "prompt": "I wish I ___ (listen) to your advice before buying that used car.",
+      "answers": [
+        "had listened",
+        "'d listened"
+      ],
+      "hint": "To express regret about a past mistake, follow 'wish' with Past Perfect.",
+      "explanation": "Use 'wish + Past Perfect' ('had listened') when wishing that something in the past had happened differently. Past Simple after 'wish' is used for present wishes.",
+      "audioText": "I wish I had listened to your advice before buying that used car."
+    },
+    {
+      "id": "con-6",
+      "type": "word-builder",
+      "taskTitle": "Build a Sentence: Zero Conditional Fact",
+      "instruction": "Arrange the tiles in the correct order to state a scientific fact.",
+      "prompt": "Build a Zero Conditional sentence.",
+      "tiles": [
+        "boils.",
+        "water",
+        "If",
+        "degrees,",
+        "to",
+        "you",
+        "it",
+        "100",
+        "heat"
+      ],
+      "answers": [
+        "If you heat water to 100 degrees, it boils."
+      ],
+      "hint": "Start with 'If you heat...' and place the comma before the main clause 'it boils.'",
+      "explanation": "Zero Conditional uses Present Simple in both clauses ('heat' → 'boils') to state universal truths and scientific laws.",
+      "audioText": "If you heat water to 100 degrees, it boils."
+    },
+    {
+      "id": "con-7",
+      "type": "word-builder",
+      "taskTitle": "Build a Sentence: Third Conditional",
+      "instruction": "Arrange the tiles in the correct order to form a Third Conditional sentence.",
+      "prompt": "Start with the result clause ('We...').",
+      "tiles": [
+        "flight",
+        "if",
+        "missed",
+        "We",
+        "hadn't",
+        "would",
+        "Alex",
+        "have",
+        "called.",
+        "our"
+      ],
+      "answers": [
+        "We would have missed our flight if Alex hadn't called."
+      ],
+      "hint": "No comma is needed when the main clause ('We would have missed...') comes before 'if'.",
+      "explanation": "Third Conditional pairs 'would have + V3' in the result clause with 'had/hadn't + V3' in the 'if'-clause to describe an unreal past scenario.",
+      "audioText": "We would have missed our flight if Alex hadn't called."
+    },
+    {
+      "id": "con-8",
+      "type": "fix-mistake",
+      "taskTitle": "No 'Will' in the If-Clause",
+      "instruction": "Spot the grammar mistake and type the corrected word/phrase or full sentence.",
+      "sentence": "If it will rain tomorrow morning, we will move the ceremony indoors.",
+      "mistakePart": "will rain",
+      "correction": "rains",
+      "answers": [
+        "rains",
+        "If it rains tomorrow morning, we will move the ceremony indoors."
+      ],
+      "hint": "Look closely at the verb right after 'If it'.",
+      "explanation": "In a First Conditional sentence, use Present Simple ('rains') in the 'if'-clause and keep 'will' only in the main result clause.",
+      "audioText": "If it rains tomorrow morning, we will move the ceremony indoors."
+    },
+    {
+      "id": "con-9",
+      "type": "fix-mistake",
+      "taskTitle": "Double Negative with 'Unless'",
+      "instruction": "Spot the grammar mistake and type the corrected word/phrase or full sentence.",
+      "sentence": "You cannot borrow library books unless you don't show a valid student card.",
+      "mistakePart": "don't show",
+      "correction": "show",
+      "answers": [
+        "show",
+        "You cannot borrow library books unless you show a valid student card."
+      ],
+      "hint": "Remember that 'unless' already means 'if ... not'.",
+      "explanation": "Because 'unless' contains a negative meaning ('if you do NOT show'), adding 'don't' creates an illogical double negative. Use the affirmative verb 'show' after 'unless'.",
+      "audioText": "You cannot borrow library books unless you show a valid student card."
+    },
+    {
+      "id": "con-10",
+      "type": "transform",
+      "taskTitle": "Rewriting with 'Unless'",
+      "instruction": "Rewrite the sentence as requested.",
+      "sourceSentence": "If we don't leave right now, we will miss the opening act.",
+      "targetInstruction": "Rewrite using 'Unless' (keep the same meaning).",
+      "answers": [
+        "Unless we leave right now, we will miss the opening act.",
+        "Unless we leave right now, we'll miss the opening act."
+      ],
+      "hint": "Replace 'If we don't leave' with 'Unless we leave'.",
+      "explanation": "'Unless + affirmative verb' is equivalent to 'if + negative verb'. Replacing 'If we don't leave' with 'Unless we leave' keeps the exact meaning.",
+      "audioText": "Unless we leave right now, we will miss the opening act."
+    },
+    {
+      "id": "con-11",
+      "type": "transform",
+      "taskTitle": "Imagining a Different Past",
+      "instruction": "Rewrite the sentence as requested.",
+      "sourceSentence": "He didn't set his alarm, so he overslept.",
+      "targetInstruction": "Rewrite as a Third Conditional sentence starting with 'If he'.",
+      "answers": [
+        "If he had set his alarm, he wouldn't have overslept.",
+        "If he had set his alarm, he would not have overslept.",
+        "If he'd set his alarm, he wouldn't have overslept.",
+        "If he'd set his alarm, he would not have overslept."
+      ],
+      "hint": "Reverse both facts from negative/affirmative and use 'had + V3' → 'wouldn't have + V3'.",
+      "explanation": "To imagine the opposite past outcome, use Past Perfect ('had set') in the 'if'-clause and 'wouldn't have + V3' ('wouldn't have overslept') in the main clause.",
+      "audioText": "If he had set his alarm, he wouldn't have overslept."
+    },
+    {
+      "id": "con-12",
+      "type": "context-cloze",
+      "taskTitle": "Looking Back and Ahead",
+      "instruction": "Complete the passage with the correct conditional verb forms.",
+      "text": "Sometimes I wonder how different my life would be today. If I {{0}} (not / move) to London in 2019, I {{1}} (never / meet) my business partner. Still, if I {{2}} (have) more free time these days, I would take evening photography classes. Luckily, if our next launch {{3}} (go) smoothly, we will take a full month off in August.",
+      "blanks": [
+        {
+          "answers": [
+            "hadn't moved",
+            "had not moved"
+          ]
+        },
+        {
+          "answers": [
+            "would never have met",
+            "would have never met",
+            "'d never have met"
+          ]
+        },
+        {
+          "answers": [
+            "had"
+          ]
+        },
+        {
+          "answers": [
+            "goes"
+          ]
+        }
+      ],
+      "hint": "Identify each conditional type: 3rd Conditional (2019), 2nd Conditional (these days), and 1st Conditional (next launch).",
+      "explanation": "Blanks 0–1 form a Third Conditional about 2019 ('hadn't moved' → 'would never have met'). Blank 2 is a Second Conditional about the present ('had'). Blank 3 is a First Conditional about a likely future event ('goes').",
+      "audioText": "Sometimes I wonder how different my life would be today. If I hadn't moved to London in 2019, I would never have met my business partner. Still, if I had more free time these days, I would take evening photography classes. Luckily, if our next launch goes smoothly, we will take a full month off in August."
+    }
+  ],
+  "18-passive-voice": [
+    {
+      "id": "pv-1",
+      "type": "multiple-choice",
+      "taskTitle": "Agent ('by') vs. Instrument ('with')",
+      "instruction": "Choose the correct preposition to complete the passive sentence.",
+      "prompt": "The wooden statue was carved ___ a sharp chisel over several months.",
+      "options": [
+        "by",
+        "with",
+        "from",
+        "of"
+      ],
+      "correctIndex": 1,
+      "hint": "Is 'a sharp chisel' the person who carved the statue or the tool that was used?",
+      "explanation": "Use 'with' before tools, instruments, and materials ('carved with a sharp chisel'). Use 'by' for the person or agent who performed the action ('carved by a local artist').",
+      "audioText": "The wooden statue was carved with a sharp chisel over several months."
+    },
+    {
+      "id": "pv-2",
+      "type": "multiple-choice",
+      "taskTitle": "Intransitive Verbs Cannot Be Passive",
+      "instruction": "Choose the grammatically correct verb form.",
+      "prompt": "A sudden power outage ___ across the entire district during the thunderstorm.",
+      "options": [
+        "was happened",
+        "has been happened",
+        "happened",
+        "is being happened"
+      ],
+      "correctIndex": 2,
+      "hint": "Can the verb 'happen' take a direct object?",
+      "explanation": "'Happen' is an intransitive verb (it has no direct object), so it can NEVER be used in the passive voice. Use the active Past Simple form 'happened'.",
+      "audioText": "A sudden power outage happened across the entire district during the thunderstorm."
+    },
+    {
+      "id": "pv-3",
+      "type": "fill-blank",
+      "taskTitle": "Present Continuous Passive",
+      "instruction": "Complete the sentence with the Present Continuous Passive of the verb in brackets.",
+      "prompt": "Please use the side entrance because the main lobby ___ (paint) right now.",
+      "answers": [
+        "is being painted"
+      ],
+      "hint": "Present Continuous Passive formula: 'am/is/are + being + V3'.",
+      "explanation": "Because the action is in progress right now and the lobby receives the action, use Present Continuous Passive: 'is being painted'. Never leave out 'being'.",
+      "audioText": "Please use the side entrance because the main lobby is being painted right now."
+    },
+    {
+      "id": "pv-4",
+      "type": "fill-blank",
+      "taskTitle": "Present Perfect Passive",
+      "instruction": "Complete the sentence with the Present Perfect Passive of the verb in brackets.",
+      "prompt": "Over three hundred trees ___ (plant) in the city park since April.",
+      "answers": [
+        "have been planted"
+      ],
+      "hint": "Present Perfect Passive formula: 'have/has + been + V3'. Check whether 'trees' is plural.",
+      "explanation": "'Since April' signals Present Perfect, and the plural subject 'trees' receives the action, so we use 'have been planted'.",
+      "audioText": "Over three hundred trees have been planted in the city park since April."
+    },
+    {
+      "id": "pv-5",
+      "type": "fill-blank",
+      "taskTitle": "Modal Passive",
+      "instruction": "Complete the sentence with the correct Modal Passive form of the words in brackets.",
+      "prompt": "All safety helmets ___ (must / wear) inside the construction zone.",
+      "answers": [
+        "must be worn"
+      ],
+      "hint": "Modal Passive formula: 'modal + be + V3'. What is V3 of 'wear'?",
+      "explanation": "After a modal verb, form the passive with 'be + past participle'. The past participle of 'wear' is 'worn', giving 'must be worn'.",
+      "audioText": "All safety helmets must be worn inside the construction zone."
+    },
+    {
+      "id": "pv-6",
+      "type": "word-builder",
+      "taskTitle": "Build a Sentence: Past Simple Passive",
+      "instruction": "Arrange the tiles in the correct order to form a passive news sentence.",
+      "prompt": "Focus on the ancient manuscript first.",
+      "tiles": [
+        "discovered",
+        "hikers.",
+        "ancient",
+        "two",
+        "The",
+        "by",
+        "manuscript",
+        "local",
+        "was"
+      ],
+      "answers": [
+        "The ancient manuscript was discovered by two local hikers."
+      ],
+      "hint": "Start with 'The ancient manuscript' and use 'was + V3 + by + agent'.",
+      "explanation": "Past Simple Passive uses 'was/were + V3' ('was discovered'), and 'by two local hikers' introduces the specific agents because that detail is important.",
+      "audioText": "The ancient manuscript was discovered by two local hikers."
+    },
+    {
+      "id": "pv-7",
+      "type": "word-builder",
+      "taskTitle": "Build a Sentence: Impersonal Reporting",
+      "instruction": "Arrange the tiles in the correct order to form a formal news sentence.",
+      "prompt": "Use the passive reporting pattern 'is believed to...'",
+      "tiles": [
+        "worth",
+        "is",
+        "painting",
+        "to",
+        "The",
+        "millions.",
+        "believed",
+        "missing",
+        "be"
+      ],
+      "answers": [
+        "The missing painting is believed to be worth millions."
+      ],
+      "hint": "Follow the pattern: Subject + 'is believed to be' + complement.",
+      "explanation": "Impersonal passive reporting ('is believed to be', 'is said to be') is widely used in journalism and formal writing to state widely held estimates without naming a single source.",
+      "audioText": "The missing painting is believed to be worth millions."
+    },
+    {
+      "id": "pv-8",
+      "type": "fix-mistake",
+      "taskTitle": "Missing 'been' in Perfect Passive",
+      "instruction": "Spot the grammar mistake and type the corrected word/phrase or full sentence.",
+      "sentence": "All conference invitations have sent to the speakers this morning.",
+      "mistakePart": "have sent",
+      "correction": "have been sent",
+      "answers": [
+        "have been sent",
+        "All conference invitations have been sent to the speakers this morning."
+      ],
+      "hint": "Can invitations send themselves? Check the Present Perfect Passive formula.",
+      "explanation": "'Invitations' are the receiver of the action, not the doer. Present Perfect Passive requires 'have/has + been + V3' ('have been sent').",
+      "audioText": "All conference invitations have been sent to the speakers this morning."
+    },
+    {
+      "id": "pv-9",
+      "type": "fix-mistake",
+      "taskTitle": "Intransitive Verb in Passive",
+      "instruction": "Spot the grammar mistake and type the corrected word/phrase or full sentence.",
+      "sentence": "The overnight train from Vienna was arrived twenty minutes ahead of schedule.",
+      "mistakePart": "was arrived",
+      "correction": "arrived",
+      "answers": [
+        "arrived",
+        "The overnight train from Vienna arrived twenty minutes ahead of schedule."
+      ],
+      "hint": "'Arrive' is an intransitive verb — can it take 'was' before it?",
+      "explanation": "Intransitive verbs like 'arrive', 'happen', 'appear', and 'die' cannot form a passive. Use the active Past Simple 'arrived'.",
+      "audioText": "The overnight train from Vienna arrived twenty minutes ahead of schedule."
+    },
+    {
+      "id": "pv-10",
+      "type": "transform",
+      "taskTitle": "Active to Passive (Omitting Empty Agent)",
+      "instruction": "Rewrite the sentence as requested.",
+      "sourceSentence": "Someone stole Elena's laptop from the library desk.",
+      "targetInstruction": "Rewrite in the Passive Voice (start with 'Elena's laptop' and omit the unknown agent).",
+      "answers": [
+        "Elena's laptop was stolen from the library desk."
+      ],
+      "hint": "Use Past Simple Passive ('was + V3' of 'steal') and do not include 'by someone'.",
+      "explanation": "When the agent is unknown ('someone'), omit 'by someone' in the passive sentence. Past Simple Passive of 'steal' is 'was stolen'.",
+      "audioText": "Elena's laptop was stolen from the library desk."
+    },
+    {
+      "id": "pv-11",
+      "type": "transform",
+      "taskTitle": "Future Simple Active to Passive",
+      "instruction": "Rewrite the sentence as requested.",
+      "sourceSentence": "The committee will announce the final results tomorrow.",
+      "targetInstruction": "Rewrite in the Passive Voice starting with 'The final results'.",
+      "answers": [
+        "The final results will be announced by the committee tomorrow.",
+        "The final results will be announced tomorrow by the committee."
+      ],
+      "hint": "Future Simple Passive formula: 'will + be + V3'. Include 'by the committee'.",
+      "explanation": "Change 'will announce' to 'will be announced', move 'The final results' to the subject position, and introduce the specific agent with 'by the committee'.",
+      "audioText": "The final results will be announced by the committee tomorrow."
+    },
+    {
+      "id": "pv-12",
+      "type": "context-cloze",
+      "taskTitle": "Restoring a Historic Landmark",
+      "instruction": "Complete the news report with the correct passive verb forms.",
+      "text": "The historic clock tower {{0}} (build) in 1894 and quickly became a beloved landmark. Right now, its cracked stone facade {{1}} (restore) by a team of specialist architects. So far, the original bronze bells {{2}} (clean) and tuned with extreme care. Once the work is finished, the tower {{3}} (reopen) to the public next spring.",
+      "blanks": [
+        {
+          "answers": [
+            "was built"
+          ]
+        },
+        {
+          "answers": [
+            "is being restored"
+          ]
+        },
+        {
+          "answers": [
+            "have been cleaned"
+          ]
+        },
+        {
+          "answers": [
+            "will be reopened"
+          ]
+        }
+      ],
+      "hint": "Watch the time markers: 'in 1894' (Past Simple), 'Right now' (Present Continuous), 'So far' (Present Perfect), and 'next spring' (Future Simple).",
+      "explanation": "Each time clue selects a different passive tense: 'was built' (1894, Past Simple), 'is being restored' (Right now, Present Continuous), 'have been cleaned' (So far, Present Perfect), and 'will be reopened' (next spring, Future Simple).",
+      "audioText": "The historic clock tower was built in 1894 and quickly became a beloved landmark. Right now, its cracked stone facade is being restored by a team of specialist architects. So far, the original bronze bells have been cleaned and tuned with extreme care. Once the work is finished, the tower will be reopened to the public next spring."
+    }
+  ]
+}

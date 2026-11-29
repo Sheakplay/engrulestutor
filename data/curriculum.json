@@ -1,0 +1,232 @@
+{
+  "title": "English Grammar Academy",
+  "subtitle": "Interactive English Grammar Trainer",
+  "modules": [
+    {
+      "id": "present-tenses",
+      "title": "1. Present Tenses",
+      "exerciseFile": "data/exercises/01-present-tenses.json",
+      "lessons": [
+        {
+          "id": "01-present-simple",
+          "number": 1,
+          "title": "Present Simple",
+          "shortDesc": "Habits, routines, facts, permanent states, and timetables",
+          "level": "A2–B1",
+          "ruleFile": "rules/01-present-simple.md"
+        },
+        {
+          "id": "02-present-continuous",
+          "number": 2,
+          "title": "Present Continuous",
+          "shortDesc": "Actions happening now, temporary situations, and future arrangements",
+          "level": "A2–B1",
+          "ruleFile": "rules/02-present-continuous.md"
+        },
+        {
+          "id": "03-present-perfect",
+          "number": 3,
+          "title": "Present Perfect",
+          "shortDesc": "Life experiences, unfinished time, and past actions with present results",
+          "level": "B1",
+          "ruleFile": "rules/03-present-perfect.md"
+        },
+        {
+          "id": "04-present-perfect-continuous",
+          "number": 4,
+          "title": "Present Perfect Continuous",
+          "shortDesc": "Duration of ongoing activities and visible evidence of recent actions",
+          "level": "B1–B2",
+          "ruleFile": "rules/04-present-perfect-continuous.md"
+        }
+      ]
+    },
+    {
+      "id": "past-tenses",
+      "title": "2. Past Tenses",
+      "exerciseFile": "data/exercises/02-past-tenses.json",
+      "lessons": [
+        {
+          "id": "05-past-simple",
+          "number": 5,
+          "title": "Past Simple",
+          "shortDesc": "Completed actions at a definite past time and sequences of events",
+          "level": "A2–B1",
+          "ruleFile": "rules/05-past-simple.md"
+        },
+        {
+          "id": "06-past-continuous",
+          "number": 6,
+          "title": "Past Continuous",
+          "shortDesc": "Background actions in progress and interrupted past events",
+          "level": "B1",
+          "ruleFile": "rules/06-past-continuous.md"
+        },
+        {
+          "id": "07-past-perfect",
+          "number": 7,
+          "title": "Past Perfect",
+          "shortDesc": "An earlier past action completed before another past moment",
+          "level": "B1–B2",
+          "ruleFile": "rules/07-past-perfect.md"
+        },
+        {
+          "id": "08-past-perfect-continuous",
+          "number": 8,
+          "title": "Past Perfect Continuous",
+          "shortDesc": "Duration of an ongoing action leading up to a past point",
+          "level": "B2",
+          "ruleFile": "rules/08-past-perfect-continuous.md"
+        }
+      ]
+    },
+    {
+      "id": "future-tenses",
+      "title": "3. Future Tenses",
+      "exerciseFile": "data/exercises/03-future-tenses.json",
+      "lessons": [
+        {
+          "id": "09-future-simple",
+          "number": 9,
+          "title": "Future Simple (will vs going to)",
+          "shortDesc": "Spontaneous decisions, promises, predictions, and prior plans",
+          "level": "A2–B1",
+          "ruleFile": "rules/09-future-simple.md"
+        },
+        {
+          "id": "10-future-continuous",
+          "number": 10,
+          "title": "Future Continuous",
+          "shortDesc": "Actions in progress at a specific future time and polite inquiries",
+          "level": "B1–B2",
+          "ruleFile": "rules/10-future-continuous.md"
+        },
+        {
+          "id": "11-future-perfect",
+          "number": 11,
+          "title": "Future Perfect",
+          "shortDesc": "Actions completed before a specific deadline in the future",
+          "level": "B2",
+          "ruleFile": "rules/11-future-perfect.md"
+        },
+        {
+          "id": "12-future-perfect-continuous",
+          "number": 12,
+          "title": "Future Perfect Continuous",
+          "shortDesc": "How long an action will have been continuing up to a future point",
+          "level": "B2",
+          "ruleFile": "rules/12-future-perfect-continuous.md"
+        }
+      ]
+    },
+    {
+      "id": "tense-contrasts",
+      "title": "4. Tricky Tense Contrasts",
+      "exerciseFile": "data/exercises/04-tense-contrasts.json",
+      "lessons": [
+        {
+          "id": "13-past-simple-vs-present-perfect",
+          "number": 13,
+          "title": "Past Simple vs Present Perfect",
+          "shortDesc": "Finished past time vs connection to the present",
+          "level": "B1–B2",
+          "ruleFile": "rules/13-past-simple-vs-present-perfect.md"
+        },
+        {
+          "id": "14-present-simple-vs-continuous",
+          "number": 14,
+          "title": "Present Simple vs Continuous & Stative Verbs",
+          "shortDesc": "Dynamic vs stative verbs and verbs that change meaning",
+          "level": "B1–B2",
+          "ruleFile": "rules/14-present-simple-vs-continuous.md"
+        }
+      ]
+    },
+    {
+      "id": "essential-grammar",
+      "title": "5. Essential Grammar",
+      "exerciseFile": "data/exercises/05-essential-grammar.json",
+      "lessons": [
+        {
+          "id": "15-articles",
+          "number": 15,
+          "title": "Articles (a, an, the, zero article)",
+          "shortDesc": "Indefinite, definite, and zero article rules with tricky exceptions",
+          "level": "B1–B2",
+          "ruleFile": "rules/15-articles.md"
+        },
+        {
+          "id": "16-modal-verbs",
+          "number": 16,
+          "title": "Modal Verbs",
+          "shortDesc": "Ability, obligation, advice, deduction, and past modals",
+          "level": "B1–B2",
+          "ruleFile": "rules/16-modal-verbs.md"
+        },
+        {
+          "id": "17-conditionals",
+          "number": 17,
+          "title": "Conditionals (0, 1st, 2nd, 3rd & Mixed)",
+          "shortDesc": "Real, unreal, hypothetical past, and mixed conditional clauses",
+          "level": "B1–B2",
+          "ruleFile": "rules/17-conditionals.md"
+        },
+        {
+          "id": "18-passive-voice",
+          "number": 18,
+          "title": "Passive Voice",
+          "shortDesc": "Forming the passive across tenses, modals, and choosing active vs passive",
+          "level": "B1–B2",
+          "ruleFile": "rules/18-passive-voice.md"
+        }
+      ]
+    },
+    {
+      "id": "patterns-modifiers",
+      "title": "6. Everyday Patterns & Modifiers",
+      "exerciseFile": "data/exercises/06-patterns-modifiers.json",
+      "lessons": [
+        {
+          "id": "19-prepositions-of-time",
+          "number": 19,
+          "title": "Prepositions of Time (by, until, for, during)",
+          "shortDesc": "Deadlines with 'by' (not later than) vs 'until', 'for' vs 'during', and in/on/at",
+          "level": "A2–B2",
+          "ruleFile": "rules/19-prepositions-of-time.md"
+        },
+        {
+          "id": "20-relative-clauses",
+          "number": 20,
+          "title": "Relative Clauses (who, which, that, whose)",
+          "shortDesc": "Relative pronouns for people and things, defining vs non-defining clauses",
+          "level": "B1–B2",
+          "ruleFile": "rules/20-relative-clauses.md"
+        },
+        {
+          "id": "21-comparatives-superlatives",
+          "number": 21,
+          "title": "Comparatives & Superlatives (-er than, more...than)",
+          "shortDesc": "Comparing people and things with -er/more + than, as...as, and superlatives",
+          "level": "A2–B1",
+          "ruleFile": "rules/21-comparatives-superlatives.md"
+        },
+        {
+          "id": "22-reflexive-pronouns",
+          "number": 22,
+          "title": "Reflexive & Emphatic Pronouns (myself, yourself...)",
+          "shortDesc": "Using reflexive pronouns for self-directed actions, emphasis, and 'by myself'",
+          "level": "A2–B1",
+          "ruleFile": "rules/22-reflexive-pronouns.md"
+        },
+        {
+          "id": "23-gerunds-infinitives",
+          "number": 23,
+          "title": "Gerunds & Infinitives (without + -ing, verb patterns)",
+          "shortDesc": "Preposition + -ing (without/before/by + -ing) and key gerund vs infinitive verbs",
+          "level": "B1–B2",
+          "ruleFile": "rules/23-gerunds-infinitives.md"
+        }
+      ]
+    }
+  ]
+}

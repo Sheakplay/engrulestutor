@@ -1,0 +1,897 @@
+{
+  "09-future-simple": [
+    {
+      "id": "fs-1",
+      "type": "multiple-choice",
+      "taskTitle": "Spontaneous Decision",
+      "instruction": "Choose the most natural option for a decision made at the moment of speaking.",
+      "prompt": "\"We're completely out of milk.\" — \"Don't worry, I ___ to the corner shop right now.\"",
+      "options": [
+        "am going to go",
+        "'ll go",
+        "going to go",
+        "will going"
+      ],
+      "correctIndex": 1,
+      "hint": "The speaker only just found out there is no milk, so this is an on-the-spot decision.",
+      "explanation": "Use 'will' ('ll + V1) for spontaneous decisions made at the moment of speaking. 'Am going to go' implies you had already planned the trip earlier, while 'going to go' and 'will going' are grammatically incorrect.",
+      "audioText": "We're completely out of milk. Don't worry, I'll go to the corner shop right now."
+    },
+    {
+      "id": "fs-2",
+      "type": "multiple-choice",
+      "taskTitle": "Prediction with Evidence vs Opinion",
+      "instruction": "Choose the best form based on the context.",
+      "prompt": "Look at how fast that cyclist is approaching the sharp corner! He ___ off his bike!",
+      "options": [
+        "will fall",
+        "is going to fall",
+        "falls",
+        "will have fallen"
+      ],
+      "correctIndex": 1,
+      "hint": "Notice the clue 'Look at how fast...'—there is visible physical evidence right in front of the speaker.",
+      "explanation": "Use 'be going to' ('is going to fall') for predictions backed by clear present evidence that you can see, hear, or feel right now. 'Will fall' is used more for general opinions or guesses without immediate visual proof.",
+      "audioText": "Look at how fast that cyclist is approaching the sharp corner! He is going to fall off his bike!"
+    },
+    {
+      "id": "fs-3",
+      "type": "fill-blank",
+      "taskTitle": "Prior Intention",
+      "instruction": "Complete the sentence using 'will' or 'be going to' with the verb in brackets.",
+      "prompt": "We have already saved enough money, so we ___ (buy) a used camper van this summer.",
+      "answers": [
+        "are going to buy",
+        "'re going to buy"
+      ],
+      "hint": "They have already saved money for this—it is a prior plan decided before speaking.",
+      "explanation": "Because the decision was clearly made in advance ('have already saved enough money'), use 'be going to': 'are going to buy' (or ''re going to buy').",
+      "audioText": "We have already saved enough money, so we are going to buy a used camper van this summer."
+    },
+    {
+      "id": "fs-4",
+      "type": "fill-blank",
+      "taskTitle": "Making a Promise",
+      "instruction": "Fill in the blank with the correct negative future form of the verb in brackets.",
+      "prompt": "Thank you for lending me your camera—I promise I ___ (not / break) it.",
+      "answers": [
+        "won't break",
+        "will not break"
+      ],
+      "hint": "Promises and guarantees always take 'will' / 'won't' + base verb.",
+      "explanation": "Use 'will not' or its contraction 'won't' + base verb ('break') for promises. Do not use 'be going to' when making a direct promise.",
+      "audioText": "Thank you for lending me your camera—I promise I won't break it."
+    },
+    {
+      "id": "fs-5",
+      "type": "fill-blank",
+      "taskTitle": "Future Time Clause Trap",
+      "instruction": "Complete the time clause with the correct form of the verb in brackets.",
+      "prompt": "I'll send you the boarding passes as soon as the airline ___ (email) them to me.",
+      "answers": [
+        "emails"
+      ],
+      "hint": "Watch out for the linker 'as soon as'! What tense follows future time conjunctions?",
+      "explanation": "Never use 'will' directly after time linkers like 'as soon as', 'when', 'before', 'after', or 'until'. Use the Present Simple ('emails' for the singular subject 'the airline').",
+      "audioText": "I'll send you the boarding passes as soon as the airline emails them to me."
+    },
+    {
+      "id": "fs-6",
+      "type": "word-builder",
+      "taskTitle": "Adverb Placement with 'won't'",
+      "instruction": "Arrange the tiles into a natural English sentence.",
+      "prompt": "Build a sentence expressing an uncertain negative prediction.",
+      "tiles": [
+        "join",
+        "probably",
+        "tonight.",
+        "won't",
+        "She",
+        "us"
+      ],
+      "answers": [
+        "She probably won't join us tonight."
+      ],
+      "hint": "In negative sentences with 'won't', place 'probably' BEFORE 'won't'.",
+      "explanation": "With 'will', adverbs like 'probably' go after 'will' ('She will probably join'), but with the negative contraction 'won't', 'probably' goes before 'won't': 'She probably won't join us tonight.'",
+      "audioText": "She probably won't join us tonight."
+    },
+    {
+      "id": "fs-7",
+      "type": "word-builder",
+      "taskTitle": "Question with 'be going to'",
+      "instruction": "Arrange the tiles to form a correct question about someone's plans.",
+      "prompt": "Ask about someone's intention for the weekend.",
+      "tiles": [
+        "to",
+        "paint",
+        "you",
+        "going",
+        "Are",
+        "the",
+        "living",
+        "room?"
+      ],
+      "answers": [
+        "Are you going to paint the living room?"
+      ],
+      "hint": "Question formula for 'be going to': Am/Is/Are + subject + going to + V1?",
+      "explanation": "Invert the auxiliary 'Are' before the subject 'you', followed by 'going to' and the base verb 'paint': 'Are you going to paint the living room?'",
+      "audioText": "Are you going to paint the living room?"
+    },
+    {
+      "id": "fs-8",
+      "type": "fix-mistake",
+      "taskTitle": "Fix the Base Verb Error",
+      "instruction": "Spot the grammar mistake and type the corrected word/phrase or full sentence.",
+      "sentence": "I'm sure Marcus will passes his driving test on the first try.",
+      "mistakePart": "will passes",
+      "correction": "will pass",
+      "answers": [
+        "will pass",
+        "'ll pass",
+        "I'm sure Marcus will pass his driving test on the first try.",
+        "I'm sure Marcus'll pass his driving test on the first try."
+      ],
+      "hint": "Modal verbs like 'will' are always followed by the bare infinitive (V1).",
+      "explanation": "Never add '-s' or '-es' to a verb after 'will', even with third-person singular subjects like 'Marcus'. Use the base form: 'will pass'.",
+      "audioText": "I'm sure Marcus will pass his driving test on the first try."
+    },
+    {
+      "id": "fs-9",
+      "type": "fix-mistake",
+      "taskTitle": "Fix the Time Clause Mistake",
+      "instruction": "Spot the grammar mistake and type the corrected word/phrase or full sentence.",
+      "sentence": "Call me when you will arrive at the train station.",
+      "mistakePart": "will arrive",
+      "correction": "arrive",
+      "answers": [
+        "arrive",
+        "Call me when you arrive at the train station."
+      ],
+      "hint": "Check the verb right after 'when'. Should 'will' be used in a future time clause?",
+      "explanation": "In English, future time clauses introduced by 'when', 'until', 'before', or 'as soon as' use the Present Simple ('arrive'), never 'will'.",
+      "audioText": "Call me when you arrive at the train station."
+    },
+    {
+      "id": "fs-10",
+      "type": "transform",
+      "taskTitle": "Convert to Negative",
+      "instruction": "Rewrite the sentence as requested.",
+      "sourceSentence": "They are going to launch the new app in May.",
+      "targetInstruction": "Make this sentence negative.",
+      "answers": [
+        "They are not going to launch the new app in May.",
+        "They aren't going to launch the new app in May.",
+        "They're not going to launch the new app in May."
+      ],
+      "hint": "Add 'not' after the verb 'be' ('are').",
+      "explanation": "To make 'be going to' negative, place 'not' directly after 'am/is/are': 'They aren't going to launch the new app in May.'",
+      "audioText": "They aren't going to launch the new app in May."
+    },
+    {
+      "id": "fs-11",
+      "type": "transform",
+      "taskTitle": "Turn an Offer into a 'Shall' Question",
+      "instruction": "Rewrite the sentence as requested.",
+      "sourceSentence": "I'll carry those grocery bags for you.",
+      "targetInstruction": "Turn this offer into a polite question starting with 'Shall'.",
+      "answers": [
+        "Shall I carry those grocery bags for you?"
+      ],
+      "hint": "Use the pattern: Shall + I + base verb ...?",
+      "explanation": "'Shall I + V1?' is a classic, polite way to offer help in English: 'Shall I carry those grocery bags for you?'",
+      "audioText": "Shall I carry those grocery bags for you?"
+    },
+    {
+      "id": "fs-12",
+      "type": "context-cloze",
+      "taskTitle": "Weekend Road Trip Dialogue",
+      "instruction": "Complete the conversation using 'will', 'be going to', or Present Simple as appropriate.",
+      "text": "Elena: What are your plans for Saturday? Noah: I {{0}} (visit) my sister in Bristol—I already bought the train ticket. Elena: Oh, look at the weather app! It {{1}} (rain) heavily there all afternoon. Noah: Really? Thanks for telling me—I {{2}} (pack) my waterproof jacket right now. I'll text you as soon as I {{3}} (get) there!",
+      "blanks": [
+        {
+          "answers": [
+            "am going to visit",
+            "'m going to visit"
+          ]
+        },
+        {
+          "answers": [
+            "is going to rain",
+            "'s going to rain"
+          ]
+        },
+        {
+          "answers": [
+            "will pack",
+            "'ll pack"
+          ]
+        },
+        {
+          "answers": [
+            "get"
+          ]
+        }
+      ],
+      "hint": "Blank 0: prior plan with a ticket. Blank 1: prediction with visible proof on the app. Blank 2: spontaneous decision right now. Blank 3: time clause after 'as soon as'.",
+      "explanation": "1) 'am going to visit' expresses a prior plan decided earlier. 2) 'is going to rain' makes a prediction from present evidence (the weather app). 3) 'will pack' ('ll pack) is a spontaneous decision made in response to new information. 4) 'get' uses Present Simple after 'as soon as'.",
+      "audioText": "Elena: What are your plans for Saturday? Noah: I'm going to visit my sister in Bristol—I already bought the train ticket. Elena: Oh, look at the weather app! It's going to rain heavily there all afternoon. Noah: Really? Thanks for telling me—I'll pack my waterproof jacket right now. I'll text you as soon as I get there!"
+    }
+  ],
+  "10-future-continuous": [
+    {
+      "id": "fc-1",
+      "type": "multiple-choice",
+      "taskTitle": "Action in Progress at a Future Moment",
+      "instruction": "Choose the correct tense for an activity happening at a specific future time.",
+      "prompt": "Don't phone me between 2 and 4 p.m. tomorrow; I ___ a job candidate.",
+      "options": [
+        "will interview",
+        "will be interviewing",
+        "will have interviewed",
+        "interview"
+      ],
+      "correctIndex": 1,
+      "hint": "The time range 'between 2 and 4 p.m. tomorrow' highlights an action in progress throughout that window.",
+      "explanation": "Use Future Continuous ('will be interviewing') for an action that will be in progress during a specific future time frame. 'Will interview' does not emphasize the ongoing duration, and 'will have interviewed' means the interview is already finished.",
+      "audioText": "Don't phone me between 2 and 4 p.m. tomorrow; I will be interviewing a job candidate."
+    },
+    {
+      "id": "fc-2",
+      "type": "multiple-choice",
+      "taskTitle": "Polite Inquiry About Plans",
+      "instruction": "Choose the most polite, indirect way to ask about someone's plans.",
+      "prompt": "Excuse me, ___ your car later this evening? I was hoping to borrow it for an hour.",
+      "options": [
+        "will you be using",
+        "do you use",
+        "will you have used",
+        "are you used"
+      ],
+      "correctIndex": 0,
+      "hint": "Future Continuous questions sound softer because they ask about existing plans rather than making a blunt demand.",
+      "explanation": "'Will you be using...?' is the standard polite way to check someone's future plans before asking for a favor. It avoids sounding pushy.",
+      "audioText": "Excuse me, will you be using your car later this evening? I was hoping to borrow it for an hour."
+    },
+    {
+      "id": "fc-3",
+      "type": "fill-blank",
+      "taskTitle": "This Time Next Week",
+      "instruction": "Complete the sentence with the Future Continuous form of the verb in brackets.",
+      "prompt": "This time next week, we ___ (sail) across the Greek islands.",
+      "answers": [
+        "will be sailing",
+        "'ll be sailing"
+      ],
+      "hint": "Formula: will + be + V-ing.",
+      "explanation": "The time marker 'This time next week' points to a frozen moment in the future when the action will be in progress: 'will be sailing' (or ''ll be sailing').",
+      "audioText": "This time next week, we will be sailing across the Greek islands."
+    },
+    {
+      "id": "fc-4",
+      "type": "fill-blank",
+      "taskTitle": "Negative Future Continuous",
+      "instruction": "Fill in the blank using the negative Future Continuous form.",
+      "prompt": "I ___ (not / attend) the seminar on Friday because I'll be out of town.",
+      "answers": [
+        "won't be attending",
+        "will not be attending"
+      ],
+      "hint": "Use won't / will not + be + V-ing.",
+      "explanation": "To form a negative Future Continuous sentence, use 'won't be + V-ing' (or 'will not be + V-ing'): 'won't be attending'.",
+      "audioText": "I won't be attending the seminar on Friday because I'll be out of town."
+    },
+    {
+      "id": "fc-5",
+      "type": "fill-blank",
+      "taskTitle": "Adverb Placement with 'still'",
+      "instruction": "Complete the sentence with 'still' and the Future Continuous of the verb in brackets.",
+      "prompt": "If we leave at 6 a.m., the children ___ (still / sleep).",
+      "answers": [
+        "will still be sleeping",
+        "'ll still be sleeping"
+      ],
+      "hint": "Put the adverb 'still' right between 'will' and 'be'.",
+      "explanation": "Adverbs like 'still' sit after the first auxiliary ('will') and before 'be': 'will still be sleeping'.",
+      "audioText": "If we leave at 6 a.m., the children will still be sleeping."
+    },
+    {
+      "id": "fc-6",
+      "type": "word-builder",
+      "taskTitle": "Background Action at Arrival",
+      "instruction": "Arrange the tiles into a natural Future Continuous sentence.",
+      "prompt": "Describe what she will be doing when the train arrives.",
+      "tiles": [
+        "waiting",
+        "at",
+        "be",
+        "She",
+        "will",
+        "platform",
+        "four."
+      ],
+      "answers": [
+        "She will be waiting at platform four."
+      ],
+      "hint": "Subject + will + be + V-ing + place.",
+      "explanation": "The standard affirmative Future Continuous order is Subject ('She') + 'will be' + V-ing ('waiting') + prepositional phrase ('at platform four.').",
+      "audioText": "She will be waiting at platform four."
+    },
+    {
+      "id": "fc-7",
+      "type": "word-builder",
+      "taskTitle": "Polite Question Order",
+      "instruction": "Arrange the tiles to form a polite Future Continuous question.",
+      "prompt": "Ask politely if someone plans to stay for dinner.",
+      "tiles": [
+        "staying",
+        "Will",
+        "be",
+        "you",
+        "for",
+        "dinner",
+        "tonight?"
+      ],
+      "answers": [
+        "Will you be staying for dinner tonight?"
+      ],
+      "hint": "Only 'Will' goes before the subject; 'be + V-ing' stays after the subject.",
+      "explanation": "Future Continuous questions follow the formula: Will + subject ('you') + be + V-ing ('staying') + rest of sentence.",
+      "audioText": "Will you be staying for dinner tonight?"
+    },
+    {
+      "id": "fc-8",
+      "type": "fix-mistake",
+      "taskTitle": "Missing Auxiliary 'be'",
+      "instruction": "Spot the grammar mistake and type the corrected word/phrase or full sentence.",
+      "sentence": "At midnight on New Year's Eve, thousands of people will watching the fireworks.",
+      "mistakePart": "will watching",
+      "correction": "will be watching",
+      "answers": [
+        "will be watching",
+        "'ll be watching",
+        "At midnight on New Year's Eve, thousands of people will be watching the fireworks."
+      ],
+      "hint": "Every continuous tense requires a form of the auxiliary verb 'be' before the '-ing' verb.",
+      "explanation": "Future Continuous always needs 'be' between 'will' and the '-ing' participle: 'will be watching', never 'will watching'.",
+      "audioText": "At midnight on New Year's Eve, thousands of people will be watching the fireworks."
+    },
+    {
+      "id": "fc-9",
+      "type": "fix-mistake",
+      "taskTitle": "Stative Verb Trap",
+      "instruction": "Spot the grammar mistake and type the corrected word/phrase or full sentence.",
+      "sentence": "By tomorrow evening, everyone will be knowing the final decision.",
+      "mistakePart": "will be knowing",
+      "correction": "will know",
+      "answers": [
+        "will know",
+        "'ll know",
+        "By tomorrow evening, everyone will know the final decision."
+      ],
+      "hint": "Is 'know' a dynamic action or a stative verb?",
+      "explanation": "'Know' is a stative verb describing a mental state, so it does not normally take continuous forms. Use Future Simple: 'will know'.",
+      "audioText": "By tomorrow evening, everyone will know the final decision."
+    },
+    {
+      "id": "fc-10",
+      "type": "transform",
+      "taskTitle": "Rewrite into Future Continuous",
+      "instruction": "Rewrite the sentence as requested.",
+      "sourceSentence": "We are rehearsing the play right now.",
+      "targetInstruction": "Shift the time to 'at 7 p.m. tomorrow' using the Future Continuous.",
+      "answers": [
+        "We will be rehearsing the play at 7 p.m. tomorrow.",
+        "We'll be rehearsing the play at 7 p.m. tomorrow.",
+        "At 7 p.m. tomorrow, we will be rehearsing the play.",
+        "At 7 p.m. tomorrow, we'll be rehearsing the play."
+      ],
+      "hint": "Replace 'are rehearsing ... right now' with 'will be rehearsing ... at 7 p.m. tomorrow'.",
+      "explanation": "Changing Present Continuous ('are rehearsing') to Future Continuous gives 'will be rehearsing', matching the specific future point 'at 7 p.m. tomorrow'.",
+      "audioText": "We will be rehearsing the play at 7 p.m. tomorrow."
+    },
+    {
+      "id": "fc-11",
+      "type": "transform",
+      "taskTitle": "Soften a Direct Request",
+      "instruction": "Rewrite the sentence as requested.",
+      "sourceSentence": "Will you drive past the pharmacy on your way home?",
+      "targetInstruction": "Make this question more polite and indirect using the Future Continuous.",
+      "answers": [
+        "Will you be driving past the pharmacy on your way home?"
+      ],
+      "hint": "Change 'Will you drive' to 'Will you be + V-ing'.",
+      "explanation": "Using 'Will you be driving...?' turns the question into a polite inquiry about the listener's routine plans rather than a direct request.",
+      "audioText": "Will you be driving past the pharmacy on your way home?"
+    },
+    {
+      "id": "fc-12",
+      "type": "context-cloze",
+      "taskTitle": "Tomorrow's Conference Schedule",
+      "instruction": "Complete the email using Future Continuous, Future Simple (for stative verbs), or Present Simple (in time clauses).",
+      "text": "Hi Sam, just a quick note about tomorrow's summit. At 10 a.m., I {{0}} (give) the opening keynote, so my phone will be on silent. Please text me if you need anything, because I {{1}} (check) messages during the coffee break at 11:15. When your flight {{2}} (land) at 2 p.m., our driver {{3}} (wait) outside Terminal B with a sign.",
+      "blanks": [
+        {
+          "answers": [
+            "will be giving",
+            "'ll be giving"
+          ]
+        },
+        {
+          "answers": [
+            "will be checking",
+            "'ll be checking"
+          ]
+        },
+        {
+          "answers": [
+            "lands"
+          ]
+        },
+        {
+          "answers": [
+            "will be waiting",
+            "'ll be waiting"
+          ]
+        }
+      ],
+      "hint": "Blanks 0, 1, and 3 describe actions in progress at specific future moments. Blank 2 is inside a 'when' time clause!",
+      "explanation": "1) 'will be giving' = in progress at 10 a.m. 2) 'will be checking' = in progress during the break. 3) 'lands' = Present Simple after 'when' (never use 'will' in a time clause). 4) 'will be waiting' = ongoing background action when the flight arrives.",
+      "audioText": "Hi Sam, just a quick note about tomorrow's summit. At 10 a.m., I will be giving the opening keynote, so my phone will be on silent. Please text me if you need anything, because I will be checking messages during the coffee break at 11:15. When your flight lands at 2 p.m., our driver will be waiting outside Terminal B with a sign."
+    }
+  ],
+  "11-future-perfect": [
+    {
+      "id": "fp-1",
+      "type": "multiple-choice",
+      "taskTitle": "Completed Before a Future Deadline",
+      "instruction": "Choose the correct tense to emphasize completion before a deadline.",
+      "prompt": "By the end of this month, the construction crew ___ the new pedestrian bridge.",
+      "options": [
+        "will complete",
+        "will be completing",
+        "will have completed",
+        "has completed"
+      ],
+      "correctIndex": 2,
+      "hint": "The phrase 'By the end of this month' signals that the action will already be finished before that point.",
+      "explanation": "Use Future Perfect ('will have completed') with 'by + future time' to highlight that an action will be completed prior to a deadline.",
+      "audioText": "By the end of this month, the construction crew will have completed the new pedestrian bridge."
+    },
+    {
+      "id": "fp-2",
+      "type": "multiple-choice",
+      "taskTitle": "Future Continuous vs Future Perfect",
+      "instruction": "Choose the option that matches the meaning of the sentence.",
+      "prompt": "Don't arrive at 9:30—the concert starts at 7:00, so it ___ by the time you get there!",
+      "options": [
+        "will have finished",
+        "will be finishing",
+        "will have been finishing",
+        "finishes"
+      ],
+      "correctIndex": 0,
+      "hint": "At 9:30, the concert will already be over—not still in progress.",
+      "explanation": "Because the concert will already be over before 9:30 ('by the time you get there'), use Future Perfect ('will have finished').",
+      "audioText": "Don't arrive at 9:30—the concert starts at 7:00, so it will have finished by the time you get there!"
+    },
+    {
+      "id": "fp-3",
+      "type": "fill-blank",
+      "taskTitle": "Irregular Past Participle",
+      "instruction": "Complete the sentence using the Future Perfect form of the verb in brackets.",
+      "prompt": "By the time she turns thirty, Clara ___ (write) four bestselling novels.",
+      "answers": [
+        "will have written",
+        "'ll have written"
+      ],
+      "hint": "Formula: will + have + V3. What is the past participle (V3) of 'write'?",
+      "explanation": "The past participle of 'write' is 'written' (not 'wrote'), and 'will' is always followed by 'have' even for 'she': 'will have written'.",
+      "audioText": "By the time she turns thirty, Clara will have written four bestselling novels."
+    },
+    {
+      "id": "fp-4",
+      "type": "fill-blank",
+      "taskTitle": "Negative Future Perfect",
+      "instruction": "Fill in the blank with the negative Future Perfect form of the verb in brackets.",
+      "prompt": "Please don't call at 5 p.m.—I ___ (not / finish) my presentation by then.",
+      "answers": [
+        "won't have finished",
+        "will not have finished"
+      ],
+      "hint": "Use won't / will not + have + V3.",
+      "explanation": "Negative Future Perfect uses 'won't have + V3' (or 'will not have + V3') to show that an action will NOT yet be completed by a deadline: 'won't have finished'.",
+      "audioText": "Please don't call at 5 p.m.—I won't have finished my presentation by then."
+    },
+    {
+      "id": "fp-5",
+      "type": "fill-blank",
+      "taskTitle": "Stative Duration Up to a Future Point",
+      "instruction": "Complete the sentence with the Future Perfect form of the verb in brackets.",
+      "prompt": "Next August, my grandparents ___ (be) married for fifty years.",
+      "answers": [
+        "will have been",
+        "'ll have been"
+      ],
+      "hint": "'Be' is a stative verb, so use Future Perfect (will + have + V3) with 'for fifty years'.",
+      "explanation": "With stative verbs like 'be' or 'know', use Future Perfect ('will have been') to express how long a state will have lasted up to a future point.",
+      "audioText": "Next August, my grandparents will have been married for fifty years."
+    },
+    {
+      "id": "fp-6",
+      "type": "word-builder",
+      "taskTitle": "Future Perfect with 'already'",
+      "instruction": "Arrange the tiles into a natural Future Perfect sentence.",
+      "prompt": "Express that the guests will be gone before midnight.",
+      "tiles": [
+        "already",
+        "will",
+        "before",
+        "have",
+        "midnight.",
+        "They",
+        "left"
+      ],
+      "answers": [
+        "They will already have left before midnight."
+      ],
+      "hint": "Place 'already' between 'will' and 'have': Subject + will + already + have + V3.",
+      "explanation": "Adverbs such as 'already' sit after 'will' and before 'have + V3': 'They will already have left before midnight.'",
+      "audioText": "They will already have left before midnight."
+    },
+    {
+      "id": "fp-7",
+      "type": "word-builder",
+      "taskTitle": "Future Perfect Question",
+      "instruction": "Arrange the tiles to form a Future Perfect question.",
+      "prompt": "Ask whether the report will be ready before Friday.",
+      "tiles": [
+        "have",
+        "the",
+        "Will",
+        "finished",
+        "you",
+        "report",
+        "by",
+        "Friday?"
+      ],
+      "answers": [
+        "Will you have finished the report by Friday?"
+      ],
+      "hint": "Question order: Will + subject + have + V3 + object + deadline?",
+      "explanation": "Only 'Will' moves in front of the subject 'you'; 'have finished' remains after the subject: 'Will you have finished the report by Friday?'",
+      "audioText": "Will you have finished the report by Friday?"
+    },
+    {
+      "id": "fp-8",
+      "type": "fix-mistake",
+      "taskTitle": "Fix 'will has'",
+      "instruction": "Spot the grammar mistake and type the corrected word/phrase or full sentence.",
+      "sentence": "By next semester, Leo will has learned over two thousand Japanese kanji.",
+      "mistakePart": "will has learned",
+      "correction": "will have learned",
+      "answers": [
+        "will have learned",
+        "will have learnt",
+        "By next semester, Leo will have learned over two thousand Japanese kanji.",
+        "By next semester, Leo will have learnt over two thousand Japanese kanji."
+      ],
+      "hint": "Does 'have' ever change to 'has' after the modal verb 'will'?",
+      "explanation": "After 'will', always use the base form 'have'—never 'has'—even with third-person singular subjects like 'Leo': 'will have learned' (or 'will have learnt').",
+      "audioText": "By next semester, Leo will have learned over two thousand Japanese kanji."
+    },
+    {
+      "id": "fp-9",
+      "type": "fix-mistake",
+      "taskTitle": "Fix the 'by the time' Clause",
+      "instruction": "Spot the grammar mistake and type the corrected word/phrase or full sentence.",
+      "sentence": "By the time the train will reach Paris, I will have read the whole book.",
+      "mistakePart": "will reach",
+      "correction": "reaches",
+      "answers": [
+        "reaches",
+        "By the time the train reaches Paris, I will have read the whole book."
+      ],
+      "hint": "Check the tense inside the 'by the time' clause—should 'will' appear there?",
+      "explanation": "Never use 'will' after 'by the time'. Use the Present Simple ('reaches' for the singular subject 'the train'), while the main clause takes Future Perfect ('will have read').",
+      "audioText": "By the time the train reaches Paris, I will have read the whole book."
+    },
+    {
+      "id": "fp-10",
+      "type": "transform",
+      "taskTitle": "Rewrite Using a 'by' Deadline",
+      "instruction": "Rewrite the sentence as requested.",
+      "sourceSentence": "She will clean the entire apartment before 6 p.m.",
+      "targetInstruction": "Rewrite using the Future Perfect and 'by 6 p.m.' to emphasize completion.",
+      "answers": [
+        "She will have cleaned the entire apartment by 6 p.m.",
+        "She'll have cleaned the entire apartment by 6 p.m.",
+        "By 6 p.m., she will have cleaned the entire apartment.",
+        "By 6 p.m., she'll have cleaned the entire apartment."
+      ],
+      "hint": "Change 'will clean' to 'will have + V3' and replace 'before' with 'by'.",
+      "explanation": "Future Perfect ('will have cleaned') paired with 'by 6 p.m.' highlights that the apartment will already be completely clean at or before 6 p.m.",
+      "audioText": "She will have cleaned the entire apartment by 6 p.m."
+    },
+    {
+      "id": "fp-11",
+      "type": "transform",
+      "taskTitle": "Turn into a Question",
+      "instruction": "Rewrite the sentence as requested.",
+      "sourceSentence": "They will have repaired the elevator by tomorrow morning.",
+      "targetInstruction": "Turn this statement into a yes/no question.",
+      "answers": [
+        "Will they have repaired the elevator by tomorrow morning?"
+      ],
+      "hint": "Move 'Will' before the subject 'they'.",
+      "explanation": "Invert 'will' and the subject 'they' to make a Future Perfect question: 'Will they have repaired the elevator by tomorrow morning?'",
+      "audioText": "Will they have repaired the elevator by tomorrow morning?"
+    },
+    {
+      "id": "fp-12",
+      "type": "context-cloze",
+      "taskTitle": "Green City 2035 Plan",
+      "instruction": "Complete the city report with Future Perfect or Present Simple.",
+      "text": "Our city has ambitious sustainability goals. By 2035, engineers {{0}} (build) three new solar farms on the outskirts of town. In addition, the transit authority {{1}} (replace) every old diesel bus with a zero-emission vehicle. However, officials admit that they {{2}} (not / solve) every traffic issue by the time the next census {{3}} (begin).",
+      "blanks": [
+        {
+          "answers": [
+            "will have built",
+            "'ll have built"
+          ]
+        },
+        {
+          "answers": [
+            "will have replaced",
+            "'ll have replaced"
+          ]
+        },
+        {
+          "answers": [
+            "won't have solved",
+            "will not have solved"
+          ]
+        },
+        {
+          "answers": [
+            "begins"
+          ]
+        }
+      ],
+      "hint": "Blanks 0–2 describe goals completed (or not completed) by 2035. Blank 3 follows 'by the time'!",
+      "explanation": "1) 'will have built' (irregular V3 of 'build'). 2) 'will have replaced' (completed before 2035). 3) 'won't have solved' (negative Future Perfect). 4) 'begins' (Present Simple inside a 'by the time' clause).",
+      "audioText": "Our city has ambitious sustainability goals. By 2035, engineers will have built three new solar farms on the outskirts of town. In addition, the transit authority will have replaced every old diesel bus with a zero-emission vehicle. However, officials admit that they won't have solved every traffic issue by the time the next census begins."
+    }
+  ],
+  "12-future-perfect-continuous": [
+    {
+      "id": "fpc-1",
+      "type": "multiple-choice",
+      "taskTitle": "Duration Up to a Future Milestone",
+      "instruction": "Choose the tense that emphasizes how long an ongoing action will have lasted.",
+      "prompt": "By next September, Dr. Lin ___ at this university for twenty-five years.",
+      "options": [
+        "will be teaching",
+        "will have been teaching",
+        "is teaching",
+        "will teach"
+      ],
+      "correctIndex": 1,
+      "hint": "Notice the classic two-part clue: a future deadline ('By next September') + a duration ('for twenty-five years').",
+      "explanation": "Use Future Perfect Continuous ('will have been teaching') when you combine a future reference point ('By next September') with a duration ('for twenty-five years') for an ongoing dynamic activity.",
+      "audioText": "By next September, Dr. Lin will have been teaching at this university for twenty-five years."
+    },
+    {
+      "id": "fpc-2",
+      "type": "multiple-choice",
+      "taskTitle": "Duration vs Completed Quantity",
+      "instruction": "Choose the grammatically accurate tense for this sentence.",
+      "prompt": "By 6 p.m., the bakery ___ over three hundred loaves of sourdough bread.",
+      "options": [
+        "will have been baking",
+        "will have baked",
+        "will be baking",
+        "will have been bake"
+      ],
+      "correctIndex": 1,
+      "hint": "Does the sentence focus on 'how long' or on a specific completed quantity ('over three hundred loaves')?",
+      "explanation": "When a sentence states a completed countable quantity ('over three hundred loaves'), use Future Perfect Simple ('will have baked'), NOT Future Perfect Continuous.",
+      "audioText": "By 6 p.m., the bakery will have baked over three hundred loaves of sourdough bread."
+    },
+    {
+      "id": "fpc-3",
+      "type": "fill-blank",
+      "taskTitle": "Ongoing Effort Leading to Fatigue",
+      "instruction": "Complete the sentence using the Future Perfect Continuous form of the verb in brackets.",
+      "prompt": "When the runners cross the finish line, they'll be exhausted because they ___ (run) for nearly four hours.",
+      "answers": [
+        "will have been running",
+        "'ll have been running"
+      ],
+      "hint": "Formula: will + have + been + V-ing. Remember to double the 'n' in 'running'!",
+      "explanation": "Future Perfect Continuous ('will have been running') explains the future cause (four hours of continuous effort) of a future state (being exhausted).",
+      "audioText": "When the runners cross the finish line, they'll be exhausted because they will have been running for nearly four hours."
+    },
+    {
+      "id": "fpc-4",
+      "type": "fill-blank",
+      "taskTitle": "How Long Question",
+      "instruction": "Complete the question using the Future Perfect Continuous form of the verb in brackets.",
+      "prompt": "By the time we reach Chicago, how long ___ (we / drive)?",
+      "answers": [
+        "will we have been driving"
+      ],
+      "hint": "Only 'will' comes before the subject 'we': will + subject + have + been + V-ing.",
+      "explanation": "In Future Perfect Continuous questions, invert 'will' and the subject while keeping 'have been + V-ing' together after the subject: 'will we have been driving'.",
+      "audioText": "By the time we reach Chicago, how long will we have been driving?"
+    },
+    {
+      "id": "fpc-5",
+      "type": "fill-blank",
+      "taskTitle": "Negative Future Perfect Continuous",
+      "instruction": "Complete the sentence using the negative Future Perfect Continuous form.",
+      "prompt": "By the end of the week, the interns ___ (not / train) long enough to handle clients alone.",
+      "answers": [
+        "won't have been training",
+        "will not have been training"
+      ],
+      "hint": "Formula: won't / will not + have + been + V-ing.",
+      "explanation": "Use 'won't have been + V-ing' (or 'will not have been + V-ing') to state that an ongoing duration will not have been long enough by a future point: 'won't have been training'.",
+      "audioText": "By the end of the week, the interns won't have been training long enough to handle clients alone."
+    },
+    {
+      "id": "fpc-6",
+      "type": "word-builder",
+      "taskTitle": "Build a Duration Sentence",
+      "instruction": "Arrange the tiles into a correct Future Perfect Continuous sentence.",
+      "prompt": "Describe how long she will have been living in Toronto by May.",
+      "tiles": [
+        "living",
+        "will",
+        "in",
+        "have",
+        "Toronto",
+        "She",
+        "been",
+        "for",
+        "ten",
+        "years."
+      ],
+      "answers": [
+        "She will have been living in Toronto for ten years."
+      ],
+      "hint": "Subject + will + have + been + V-ing + place + duration.",
+      "explanation": "The full auxiliary chain is always 'will + have + been + V-ing': 'She will have been living in Toronto for ten years.'",
+      "audioText": "She will have been living in Toronto for ten years."
+    },
+    {
+      "id": "fpc-7",
+      "type": "word-builder",
+      "taskTitle": "Build a 'How long' Question",
+      "instruction": "Arrange the tiles to form a Future Perfect Continuous question.",
+      "prompt": "Ask how long they will have been waiting by 8 o'clock.",
+      "tiles": [
+        "have",
+        "long",
+        "they",
+        "How",
+        "been",
+        "will",
+        "waiting",
+        "by",
+        "eight?"
+      ],
+      "answers": [
+        "How long will they have been waiting by eight?"
+      ],
+      "hint": "Start with 'How long', then invert 'will' before 'they'.",
+      "explanation": "Keep the question frame tight: 'How long' + 'will' + subject ('they') + 'have been waiting' + 'by eight?'.",
+      "audioText": "How long will they have been waiting by eight?"
+    },
+    {
+      "id": "fpc-8",
+      "type": "fix-mistake",
+      "taskTitle": "Stative Verb in Future Perfect Continuous",
+      "instruction": "Spot the grammar mistake and type the corrected word/phrase or full sentence.",
+      "sentence": "By next July, I will have been knowing Sofia for fifteen years.",
+      "mistakePart": "will have been knowing",
+      "correction": "will have known",
+      "answers": [
+        "will have known",
+        "'ll have known",
+        "By next July, I will have known Sofia for fifteen years.",
+        "By next July, I'll have known Sofia for fifteen years."
+      ],
+      "hint": "'Know' is a stative verb—it cannot take a continuous (-ing) form.",
+      "explanation": "Because 'know' is a stative verb, switch from Future Perfect Continuous to Future Perfect Simple: 'will have known'.",
+      "audioText": "By next July, I will have known Sofia for fifteen years."
+    },
+    {
+      "id": "fpc-9",
+      "type": "fix-mistake",
+      "taskTitle": "Missing 'been' in Auxiliary Chain",
+      "instruction": "Spot the grammar mistake and type the corrected word/phrase or full sentence.",
+      "sentence": "By midnight, the paramedics will have working for fourteen hours straight.",
+      "mistakePart": "will have working",
+      "correction": "will have been working",
+      "answers": [
+        "will have been working",
+        "'ll have been working",
+        "By midnight, the paramedics will have been working for fourteen hours straight."
+      ],
+      "hint": "Look closely at the auxiliary verbs between 'will' and 'working'—one word is missing!",
+      "explanation": "Future Perfect Continuous requires three auxiliaries before V-ing: 'will + have + been + working'. Dropping 'been' makes the verb phrase ungrammatical.",
+      "audioText": "By midnight, the paramedics will have been working for fourteen hours straight."
+    },
+    {
+      "id": "fpc-10",
+      "type": "transform",
+      "taskTitle": "Project Current Duration into the Future",
+      "instruction": "Rewrite the sentence as requested.",
+      "sourceSentence": "We started building this sailboat in 2023, and we will still be working on it in 2028.",
+      "targetInstruction": "Combine this into one Future Perfect Continuous sentence starting with 'By 2028, we...'.",
+      "answers": [
+        "By 2028, we will have been building this sailboat for five years.",
+        "By 2028, we'll have been building this sailboat for five years."
+      ],
+      "hint": "Calculate the duration from 2023 to 2028 (five years) and use 'will have been building'.",
+      "explanation": "From 2023 to 2028 is five years. Using Future Perfect Continuous expresses the ongoing duration up to 2028: 'By 2028, we will have been building this sailboat for five years.'",
+      "audioText": "By 2028, we will have been building this sailboat for five years."
+    },
+    {
+      "id": "fpc-11",
+      "type": "transform",
+      "taskTitle": "Shift from Duration to Completed Result",
+      "instruction": "Rewrite the sentence as requested.",
+      "sourceSentence": "By 5 p.m., she will have been writing reports for six hours.",
+      "targetInstruction": "Rewrite to focus on a completed quantity ('four reports') instead of duration ('for six hours').",
+      "answers": [
+        "By 5 p.m., she will have written four reports.",
+        "By 5 p.m., she'll have written four reports."
+      ],
+      "hint": "Completed quantities ('four reports') require Future Perfect Simple ('will have + V3').",
+      "explanation": "When shifting focus from duration ('for six hours') to a finished count ('four reports'), switch from Future Perfect Continuous to Future Perfect Simple: 'will have written'.",
+      "audioText": "By 5 p.m., she will have written four reports."
+    },
+    {
+      "id": "fpc-12",
+      "type": "context-cloze",
+      "taskTitle": "Preparing for the Violin Recital",
+      "instruction": "Complete the paragraph using Future Perfect Continuous, Future Perfect Simple, or Present Simple.",
+      "text": "Daniel's big concert is next Saturday. By the time he {{0}} (step) onto the stage, he {{1}} (practice) the concerto every afternoon for eight months. By then, he {{2}} (memorize) every single note of the piece. He also knows his teacher will be proud—by next month, she {{3}} (know) Daniel since he was seven years old.",
+      "blanks": [
+        {
+          "answers": [
+            "steps"
+          ]
+        },
+        {
+          "answers": [
+            "will have been practicing",
+            "'ll have been practicing",
+            "will have been practising",
+            "'ll have been practising"
+          ]
+        },
+        {
+          "answers": [
+            "will have memorized",
+            "'ll have memorized",
+            "will have memorised",
+            "'ll have memorised"
+          ]
+        },
+        {
+          "answers": [
+            "will have known",
+            "'ll have known"
+          ]
+        }
+      ],
+      "hint": "Blank 0: 'by the time' clause! Blank 1: ongoing duration ('for eight months'). Blank 2: completed result ('every single note'). Blank 3: stative verb ('know')!",
+      "explanation": "1) 'steps' uses Present Simple after 'by the time'. 2) 'will have been practicing' emphasizes eight months of continuous effort. 3) 'will have memorized' shows a completed result before the concert. 4) 'will have known' uses Future Perfect Simple because 'know' is a stative verb.",
+      "audioText": "Daniel's big concert is next Saturday. By the time he steps onto the stage, he will have been practicing the concerto every afternoon for eight months. By then, he will have memorized every single note of the piece. He also knows his teacher will be proud—by next month, she will have known Daniel since he was seven years old."
+    }
+  ]
+}

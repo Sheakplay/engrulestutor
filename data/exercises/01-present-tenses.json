@@ -1,0 +1,870 @@
+{
+  "01-present-simple": [
+    {
+      "id": "ps-1",
+      "type": "multiple-choice",
+      "taskTitle": "Negative Auxiliary",
+      "instruction": "Choose the correct option to complete the sentence.",
+      "prompt": "My brother ___ like spicy food.",
+      "options": [
+        "don't",
+        "doesn't",
+        "isn't",
+        "doesn't likes"
+      ],
+      "correctIndex": 1,
+      "hint": "Use the third-person singular negative auxiliary for 'my brother' (he), followed by the base verb.",
+      "explanation": "'My brother' is third-person singular (he), so Present Simple negative requires 'doesn't' + base verb ('like'). 'Don't' is for I/you/we/they, 'isn't' is for 'be', and 'doesn't likes' wrongly adds '-s' twice.",
+      "audioText": "My brother doesn't like spicy food."
+    },
+    {
+      "id": "ps-2",
+      "type": "multiple-choice",
+      "taskTitle": "Timetables & Adverbs of Frequency",
+      "instruction": "Choose the grammatically correct sentence.",
+      "prompt": "Which sentence has the correct word order and verb form?",
+      "options": [
+        "The ferry always leaves at 7:15 a.m.",
+        "The ferry leaves always at 7:15 a.m.",
+        "The ferry is always leave at 7:15 a.m.",
+        "The ferry always leave at 7:15 a.m."
+      ],
+      "correctIndex": 0,
+      "hint": "Adverbs of frequency go before the main verb, and singular subjects take '-s'.",
+      "explanation": "In Present Simple, adverbs of frequency like 'always' come before main verbs ('always leaves'). 'The ferry' (it) requires '-s' on 'leaves', and 'is always leave' wrongly mixes 'be' with a base verb.",
+      "audioText": "The ferry always leaves at 7:15 a.m."
+    },
+    {
+      "id": "ps-3",
+      "type": "fill-blank",
+      "taskTitle": "Third-Person Spelling (-ies)",
+      "instruction": "Complete the sentence with the Present Simple form of the verb in parentheses.",
+      "prompt": "Elena ___ (study) architecture at a university in Milan.",
+      "answers": [
+        "studies"
+      ],
+      "hint": "When a verb ends in a consonant + 'y', change 'y' to 'ies' for he/she/it.",
+      "explanation": "'Elena' is third-person singular (she). Because 'study' ends in a consonant ('d') + 'y', we drop the 'y' and add '-ies' to form 'studies'.",
+      "audioText": "Elena studies architecture at a university in Milan."
+    },
+    {
+      "id": "ps-4",
+      "type": "fill-blank",
+      "taskTitle": "Negative Form in Context",
+      "instruction": "Complete the sentence with the negative Present Simple form.",
+      "prompt": "Our neighborhood bakery ___ (not / open) on Sundays.",
+      "answers": [
+        "doesn't open",
+        "does not open"
+      ],
+      "hint": "Use 'doesn't' or 'does not' + the base verb for a singular subject.",
+      "explanation": "'Our neighborhood bakery' is singular (it), so we form the negative with 'doesn't' (or 'does not') followed by the base verb 'open' (never 'opens').",
+      "audioText": "Our neighborhood bakery doesn't open on Sundays."
+    },
+    {
+      "id": "ps-5",
+      "type": "fill-blank",
+      "taskTitle": "Third-Person Spelling (-es)",
+      "instruction": "Complete the sentence with the Present Simple form of the verb in parentheses.",
+      "prompt": "My uncle ___ (fix) vintage watches in his tiny workshop.",
+      "answers": [
+        "fixes"
+      ],
+      "hint": "Verbs ending in -x, -ch, -sh, -s, or -o take '-es' in the third-person singular.",
+      "explanation": "'My uncle' (he) takes third-person singular. Because 'fix' ends in '-x', we add '-es' to make 'fixes'.",
+      "audioText": "My uncle fixes vintage watches in his tiny workshop."
+    },
+    {
+      "id": "ps-6",
+      "type": "word-builder",
+      "taskTitle": "Adverb of Frequency with 'Be'",
+      "instruction": "Arrange the words to build a natural Present Simple sentence.",
+      "prompt": "Say that your manager is consistently punctual for meetings.",
+      "tiles": [
+        "is",
+        "for meetings.",
+        "always",
+        "Our manager",
+        "on time"
+      ],
+      "answers": [
+        "Our manager is always on time for meetings."
+      ],
+      "hint": "With the verb 'to be' (am/is/are), the frequency adverb goes AFTER the verb.",
+      "explanation": "Unlike action verbs, the verb 'to be' comes BEFORE adverbs of frequency: 'Our manager is always on time for meetings.'",
+      "audioText": "Our manager is always on time for meetings."
+    },
+    {
+      "id": "ps-7",
+      "type": "word-builder",
+      "taskTitle": "Wh- Question Word Order",
+      "instruction": "Arrange the tiles to form a correct Present Simple question.",
+      "prompt": "Ask about the length of someone's daily commute.",
+      "tiles": [
+        "does",
+        "How long",
+        "take",
+        "it",
+        "to get",
+        "to work?"
+      ],
+      "answers": [
+        "How long does it take to get to work?"
+      ],
+      "hint": "Follow the pattern: Question phrase + does + subject + base verb + rest.",
+      "explanation": "Present Simple Wh- questions place 'does' before the subject ('it') and use the base verb ('take'): 'How long does it take to get to work?'",
+      "audioText": "How long does it take to get to work?"
+    },
+    {
+      "id": "ps-8",
+      "type": "fix-mistake",
+      "taskTitle": "Subject-Verb Agreement in Questions",
+      "instruction": "Spot the grammar mistake and type the corrected word/phrase or full sentence.",
+      "sentence": "Does your parents live near the coast?",
+      "mistakePart": "Does",
+      "correction": "Do",
+      "answers": [
+        "Do",
+        "Do your parents live near the coast?"
+      ],
+      "hint": "Check whether the subject 'your parents' is singular or plural.",
+      "explanation": "'Your parents' is plural (they), so the question auxiliary must be 'Do', not 'Does'. 'Does' is only used with singular third-person subjects (he/she/it).",
+      "audioText": "Do your parents live near the coast?"
+    },
+    {
+      "id": "ps-9",
+      "type": "fix-mistake",
+      "taskTitle": "Double Marking in Negatives",
+      "instruction": "Spot the grammar mistake and type the corrected word/phrase or full sentence.",
+      "sentence": "Daniel doesn't drinks coffee after 4 p.m.",
+      "mistakePart": "drinks",
+      "correction": "drink",
+      "answers": [
+        "drink",
+        "doesn't drink",
+        "Daniel doesn't drink coffee after 4 p.m."
+      ],
+      "hint": "After 'doesn't', the main verb must return to its base form.",
+      "explanation": "The auxiliary 'doesn't' already carries the third-person singular marker, so the main verb stays in base form: 'doesn't drink', never 'doesn't drinks'.",
+      "audioText": "Daniel doesn't drink coffee after 4 p.m."
+    },
+    {
+      "id": "ps-10",
+      "type": "transform",
+      "taskTitle": "Make It Negative",
+      "instruction": "Rewrite the sentence as requested.",
+      "sourceSentence": "The science museum opens on Mondays.",
+      "targetInstruction": "Make it negative:",
+      "answers": [
+        "The science museum doesn't open on Mondays.",
+        "The science museum does not open on Mondays."
+      ],
+      "hint": "Insert 'doesn't' (or 'does not') and drop the '-s' from 'opens'.",
+      "explanation": "To make a third-person singular Present Simple sentence negative, add 'doesn't' (or 'does not') before the base verb 'open'.",
+      "audioText": "The science museum doesn't open on Mondays."
+    },
+    {
+      "id": "ps-11",
+      "type": "transform",
+      "taskTitle": "Turn into a Yes/No Question",
+      "instruction": "Rewrite the sentence as requested.",
+      "sourceSentence": "Your sister speaks fluent Portuguese.",
+      "targetInstruction": "Make it a yes/no question:",
+      "answers": [
+        "Does your sister speak fluent Portuguese?"
+      ],
+      "hint": "Start with 'Does' and change 'speaks' back to the base verb 'speak'.",
+      "explanation": "Yes/No questions in Present Simple for he/she/it start with 'Does' + subject + base verb ('speak'), ending with a question mark.",
+      "audioText": "Does your sister speak fluent Portuguese?"
+    },
+    {
+      "id": "ps-12",
+      "type": "context-cloze",
+      "taskTitle": "A Morning Routine",
+      "instruction": "Complete the short passage with the correct Present Simple forms.",
+      "text": "Every weekday, Liam {{0}} (wake up) at 6:30. He {{1}} (not / drink) coffee; instead, he {{2}} (make) a pot of green tea and {{3}} (go) for a quick jog in the park.",
+      "blanks": [
+        {
+          "answers": [
+            "wakes up"
+          ]
+        },
+        {
+          "answers": [
+            "doesn't drink",
+            "does not drink"
+          ]
+        },
+        {
+          "answers": [
+            "makes"
+          ]
+        },
+        {
+          "answers": [
+            "goes"
+          ]
+        }
+      ],
+      "hint": "All four verbs describe Liam's (he) daily routine—watch '-s', '-es', and the negative form.",
+      "explanation": "With third-person singular 'Liam/he', we use 'wakes up' (+s), 'doesn't drink' (auxiliary + base verb), 'makes' (+s), and 'goes' ('go' ends in '-o', so add '-es').",
+      "audioText": "Every weekday, Liam wakes up at 6:30. He doesn't drink coffee; instead, he makes a pot of green tea and goes for a quick jog in the park."
+    }
+  ],
+  "02-present-continuous": [
+    {
+      "id": "pc-1",
+      "type": "multiple-choice",
+      "taskTitle": "Action Happening Right Now",
+      "instruction": "Choose the correct option to complete the sentence.",
+      "prompt": "Please lower your voice—the baby ___ right now.",
+      "options": [
+        "sleeps",
+        "is sleeping",
+        "sleeping",
+        "are sleeping"
+      ],
+      "correctIndex": 1,
+      "hint": "'Right now' signals an action in progress at this exact moment.",
+      "explanation": "Use Present Continuous ('is sleeping') for an action in progress right now. 'Sleeps' describes a habit, 'sleeping' misses the auxiliary 'is', and 'are sleeping' does not agree with singular 'the baby'.",
+      "audioText": "Please lower your voice—the baby is sleeping right now."
+    },
+    {
+      "id": "pc-2",
+      "type": "multiple-choice",
+      "taskTitle": "Stative vs. Dynamic Meaning",
+      "instruction": "Choose the correct option to complete the sentence.",
+      "prompt": "I ___ about applying for a master's program abroad next fall.",
+      "options": [
+        "think",
+        "am knowing",
+        "am thinking",
+        "thinking"
+      ],
+      "correctIndex": 2,
+      "hint": "When 'think' means 'considering a plan' (mental activity), it can be used in the continuous.",
+      "explanation": "'Think about' meaning 'consider' is an active mental process, so Present Continuous ('am thinking') is natural here. 'Know' is purely stative and never takes '-ing', and 'thinking' alone lacks 'am'.",
+      "audioText": "I am thinking about applying for a master's program abroad next fall."
+    },
+    {
+      "id": "pc-3",
+      "type": "fill-blank",
+      "taskTitle": "Temporary Situation & Spelling",
+      "instruction": "Complete the sentence with the Present Continuous form of the verb in parentheses.",
+      "prompt": "Lucas ___ (write) his first screenplay this semester.",
+      "answers": [
+        "is writing",
+        "'s writing"
+      ],
+      "hint": "Drop the silent '-e' in 'write' before adding '-ing'.",
+      "explanation": "For a temporary project around the present ('this semester'), use 'is writing'. Remember to drop the silent final '-e' in 'write' before adding '-ing'.",
+      "audioText": "Lucas is writing his first screenplay this semester."
+    },
+    {
+      "id": "pc-4",
+      "type": "fill-blank",
+      "taskTitle": "Negative Present Continuous",
+      "instruction": "Complete the sentence with the negative Present Continuous form.",
+      "prompt": "We ___ (not / stay) at a hotel this week; we're house-sitting for a friend.",
+      "answers": [
+        "aren't staying",
+        "are not staying",
+        "'re not staying"
+      ],
+      "hint": "Use 'aren't' / 'are not' + 'staying'. Keep the 'y' before '-ing'.",
+      "explanation": "For a temporary current arrangement with 'we', use 'aren't staying' (or 'are not staying'). Never change final '-y' before '-ing' ('stay' → 'staying').",
+      "audioText": "We aren't staying at a hotel this week; we're house-sitting for a friend."
+    },
+    {
+      "id": "pc-5",
+      "type": "fill-blank",
+      "taskTitle": "CVC Doubling & Trends",
+      "instruction": "Complete the sentence with the Present Continuous form of the verb in parentheses.",
+      "prompt": "Solar panels ___ (get) much cheaper and more efficient every year.",
+      "answers": [
+        "are getting"
+      ],
+      "hint": "'Get' is a short CVC verb—double the final consonant before adding '-ing'.",
+      "explanation": "Present Continuous describes developing trends ('every year'). Plural 'solar panels' takes 'are', and short CVC verb 'get' doubles the 't' to become 'getting'.",
+      "audioText": "Solar panels are getting much cheaper and more efficient every year."
+    },
+    {
+      "id": "pc-6",
+      "type": "word-builder",
+      "taskTitle": "Confirmed Future Arrangement",
+      "instruction": "Arrange the tiles to form a Present Continuous sentence about a future plan.",
+      "prompt": "Say that you have a confirmed appointment with the architect tomorrow afternoon.",
+      "tiles": [
+        "meeting",
+        "the architect",
+        "tomorrow afternoon.",
+        "We",
+        "are"
+      ],
+      "answers": [
+        "We are meeting the architect tomorrow afternoon."
+      ],
+      "hint": "Follow Subject + are + V-ing + object + future time phrase.",
+      "explanation": "Present Continuous is the standard tense for fixed personal arrangements with a specific time: 'We are meeting the architect tomorrow afternoon.'",
+      "audioText": "We are meeting the architect tomorrow afternoon."
+    },
+    {
+      "id": "pc-7",
+      "type": "word-builder",
+      "taskTitle": "Question Word Order",
+      "instruction": "Arrange the tiles to build a Present Continuous question.",
+      "prompt": "Ask someone why they are carrying an umbrella on a sunny day.",
+      "tiles": [
+        "you",
+        "carrying",
+        "an umbrella",
+        "Why",
+        "are",
+        "today?"
+      ],
+      "answers": [
+        "Why are you carrying an umbrella today?"
+      ],
+      "hint": "Place the Wh- word first, then invert 'are' and 'you'.",
+      "explanation": "In Present Continuous questions, 'am/is/are' comes before the subject: 'Why are you carrying an umbrella today?'",
+      "audioText": "Why are you carrying an umbrella today?"
+    },
+    {
+      "id": "pc-8",
+      "type": "fix-mistake",
+      "taskTitle": "Stative Verb Error",
+      "instruction": "Spot the grammar mistake and type the corrected word/phrase or full sentence.",
+      "sentence": "She is wanting to move closer to the city center.",
+      "mistakePart": "is wanting",
+      "correction": "wants",
+      "answers": [
+        "wants",
+        "She wants to move closer to the city center."
+      ],
+      "hint": "'Want' expresses a desire/state, not a temporary physical action.",
+      "explanation": "'Want' is a stative verb and is not used in the Present Continuous. Use Present Simple instead: 'She wants to move closer to the city center.'",
+      "audioText": "She wants to move closer to the city center."
+    },
+    {
+      "id": "pc-9",
+      "type": "fix-mistake",
+      "taskTitle": "Spelling & Question Inversion",
+      "instruction": "Spot the grammar mistake and type the corrected word/phrase or full sentence.",
+      "sentence": "Where you are going with that huge suitcase?",
+      "mistakePart": "you are",
+      "correction": "are you",
+      "answers": [
+        "are you",
+        "Where are you going with that huge suitcase?"
+      ],
+      "hint": "Check the word order of the subject and auxiliary in this question.",
+      "explanation": "In English questions, the auxiliary verb 'are' must come before the subject 'you': 'Where are you going with that huge suitcase?'",
+      "audioText": "Where are you going with that huge suitcase?"
+    },
+    {
+      "id": "pc-10",
+      "type": "transform",
+      "taskTitle": "Make It Negative",
+      "instruction": "Rewrite the sentence as requested.",
+      "sourceSentence": "They are renovating the main library this month.",
+      "targetInstruction": "Make it negative:",
+      "answers": [
+        "They aren't renovating the main library this month.",
+        "They are not renovating the main library this month.",
+        "They're not renovating the main library this month."
+      ],
+      "hint": "Add 'not' after 'are' (or use 'aren't').",
+      "explanation": "Form Present Continuous negatives by putting 'not' directly after 'am/is/are': 'They aren't renovating the main library this month.'",
+      "audioText": "They aren't renovating the main library this month."
+    },
+    {
+      "id": "pc-11",
+      "type": "transform",
+      "taskTitle": "Turn into a Yes/No Question",
+      "instruction": "Rewrite the sentence as requested.",
+      "sourceSentence": "Nora is flying to Lisbon next Friday.",
+      "targetInstruction": "Make it a yes/no question:",
+      "answers": [
+        "Is Nora flying to Lisbon next Friday?"
+      ],
+      "hint": "Move 'Is' to the front of the sentence before 'Nora'.",
+      "explanation": "To make a Present Continuous yes/no question, invert the auxiliary 'is' and the subject 'Nora': 'Is Nora flying to Lisbon next Friday?'",
+      "audioText": "Is Nora flying to Lisbon next Friday?"
+    },
+    {
+      "id": "pc-12",
+      "type": "context-cloze",
+      "taskTitle": "Busy Evening at Home",
+      "instruction": "Complete the short dialogue with the correct Present Continuous forms.",
+      "text": "Hi, Sam! Can I call you back? Right now I {{0}} (make) dinner while the kids {{1}} (do) their homework. My husband {{2}} (not / help) today because he {{3}} (sit) in traffic on the highway.",
+      "blanks": [
+        {
+          "answers": [
+            "am making",
+            "'m making"
+          ]
+        },
+        {
+          "answers": [
+            "are doing",
+            "'re doing"
+          ]
+        },
+        {
+          "answers": [
+            "isn't helping",
+            "is not helping",
+            "'s not helping"
+          ]
+        },
+        {
+          "answers": [
+            "is sitting",
+            "'s sitting"
+          ]
+        }
+      ],
+      "hint": "Pay attention to 'make' (drop -e), 'sit' (double -t), and subject agreement with 'I', 'the kids', and 'he'.",
+      "explanation": "All four verbs describe actions in progress right now: 'am making' (drop silent -e), 'are doing' (plural subject), 'isn't helping' (negative), and 'is sitting' (short CVC verb doubles 't').",
+      "audioText": "Hi, Sam! Can I call you back? Right now I am making dinner while the kids are doing their homework. My husband isn't helping today because he is sitting in traffic on the highway."
+    }
+  ],
+  "03-present-perfect": [
+    {
+      "id": "pp-1",
+      "type": "multiple-choice",
+      "taskTitle": "For vs. Since",
+      "instruction": "Choose the correct option to complete the sentence.",
+      "prompt": "My parents have lived in that stone house ___ 2004.",
+      "options": [
+        "for",
+        "since",
+        "during",
+        "ago"
+      ],
+      "correctIndex": 1,
+      "hint": "Is '2004' a starting point in time or a length of time?",
+      "explanation": "Use 'since' with a specific starting point ('since 2004', 'since Monday'). Use 'for' with a duration ('for twenty years'), and never use 'ago' with Present Perfect.",
+      "audioText": "My parents have lived in that stone house since 2004."
+    },
+    {
+      "id": "pp-2",
+      "type": "multiple-choice",
+      "taskTitle": "Been to vs. Gone to",
+      "instruction": "Choose the correct option to complete the sentence.",
+      "prompt": "Claire isn't at her desk right now—she ___ to the post office.",
+      "options": [
+        "has been",
+        "has gone",
+        "went already",
+        "have gone"
+      ],
+      "correctIndex": 1,
+      "hint": "She is still away and has not returned yet.",
+      "explanation": "Use 'has gone to' when someone went somewhere and is still there (or on the way). 'Has been to' implies she visited and already came back.",
+      "audioText": "Claire isn't at her desk right now—she has gone to the post office."
+    },
+    {
+      "id": "pp-3",
+      "type": "fill-blank",
+      "taskTitle": "Irregular Past Participle",
+      "instruction": "Complete the sentence with the Present Perfect form of the verb in parentheses.",
+      "prompt": "I ___ (already / read) three chapters of that biography today.",
+      "answers": [
+        "have already read",
+        "'ve already read"
+      ],
+      "hint": "Put 'already' between 'have' and the past participle of 'read' (spelled the same, pronounced /red/).",
+      "explanation": "Unfinished time ('today') and completed quantity ('three chapters') call for Present Perfect. 'Already' sits between 'have' and V3: 'have already read'.",
+      "audioText": "I have already read three chapters of that biography today."
+    },
+    {
+      "id": "pp-4",
+      "type": "fill-blank",
+      "taskTitle": "Negative with 'Yet'",
+      "instruction": "Complete the sentence with the negative Present Perfect form.",
+      "prompt": "David ___ (not / reply) to my invitation yet.",
+      "answers": [
+        "hasn't replied",
+        "has not replied"
+      ],
+      "hint": "'Reply' ends in consonant + 'y', so change 'y' to 'ied' for the past participle.",
+      "explanation": "'Yet' at the end of a negative sentence pairs with Present Perfect. With singular 'David', use 'hasn't replied' (or 'has not replied').",
+      "audioText": "David hasn't replied to my invitation yet."
+    },
+    {
+      "id": "pp-5",
+      "type": "fill-blank",
+      "taskTitle": "Present Result",
+      "instruction": "Complete the sentence with the Present Perfect form of the verb in parentheses.",
+      "prompt": "Oh no! Someone ___ (break) the glass door at the entrance.",
+      "answers": [
+        "has broken",
+        "'s broken"
+      ],
+      "hint": "'Someone' is grammatically singular (takes 'has'), and 'break' is irregular (break – broke – broken).",
+      "explanation": "A recent past action with a clear present result uses Present Perfect. Indefinite pronouns like 'someone' take singular 'has' + V3 'broken'.",
+      "audioText": "Oh no! Someone has broken the glass door at the entrance."
+    },
+    {
+      "id": "pp-6",
+      "type": "word-builder",
+      "taskTitle": "Life Experience Question",
+      "instruction": "Arrange the tiles to form a Present Perfect question about life experience.",
+      "prompt": "Ask someone if they have ever visited New Zealand.",
+      "tiles": [
+        "been",
+        "you",
+        "to New Zealand?",
+        "ever",
+        "Have"
+      ],
+      "answers": [
+        "Have you ever been to New Zealand?"
+      ],
+      "hint": "Structure: Have + subject + ever + V3 + place?",
+      "explanation": "In Present Perfect experience questions, 'ever' goes directly before the past participle 'been': 'Have you ever been to New Zealand?'",
+      "audioText": "Have you ever been to New Zealand?"
+    },
+    {
+      "id": "pp-7",
+      "type": "word-builder",
+      "taskTitle": "Just + Recent Event",
+      "instruction": "Arrange the tiles to build a natural Present Perfect sentence.",
+      "prompt": "Say that the train arrived only moments ago.",
+      "tiles": [
+        "just",
+        "The train",
+        "arrived",
+        "at platform four.",
+        "has"
+      ],
+      "answers": [
+        "The train has just arrived at platform four."
+      ],
+      "hint": "Place 'just' between 'has' and the past participle 'arrived'.",
+      "explanation": "'Just' indicates something happened a very short time ago and goes between 'has' and V3: 'The train has just arrived at platform four.'",
+      "audioText": "The train has just arrived at platform four."
+    },
+    {
+      "id": "pp-8",
+      "type": "fix-mistake",
+      "taskTitle": "For vs. Since Error",
+      "instruction": "Spot the grammar mistake and type the corrected word/phrase or full sentence.",
+      "sentence": "We have known each other since eight years.",
+      "mistakePart": "since",
+      "correction": "for",
+      "answers": [
+        "for",
+        "for eight years",
+        "We have known each other for eight years."
+      ],
+      "hint": "'Eight years' is a length of time, not a starting date.",
+      "explanation": "Use 'for' with a period/duration of time ('for eight years') and 'since' only with a starting point ('since 2018').",
+      "audioText": "We have known each other for eight years."
+    },
+    {
+      "id": "pp-9",
+      "type": "fix-mistake",
+      "taskTitle": "V2 Instead of V3",
+      "instruction": "Spot the grammar mistake and type the corrected word/phrase or full sentence.",
+      "sentence": "Have you ever saw the northern lights in Iceland?",
+      "mistakePart": "saw",
+      "correction": "seen",
+      "answers": [
+        "seen",
+        "Have you ever seen the northern lights in Iceland?"
+      ],
+      "hint": "Present Perfect always requires the past participle (V3), not the Past Simple form (V2).",
+      "explanation": "The irregular forms of 'see' are 'see – saw – seen'. After 'have/has', you must use V3 ('seen'), never V2 ('saw').",
+      "audioText": "Have you ever seen the northern lights in Iceland?"
+    },
+    {
+      "id": "pp-10",
+      "type": "transform",
+      "taskTitle": "Make It Negative with 'Yet'",
+      "instruction": "Rewrite the sentence as requested.",
+      "sourceSentence": "Hannah has booked her flights to Athens.",
+      "targetInstruction": "Make it negative and add 'yet' at the end:",
+      "answers": [
+        "Hannah hasn't booked her flights to Athens yet.",
+        "Hannah has not booked her flights to Athens yet."
+      ],
+      "hint": "Change 'has' to 'hasn't' (or 'has not') and place 'yet' before the period.",
+      "explanation": "Negative Present Perfect uses 'hasn't / has not + V3', and 'yet' goes at the very end of the sentence.",
+      "audioText": "Hannah hasn't booked her flights to Athens yet."
+    },
+    {
+      "id": "pp-11",
+      "type": "transform",
+      "taskTitle": "Turn into a Question with 'How long'",
+      "instruction": "Rewrite the sentence as requested.",
+      "sourceSentence": "They have owned that sailboat for five years.",
+      "targetInstruction": "Ask a 'How long' question about the duration:",
+      "answers": [
+        "How long have they owned that sailboat?"
+      ],
+      "hint": "Start with 'How long have they...' and remove 'for five years'.",
+      "explanation": "To ask about duration in Present Perfect, use 'How long + have/has + subject + V3?': 'How long have they owned that sailboat?'",
+      "audioText": "How long have they owned that sailboat?"
+    },
+    {
+      "id": "pp-12",
+      "type": "context-cloze",
+      "taskTitle": "Travel Catch-Up",
+      "instruction": "Complete the short message with the correct Present Perfect forms.",
+      "text": "I can't believe how busy this year {{0}} (be)! So far, I {{1}} (visit) four countries and {{2}} (take) hundreds of photos, though I {{3}} (not / edit) most of them yet.",
+      "blanks": [
+        {
+          "answers": [
+            "has been",
+            "'s been"
+          ]
+        },
+        {
+          "answers": [
+            "have visited",
+            "'ve visited"
+          ]
+        },
+        {
+          "answers": [
+            "have taken",
+            "taken",
+            "'ve taken"
+          ]
+        },
+        {
+          "answers": [
+            "haven't edited",
+            "have not edited"
+          ]
+        }
+      ],
+      "hint": "Notice the unfinished time markers 'this year', 'so far', and 'yet'. Watch irregular past participles 'been' and 'taken'.",
+      "explanation": "All verbs connect to the unfinished period 'this year': 'has been' (singular 'this year'), 'have visited', '(have) taken' (irregular V3 of 'take'), and 'haven't edited' (negative with 'yet').",
+      "audioText": "I can't believe how busy this year has been! So far, I have visited four countries and taken hundreds of photos, though I haven't edited most of them yet."
+    }
+  ],
+  "04-present-perfect-continuous": [
+    {
+      "id": "ppc-1",
+      "type": "multiple-choice",
+      "taskTitle": "Visible Evidence of a Recent Activity",
+      "instruction": "Choose the correct option to complete the sentence.",
+      "prompt": "Your shoes are covered in mud! ___ in the forest?",
+      "options": [
+        "Have you been hiking",
+        "Did you hiked",
+        "Are you hiking",
+        "Have you hiking"
+      ],
+      "correctIndex": 0,
+      "hint": "Use Present Perfect Continuous to ask about a recently stopped activity that left visible evidence.",
+      "explanation": "Present Perfect Continuous ('Have you been hiking') explains visible present evidence (muddy shoes) from a recent continuous activity. 'Have you hiking' misses 'been', and 'Are you hiking' means right now.",
+      "audioText": "Your shoes are covered in mud! Have you been hiking in the forest?"
+    },
+    {
+      "id": "ppc-2",
+      "type": "multiple-choice",
+      "taskTitle": "Process vs. Stative Verb",
+      "instruction": "Choose the grammatically correct sentence.",
+      "prompt": "Which sentence correctly expresses duration up to the present?",
+      "options": [
+        "She has been practicing the cello since 9 a.m.",
+        "She is practicing the cello since 9 a.m.",
+        "She has been knowing the conductor since 2019.",
+        "She have been practicing the cello since 9 a.m."
+      ],
+      "correctIndex": 0,
+      "hint": "Action verbs + 'since' take Present Perfect Continuous ('has been + V-ing'); stative verbs do not.",
+      "explanation": "'Has been practicing' properly pairs third-person 'she' with 'has been + V-ing' and 'since 9 a.m.'. Present Continuous ('is practicing') cannot take 'since', 'know' is stative, and 'she have' has wrong agreement.",
+      "audioText": "She has been practicing the cello since 9 a.m."
+    },
+    {
+      "id": "ppc-3",
+      "type": "fill-blank",
+      "taskTitle": "Ongoing Action with Duration",
+      "instruction": "Complete the sentence with the Present Perfect Continuous form of the verb in parentheses.",
+      "prompt": "It ___ (rain) nonstop since early this morning.",
+      "answers": [
+        "has been raining",
+        "'s been raining"
+      ],
+      "hint": "Use 'has been + V-ing' for singular 'It'.",
+      "explanation": "'Since early this morning' plus 'nonstop' emphasizes continuous duration up to now, requiring 'has been raining'.",
+      "audioText": "It has been raining nonstop since early this morning."
+    },
+    {
+      "id": "ppc-4",
+      "type": "fill-blank",
+      "taskTitle": "Negative Recent Trend",
+      "instruction": "Complete the sentence with the negative Present Perfect Continuous form.",
+      "prompt": "Marco ___ (not / sleep) well lately because of work stress.",
+      "answers": [
+        "hasn't been sleeping",
+        "has not been sleeping"
+      ],
+      "hint": "Form the negative with 'hasn't' (or 'has not') + 'been' + V-ing.",
+      "explanation": "'Lately' signals a recent ongoing pattern. With singular 'Marco', form the negative as 'hasn't been sleeping' (or 'has not been sleeping').",
+      "audioText": "Marco hasn't been sleeping well lately because of work stress."
+    },
+    {
+      "id": "ppc-5",
+      "type": "fill-blank",
+      "taskTitle": "Spelling with '-ing' (Doubling)",
+      "instruction": "Complete the sentence with the Present Perfect Continuous form of the verb in parentheses.",
+      "prompt": "We ___ (plan) this charity concert for over six months.",
+      "answers": [
+        "have been planning",
+        "'ve been planning"
+      ],
+      "hint": "Double the 'n' in 'plan' before adding '-ing'.",
+      "explanation": "Plural 'we' takes 'have been' + 'planning' (short CVC verb 'plan' doubles its final consonant) to highlight six months of ongoing effort.",
+      "audioText": "We have been planning this charity concert for over six months."
+    },
+    {
+      "id": "ppc-6",
+      "type": "word-builder",
+      "taskTitle": "Duration Question",
+      "instruction": "Arrange the tiles to form a Present Perfect Continuous question.",
+      "prompt": "Ask how long someone has been learning Japanese.",
+      "tiles": [
+        "learning",
+        "have",
+        "How long",
+        "Japanese?",
+        "you",
+        "been"
+      ],
+      "answers": [
+        "How long have you been learning Japanese?"
+      ],
+      "hint": "Pattern: How long + have + subject + been + V-ing + object?",
+      "explanation": "Invert 'have' and 'you' right after 'How long', followed by 'been + V-ing': 'How long have you been learning Japanese?'",
+      "audioText": "How long have you been learning Japanese?"
+    },
+    {
+      "id": "ppc-7",
+      "type": "word-builder",
+      "taskTitle": "Emphasizing Long Effort",
+      "instruction": "Arrange the tiles to build a natural Present Perfect Continuous sentence.",
+      "prompt": "Say that you have spent the whole morning trying to contact the bank.",
+      "tiles": [
+        "to reach",
+        "all morning.",
+        "I",
+        "have been",
+        "the bank",
+        "trying"
+      ],
+      "answers": [
+        "I have been trying to reach the bank all morning."
+      ],
+      "hint": "Place 'have been trying' after 'I', and put 'all morning.' at the end.",
+      "explanation": "Present Perfect Continuous naturally pairs with 'all morning' to stress repeated ongoing effort: 'I have been trying to reach the bank all morning.'",
+      "audioText": "I have been trying to reach the bank all morning."
+    },
+    {
+      "id": "ppc-8",
+      "type": "fix-mistake",
+      "taskTitle": "Present Continuous vs. Present Perfect Continuous",
+      "instruction": "Spot the grammar mistake and type the corrected word/phrase or full sentence.",
+      "sentence": "I am waiting for the shuttle bus for forty minutes.",
+      "mistakePart": "am waiting",
+      "correction": "have been waiting",
+      "answers": [
+        "have been waiting",
+        "'ve been waiting",
+        "I have been waiting for the shuttle bus for forty minutes.",
+        "I've been waiting for the shuttle bus for forty minutes."
+      ],
+      "hint": "Don't use Present Continuous with 'for forty minutes' to express duration from past to present.",
+      "explanation": "Whenever you state how long an ongoing action has lasted up to now ('for forty minutes'), you must use Present Perfect Continuous ('have been waiting'), not Present Continuous.",
+      "audioText": "I have been waiting for the shuttle bus for forty minutes."
+    },
+    {
+      "id": "ppc-9",
+      "type": "fix-mistake",
+      "taskTitle": "Stative Verb in Continuous",
+      "instruction": "Spot the grammar mistake and type the corrected word/phrase or full sentence.",
+      "sentence": "Liam has been owning that espresso machine for ten years.",
+      "mistakePart": "has been owning",
+      "correction": "has owned",
+      "answers": [
+        "has owned",
+        "Liam has owned that espresso machine for ten years."
+      ],
+      "hint": "'Own' is a stative possession verb—switch to Present Perfect Simple.",
+      "explanation": "Stative verbs like 'own', 'know', and 'belong' are not used in continuous tenses. Use Present Perfect Simple instead: 'Liam has owned that espresso machine for ten years.'",
+      "audioText": "Liam has owned that espresso machine for ten years."
+    },
+    {
+      "id": "ppc-10",
+      "type": "transform",
+      "taskTitle": "Make It Negative",
+      "instruction": "Rewrite the sentence as requested.",
+      "sourceSentence": "They have been training outdoors this week.",
+      "targetInstruction": "Make it negative:",
+      "answers": [
+        "They haven't been training outdoors this week.",
+        "They have not been training outdoors this week."
+      ],
+      "hint": "Change 'have' to 'haven't' (or 'have not') while keeping 'been training'.",
+      "explanation": "Form negatives in Present Perfect Continuous by placing 'not' after 'have/has': 'They haven't been training outdoors this week.'",
+      "audioText": "They haven't been training outdoors this week."
+    },
+    {
+      "id": "ppc-11",
+      "type": "transform",
+      "taskTitle": "Turn into a Yes/No Question",
+      "instruction": "Rewrite the sentence as requested.",
+      "sourceSentence": "Sofia has been working on the design brief all day.",
+      "targetInstruction": "Make it a yes/no question:",
+      "answers": [
+        "Has Sofia been working on the design brief all day?"
+      ],
+      "hint": "Move 'Has' before 'Sofia' and keep 'been working' together.",
+      "explanation": "In Present Perfect Continuous questions, only the first auxiliary ('Has') moves in front of the subject: 'Has Sofia been working on the design brief all day?'",
+      "audioText": "Has Sofia been working on the design brief all day?"
+    },
+    {
+      "id": "ppc-12",
+      "type": "context-cloze",
+      "taskTitle": "Marathon Preparation",
+      "instruction": "Complete the passage with the correct Present Perfect Continuous forms.",
+      "text": "My sister is exhausted because she {{0}} (train) for her first half-marathon since January. Every week, she {{1}} (run) along the river trail, and her coach {{2}} (help) her improve her pace. Thankfully, she {{3}} (not / have) any knee pain so far!",
+      "blanks": [
+        {
+          "answers": [
+            "has been training",
+            "'s been training"
+          ]
+        },
+        {
+          "answers": [
+            "has been running",
+            "'s been running"
+          ]
+        },
+        {
+          "answers": [
+            "has been helping",
+            "'s been helping"
+          ]
+        },
+        {
+          "answers": [
+            "hasn't been having",
+            "has not been having",
+            "hasn't had",
+            "has not had"
+          ]
+        }
+      ],
+      "hint": "Use 'has been + V-ing' for her ongoing routine since January, and double the 'n' in 'running'.",
+      "explanation": "Continuous recent activities since January take 'has been training', 'has been running' (CVC doubling), and 'has been helping'. For 'not / have' (experiencing pain), both 'hasn't been having' and 'hasn't had' are natural in English.",
+      "audioText": "My sister is exhausted because she has been training for her first half-marathon since January. Every week, she has been running along the river trail, and her coach has been helping her improve her pace. Thankfully, she hasn't been having any knee pain so far!"
+    }
+  ]
+}

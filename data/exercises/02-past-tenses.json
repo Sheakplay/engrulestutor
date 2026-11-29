@@ -1,0 +1,855 @@
+{
+  "05-past-simple": [
+    {
+      "id": "pas-1",
+      "type": "multiple-choice",
+      "taskTitle": "Negative Past Simple Form",
+      "instruction": "Choose the correct option to complete the sentence.",
+      "prompt": "We ___ the late ferry because the road to the harbor was closed.",
+      "options": [
+        "didn't caught",
+        "didn't catch",
+        "wasn't catch",
+        "don't caught"
+      ],
+      "correctIndex": 1,
+      "hint": "After 'didn't', always return the main verb to its base form (V1).",
+      "explanation": "Past Simple negatives use 'didn't + base verb (V1)': 'didn't catch'. 'Didn't caught' wrongly keeps V2, 'wasn't catch' misuses 'be', and 'don't' is present tense.",
+      "audioText": "We didn't catch the late ferry because the road to the harbor was closed."
+    },
+    {
+      "id": "pas-2",
+      "type": "multiple-choice",
+      "taskTitle": "Past Simple of 'Be'",
+      "instruction": "Choose the correct option to complete the sentence.",
+      "prompt": "___ the concert tickets expensive last night?",
+      "options": [
+        "Did",
+        "Was",
+        "Were",
+        "Are"
+      ],
+      "correctIndex": 2,
+      "hint": "There is no action verb here—use the past form of 'be' that agrees with plural 'tickets'.",
+      "explanation": "With adjectives like 'expensive', use the verb 'to be' (never 'did'). Because 'the concert tickets' is plural and 'last night' is past, 'Were' is the only correct choice.",
+      "audioText": "Were the concert tickets expensive last night?"
+    },
+    {
+      "id": "pas-3",
+      "type": "fill-blank",
+      "taskTitle": "Irregular Past Tense",
+      "instruction": "Complete the sentence with the Past Simple form of the verb in parentheses.",
+      "prompt": "My grandfather ___ (teach) mathematics at a local high school for forty years.",
+      "answers": [
+        "taught"
+      ],
+      "hint": "'Teach' is an irregular verb—its Past Simple form rhymes with 'bought' and 'caught'.",
+      "explanation": "The irregular Past Simple form (V2) of 'teach' is 'taught' (teach – taught – taught). It describes a completed career in the past.",
+      "audioText": "My grandfather taught mathematics at a local high school for forty years."
+    },
+    {
+      "id": "pas-4",
+      "type": "fill-blank",
+      "taskTitle": "Negative Past Simple",
+      "instruction": "Complete the sentence with the negative Past Simple form.",
+      "prompt": "Olivia ___ (not / bring) her raincoat, so she got soaked in the storm.",
+      "answers": [
+        "didn't bring",
+        "did not bring"
+      ],
+      "hint": "Use 'didn't' (or 'did not') + the base verb 'bring'.",
+      "explanation": "Form Past Simple negatives with 'didn't' (or 'did not') followed by the base verb 'bring', never 'didn't brought'.",
+      "audioText": "Olivia didn't bring her raincoat, so she got soaked in the storm."
+    },
+    {
+      "id": "pas-5",
+      "type": "fill-blank",
+      "taskTitle": "Regular '-ed' Spelling",
+      "instruction": "Complete the sentence with the Past Simple form of the verb in parentheses.",
+      "prompt": "The taxi ___ (stop) right in front of the museum entrance.",
+      "answers": [
+        "stopped"
+      ],
+      "hint": "Short CVC verbs like 'stop' double their final consonant before '-ed'.",
+      "explanation": "'Stop' is a one-syllable consonant–vowel–consonant (CVC) verb, so we double the 'p' before adding '-ed': 'stopped'.",
+      "audioText": "The taxi stopped right in front of the museum entrance."
+    },
+    {
+      "id": "pas-6",
+      "type": "word-builder",
+      "taskTitle": "Past Simple Wh- Question",
+      "instruction": "Arrange the tiles to form a correct Past Simple question.",
+      "prompt": "Ask someone where they bought their winter jacket.",
+      "tiles": [
+        "you",
+        "that jacket?",
+        "did",
+        "Where",
+        "buy"
+      ],
+      "answers": [
+        "Where did you buy that jacket?"
+      ],
+      "hint": "Follow: Wh- word + did + subject + base verb + object?",
+      "explanation": "Past Simple questions use 'did' before the subject and keep the main verb in base form ('buy'): 'Where did you buy that jacket?'",
+      "audioText": "Where did you buy that jacket?"
+    },
+    {
+      "id": "pas-7",
+      "type": "word-builder",
+      "taskTitle": "Definite Past Time Expression",
+      "instruction": "Arrange the tiles to build a natural Past Simple sentence.",
+      "prompt": "Say that you moved to Seattle three years ago.",
+      "tiles": [
+        "to Seattle",
+        "ago.",
+        "moved",
+        "We",
+        "three years"
+      ],
+      "answers": [
+        "We moved to Seattle three years ago."
+      ],
+      "hint": "Put 'three years ago.' together at the end of the sentence.",
+      "explanation": "Expressions with 'ago' ('three years ago') always pair with Past Simple and normally appear at the end of the sentence: 'We moved to Seattle three years ago.'",
+      "audioText": "We moved to Seattle three years ago."
+    },
+    {
+      "id": "pas-8",
+      "type": "fix-mistake",
+      "taskTitle": "V2 After 'Did'",
+      "instruction": "Spot the grammar mistake and type the corrected word/phrase or full sentence.",
+      "sentence": "Did you went to the farmer's market on Saturday?",
+      "mistakePart": "went",
+      "correction": "go",
+      "answers": [
+        "go",
+        "Did you go to the farmer's market on Saturday?"
+      ],
+      "hint": "'Did' already shows past tense, so the main verb must be in base form.",
+      "explanation": "Never combine 'did' with a V2 past form. Always use the bare infinitive after 'did': 'Did you go to the farmer's market on Saturday?'",
+      "audioText": "Did you go to the farmer's market on Saturday?"
+    },
+    {
+      "id": "pas-9",
+      "type": "fix-mistake",
+      "taskTitle": "Negative of 'Be' in the Past",
+      "instruction": "Spot the grammar mistake and type the corrected word/phrase or full sentence.",
+      "sentence": "I didn't was ready for the surprise quiz.",
+      "mistakePart": "didn't was",
+      "correction": "wasn't",
+      "answers": [
+        "wasn't",
+        "was not",
+        "I wasn't ready for the surprise quiz.",
+        "I was not ready for the surprise quiz."
+      ],
+      "hint": "The verb 'to be' never uses 'didn't'—make 'was' negative directly.",
+      "explanation": "Never use 'didn't' with 'was' or 'were'. Form the negative of 'to be' directly with 'wasn't' (or 'was not'): 'I wasn't ready for the surprise quiz.'",
+      "audioText": "I wasn't ready for the surprise quiz."
+    },
+    {
+      "id": "pas-10",
+      "type": "transform",
+      "taskTitle": "Make It Negative",
+      "instruction": "Rewrite the sentence as requested.",
+      "sourceSentence": "Mateo sent the final invoice yesterday.",
+      "targetInstruction": "Make it negative:",
+      "answers": [
+        "Mateo didn't send the final invoice yesterday.",
+        "Mateo did not send the final invoice yesterday."
+      ],
+      "hint": "Add 'didn't' (or 'did not') and change 'sent' back to base form 'send'.",
+      "explanation": "In Past Simple negatives, insert 'didn't' (or 'did not') and return irregular V2 'sent' to V1 'send'.",
+      "audioText": "Mateo didn't send the final invoice yesterday."
+    },
+    {
+      "id": "pas-11",
+      "type": "transform",
+      "taskTitle": "Turn into a Yes/No Question",
+      "instruction": "Rewrite the sentence as requested.",
+      "sourceSentence": "They enjoyed the outdoor jazz festival.",
+      "targetInstruction": "Make it a yes/no question:",
+      "answers": [
+        "Did they enjoy the outdoor jazz festival?"
+      ],
+      "hint": "Start with 'Did' and remove '-ed' from 'enjoyed'.",
+      "explanation": "Form Past Simple yes/no questions with 'Did + subject + base verb (V1)?': 'Did they enjoy the outdoor jazz festival?'",
+      "audioText": "Did they enjoy the outdoor jazz festival?"
+    },
+    {
+      "id": "pas-12",
+      "type": "context-cloze",
+      "taskTitle": "A Weekend Cabin Trip",
+      "instruction": "Complete the short story with the correct Past Simple forms.",
+      "text": "Last weekend, we {{0}} (drive) up to a quiet cabin in the mountains. The weather {{1}} (be) chilly, so we {{2}} (light) a fire and cooked pasta. We {{3}} (not / check) our phones once until Sunday night!",
+      "blanks": [
+        {
+          "answers": [
+            "drove"
+          ]
+        },
+        {
+          "answers": [
+            "was"
+          ]
+        },
+        {
+          "answers": [
+            "lit",
+            "lighted"
+          ]
+        },
+        {
+          "answers": [
+            "didn't check",
+            "did not check"
+          ]
+        }
+      ],
+      "hint": "Watch the irregular past verbs 'drive' → 'drove', 'be' → 'was', and 'light' → 'lit'.",
+      "explanation": "'Last weekend' anchors the whole story in Past Simple: 'drove' (irregular V2), 'was' (singular 'the weather'), 'lit' (standard irregular V2 of 'light'; 'lighted' is also acceptable), and 'didn't check' (negative).",
+      "audioText": "Last weekend, we drove up to a quiet cabin in the mountains. The weather was chilly, so we lit a fire and cooked pasta. We didn't check our phones once until Sunday night!"
+    }
+  ],
+  "06-past-continuous": [
+    {
+      "id": "pac-1",
+      "type": "multiple-choice",
+      "taskTitle": "Interrupted Past Action",
+      "instruction": "Choose the correct option to complete the sentence.",
+      "prompt": "I ___ across the bridge when the sudden thunderstorm broke out.",
+      "options": [
+        "walked",
+        "was walking",
+        "were walking",
+        "am walking"
+      ],
+      "correctIndex": 1,
+      "hint": "Use Past Continuous for the longer background action that was interrupted by 'when... broke out'.",
+      "explanation": "The storm interrupted an ongoing action in the past, so we use Past Continuous ('was walking') with 'I'. 'Were walking' doesn't agree with 'I', and 'am walking' is present tense.",
+      "audioText": "I was walking across the bridge when the sudden thunderstorm broke out."
+    },
+    {
+      "id": "pac-2",
+      "type": "multiple-choice",
+      "taskTitle": "Parallel Actions with 'While'",
+      "instruction": "Choose the correct option to complete the sentence.",
+      "prompt": "While Maya ___ the slides, Amir was rehearsing his opening speech.",
+      "options": [
+        "updated",
+        "was updating",
+        "is updating",
+        "were updating"
+      ],
+      "correctIndex": 1,
+      "hint": "Two longer actions happening simultaneously in the past both take Past Continuous.",
+      "explanation": "Use Past Continuous in both clauses for two parallel actions happening at the same time in the past: 'While Maya was updating..., Amir was rehearsing...'. Singular 'Maya' takes 'was'.",
+      "audioText": "While Maya was updating the slides, Amir was rehearsing his opening speech."
+    },
+    {
+      "id": "pac-3",
+      "type": "fill-blank",
+      "taskTitle": "Action in Progress at a Specific Past Time",
+      "instruction": "Complete the sentence with the Past Continuous form of the verb in parentheses.",
+      "prompt": "At 10 p.m. last night, my roommates ___ (watch) a live soccer match.",
+      "answers": [
+        "were watching"
+      ],
+      "hint": "'My roommates' is plural—use 'were' + V-ing.",
+      "explanation": "A specific past clock time ('At 10 p.m. last night') highlights an action in progress at that moment. Plural 'my roommates' requires 'were watching'.",
+      "audioText": "At 10 p.m. last night, my roommates were watching a live soccer match."
+    },
+    {
+      "id": "pac-4",
+      "type": "fill-blank",
+      "taskTitle": "Negative Past Continuous",
+      "instruction": "Complete the sentence with the negative Past Continuous form.",
+      "prompt": "Sorry, I missed your question—I ___ (not / pay) attention for a second.",
+      "answers": [
+        "wasn't paying",
+        "was not paying"
+      ],
+      "hint": "Use 'wasn't' (or 'was not') + 'paying'.",
+      "explanation": "With subject 'I', form the negative Past Continuous with 'wasn't paying' (or 'was not paying') to explain what was not happening at that past moment.",
+      "audioText": "Sorry, I missed your question—I wasn't paying attention for a second."
+    },
+    {
+      "id": "pac-5",
+      "type": "fill-blank",
+      "taskTitle": "Spelling with '-ie' Verbs",
+      "instruction": "Complete the sentence with the Past Continuous form of the verb in parentheses.",
+      "prompt": "A stray cat ___ (lie) on the warm hood of my car when I walked outside.",
+      "answers": [
+        "was lying"
+      ],
+      "hint": "For verbs ending in '-ie' like 'lie', change '-ie' to '-y' before adding '-ing'.",
+      "explanation": "Singular 'a stray cat' takes 'was'. To form the '-ing' form of 'lie', replace '-ie' with '-y' and add '-ing': 'was lying'.",
+      "audioText": "A stray cat was lying on the warm hood of my car when I walked outside."
+    },
+    {
+      "id": "pac-6",
+      "type": "word-builder",
+      "taskTitle": "Past Continuous Question",
+      "instruction": "Arrange the tiles to form a correct Past Continuous question.",
+      "prompt": "Ask someone what they were doing when the power went out.",
+      "tiles": [
+        "when",
+        "were you",
+        "What",
+        "the power",
+        "doing",
+        "went out?"
+      ],
+      "answers": [
+        "What were you doing when the power went out?"
+      ],
+      "hint": "Start with 'What were you doing' followed by the 'when' clause.",
+      "explanation": "Invert 'were' and 'you' after 'What' to ask about an interrupted past activity: 'What were you doing when the power went out?'",
+      "audioText": "What were you doing when the power went out?"
+    },
+    {
+      "id": "pac-7",
+      "type": "word-builder",
+      "taskTitle": "Background Clause with 'While'",
+      "instruction": "Arrange the tiles to build a natural Past Continuous + Past Simple sentence.",
+      "prompt": "Say that you dropped your keys while you were running for the bus.",
+      "tiles": [
+        "for the bus,",
+        "I dropped",
+        "While",
+        "I was running",
+        "my keys."
+      ],
+      "answers": [
+        "While I was running for the bus, I dropped my keys."
+      ],
+      "hint": "Start with the 'While' background clause (with comma), then the Past Simple event.",
+      "explanation": "'While' introduces the longer background action in Past Continuous ('While I was running for the bus,'), followed by the sudden interruption in Past Simple ('I dropped my keys.').",
+      "audioText": "While I was running for the bus, I dropped my keys."
+    },
+    {
+      "id": "pac-8",
+      "type": "fix-mistake",
+      "taskTitle": "Was vs. Were Agreement",
+      "instruction": "Spot the grammar mistake and type the corrected word/phrase or full sentence.",
+      "sentence": "The neighbors was having a noisy barbecue all afternoon.",
+      "mistakePart": "was",
+      "correction": "were",
+      "answers": [
+        "were",
+        "were having",
+        "The neighbors were having a noisy barbecue all afternoon."
+      ],
+      "hint": "Check whether 'The neighbors' is singular or plural.",
+      "explanation": "'The neighbors' is plural (they), so Past Continuous requires 'were having', not 'was having'.",
+      "audioText": "The neighbors were having a noisy barbecue all afternoon."
+    },
+    {
+      "id": "pac-9",
+      "type": "fix-mistake",
+      "taskTitle": "Swapped Tenses in an Interruption",
+      "instruction": "Spot the grammar mistake and type the corrected word/phrase or full sentence.",
+      "sentence": "He cooked pasta when the smoke alarm suddenly went off.",
+      "mistakePart": "cooked",
+      "correction": "was cooking",
+      "answers": [
+        "was cooking",
+        "He was cooking pasta when the smoke alarm suddenly went off."
+      ],
+      "hint": "Cooking was the ongoing background action interrupted by the smoke alarm.",
+      "explanation": "Use Past Continuous ('was cooking') for the longer action already in progress when the shorter event ('went off') happened.",
+      "audioText": "He was cooking pasta when the smoke alarm suddenly went off."
+    },
+    {
+      "id": "pac-10",
+      "type": "transform",
+      "taskTitle": "Make It Negative",
+      "instruction": "Rewrite the sentence as requested.",
+      "sourceSentence": "The security camera was recording during the blackout.",
+      "targetInstruction": "Make it negative:",
+      "answers": [
+        "The security camera wasn't recording during the blackout.",
+        "The security camera was not recording during the blackout."
+      ],
+      "hint": "Change 'was' to 'wasn't' (or 'was not').",
+      "explanation": "Make Past Continuous negative by placing 'not' after 'was/were': 'The security camera wasn't recording during the blackout.'",
+      "audioText": "The security camera wasn't recording during the blackout."
+    },
+    {
+      "id": "pac-11",
+      "type": "transform",
+      "taskTitle": "Turn into a Yes/No Question",
+      "instruction": "Rewrite the sentence as requested.",
+      "sourceSentence": "You were driving too fast on the icy road.",
+      "targetInstruction": "Make it a yes/no question:",
+      "answers": [
+        "Were you driving too fast on the icy road?"
+      ],
+      "hint": "Invert 'Were' and 'you' at the start of the question.",
+      "explanation": "To form a yes/no question in Past Continuous, move 'Was/Were' before the subject: 'Were you driving too fast on the icy road?'",
+      "audioText": "Were you driving too fast on the icy road?"
+    },
+    {
+      "id": "pac-12",
+      "type": "context-cloze",
+      "taskTitle": "Setting the Scene at the Train Station",
+      "instruction": "Complete the narrative passage with the correct Past Continuous forms.",
+      "text": "When I stepped onto the platform at 8:00 a.m., heavy rain {{0}} (fall) and commuters {{1}} (hurry) toward the shelter. A violinist {{2}} (play) softly near the ticket booth, though most people {{3}} (not / listen) because they were late for work.",
+      "blanks": [
+        {
+          "answers": [
+            "was falling"
+          ]
+        },
+        {
+          "answers": [
+            "were hurrying"
+          ]
+        },
+        {
+          "answers": [
+            "was playing"
+          ]
+        },
+        {
+          "answers": [
+            "weren't listening",
+            "were not listening"
+          ]
+        }
+      ],
+      "hint": "All four verbs set the background atmosphere at 8:00 a.m. Watch singular vs. plural ('heavy rain', 'commuters', 'a violinist', 'most people').",
+      "explanation": "Past Continuous creates vivid scene-setting: 'was falling' (uncountable 'rain'), 'were hurrying' (plural 'commuters', keep '-y' before '-ing'), 'was playing' (singular 'violinist'), and 'weren't listening' (plural 'most people').",
+      "audioText": "When I stepped onto the platform at 8:00 a.m., heavy rain was falling and commuters were hurrying toward the shelter. A violinist was playing softly near the ticket booth, though most people weren't listening because they were late for work."
+    }
+  ],
+  "07-past-perfect": [
+    {
+      "id": "pap-1",
+      "type": "multiple-choice",
+      "taskTitle": "Earlier Past Action",
+      "instruction": "Choose the correct option to complete the sentence.",
+      "prompt": "By the time we reached the theater, the first act ___.",
+      "options": [
+        "has already started",
+        "had already started",
+        "already starts",
+        "had already start"
+      ],
+      "correctIndex": 1,
+      "hint": "Use 'had + V3' to show the first act started BEFORE we reached the theater.",
+      "explanation": "'By the time' + Past Simple ('reached') signals that the other action happened even earlier: Past Perfect ('had already started'). 'Has' is present perfect, and 'had start' misses V3.",
+      "audioText": "By the time we reached the theater, the first act had already started."
+    },
+    {
+      "id": "pap-2",
+      "type": "multiple-choice",
+      "taskTitle": "Past Cause & Irregular V3",
+      "instruction": "Choose the correct option to complete the sentence.",
+      "prompt": "Elena couldn't unlock her apartment because she ___ her keys at the office.",
+      "options": [
+        "had left",
+        "has left",
+        "had leave",
+        "was leaving"
+      ],
+      "correctIndex": 0,
+      "hint": "Leaving the keys happened BEFORE she tried to unlock her door.",
+      "explanation": "Past Perfect ('had left') explains the earlier cause of a past situation ('couldn't unlock'). The past participle of 'leave' is 'left' (leave – left – left).",
+      "audioText": "Elena couldn't unlock her apartment because she had left her keys at the office."
+    },
+    {
+      "id": "pap-3",
+      "type": "fill-blank",
+      "taskTitle": "Never ... Before a Past Moment",
+      "instruction": "Complete the sentence with the Past Perfect form of the verb in parentheses.",
+      "prompt": "Until our trip to Hokkaido last winter, I ___ (never / see) snow that deep.",
+      "answers": [
+        "had never seen",
+        "'d never seen"
+      ],
+      "hint": "Put 'never' between 'had' and the irregular past participle of 'see' (seen).",
+      "explanation": "'Until our trip... last winter' sets a past reference point. Experience up to that past moment uses Past Perfect: 'had never seen'.",
+      "audioText": "Until our trip to Hokkaido last winter, I had never seen snow that deep."
+    },
+    {
+      "id": "pap-4",
+      "type": "fill-blank",
+      "taskTitle": "Negative Past Perfect",
+      "instruction": "Complete the sentence with the negative Past Perfect form.",
+      "prompt": "We had to reschedule the launch because the printers ___ (not / deliver) the brochures yet.",
+      "answers": [
+        "hadn't delivered",
+        "had not delivered"
+      ],
+      "hint": "Form the negative with 'hadn't' (or 'had not') + V3.",
+      "explanation": "The brochures were still undelivered before the past decision to reschedule, so we use negative Past Perfect: 'hadn't delivered' (or 'had not delivered').",
+      "audioText": "We had to reschedule the launch because the printers hadn't delivered the brochures yet."
+    },
+    {
+      "id": "pap-5",
+      "type": "fill-blank",
+      "taskTitle": "Deadline in the Past ('By')",
+      "instruction": "Complete the sentence with the Past Perfect form of the verb in parentheses.",
+      "prompt": "By the end of 2021, the startup ___ (grow) from three founders to fifty employees.",
+      "answers": [
+        "had grown",
+        "'d grown"
+      ],
+      "hint": "'Grow' is irregular: grow – grew – grown.",
+      "explanation": "'By' + a finished past time ('By the end of 2021') calls for Past Perfect ('had + V3'). The past participle of 'grow' is 'grown'.",
+      "audioText": "By the end of 2021, the startup had grown from three founders to fifty employees."
+    },
+    {
+      "id": "pap-6",
+      "type": "word-builder",
+      "taskTitle": "Past Perfect Question",
+      "instruction": "Arrange the tiles to form a correct Past Perfect question.",
+      "prompt": "Ask whether someone had ever flown in a helicopter before that tour.",
+      "tiles": [
+        "in a helicopter",
+        "ever flown",
+        "Had",
+        "before that tour?",
+        "you"
+      ],
+      "answers": [
+        "Had you ever flown in a helicopter before that tour?"
+      ],
+      "hint": "Pattern: Had + subject + ever + V3 + place + time phrase?",
+      "explanation": "Invert 'Had' and 'you' at the start of the question, keeping 'ever' directly before V3 'flown': 'Had you ever flown in a helicopter before that tour?'",
+      "audioText": "Had you ever flown in a helicopter before that tour?"
+    },
+    {
+      "id": "pap-7",
+      "type": "word-builder",
+      "taskTitle": "Sequence with 'Before'",
+      "instruction": "Arrange the tiles to build a clear Past Perfect sentence.",
+      "prompt": "Say that the bakery had already sold out of croissants before 9 a.m.",
+      "tiles": [
+        "sold out",
+        "The bakery",
+        "of croissants",
+        "had already",
+        "before 9 a.m."
+      ],
+      "answers": [
+        "The bakery had already sold out of croissants before 9 a.m."
+      ],
+      "hint": "Put 'had already' right before 'sold out'.",
+      "explanation": "'Already' goes between 'had' and V3 'sold out' to emphasize that the croissants were gone prior to 9 a.m.",
+      "audioText": "The bakery had already sold out of croissants before 9 a.m."
+    },
+    {
+      "id": "pap-8",
+      "type": "fix-mistake",
+      "taskTitle": "Present Perfect Instead of Past Perfect",
+      "instruction": "Spot the grammar mistake and type the corrected word/phrase or full sentence.",
+      "sentence": "When the firefighters arrived, the flames have already spread to the roof.",
+      "mistakePart": "have",
+      "correction": "had",
+      "answers": [
+        "had",
+        "had already spread",
+        "When the firefighters arrived, the flames had already spread to the roof."
+      ],
+      "hint": "The main anchor verb 'arrived' is in the past, so you need the past auxiliary 'had'.",
+      "explanation": "Never mix Present Perfect ('have spread') with a past sequence ('arrived'). An event completed before another past event requires Past Perfect: 'had already spread'.",
+      "audioText": "When the firefighters arrived, the flames had already spread to the roof."
+    },
+    {
+      "id": "pap-9",
+      "type": "fix-mistake",
+      "taskTitle": "V2 Instead of V3 After 'Had'",
+      "instruction": "Spot the grammar mistake and type the corrected word/phrase or full sentence.",
+      "sentence": "She realized she had forgot to attach the PDF file.",
+      "mistakePart": "forgot",
+      "correction": "forgotten",
+      "answers": [
+        "forgotten",
+        "had forgotten",
+        "She realized she had forgotten to attach the PDF file."
+      ],
+      "hint": "Check the past participle (V3) of 'forget': forget – forgot – ___.",
+      "explanation": "After 'had', always use the past participle (V3): 'forgotten', not the Past Simple form 'forgot'.",
+      "audioText": "She realized she had forgotten to attach the PDF file."
+    },
+    {
+      "id": "pap-10",
+      "type": "transform",
+      "taskTitle": "Make It Negative",
+      "instruction": "Rewrite the sentence as requested.",
+      "sourceSentence": "They had booked the conference room before Monday.",
+      "targetInstruction": "Make it negative:",
+      "answers": [
+        "They hadn't booked the conference room before Monday.",
+        "They had not booked the conference room before Monday."
+      ],
+      "hint": "Change 'had' to 'hadn't' (or 'had not').",
+      "explanation": "Form Past Perfect negatives by placing 'not' after 'had': 'They hadn't booked the conference room before Monday.'",
+      "audioText": "They hadn't booked the conference room before Monday."
+    },
+    {
+      "id": "pap-11",
+      "type": "transform",
+      "taskTitle": "Turn into a Yes/No Question",
+      "instruction": "Rewrite the sentence as requested.",
+      "sourceSentence": "Nadia had met the director before the interview.",
+      "targetInstruction": "Make it a yes/no question:",
+      "answers": [
+        "Had Nadia met the director before the interview?"
+      ],
+      "hint": "Move 'Had' to the beginning of the sentence before 'Nadia'.",
+      "explanation": "To make a Past Perfect yes/no question, invert 'Had' and the subject: 'Had Nadia met the director before the interview?'",
+      "audioText": "Had Nadia met the director before the interview?"
+    },
+    {
+      "id": "pap-12",
+      "type": "context-cloze",
+      "taskTitle": "A Missed Connection",
+      "instruction": "Complete the short passage with the correct Past Perfect forms.",
+      "text": "When I finally got to the gate, my flight {{0}} (already / depart). Earlier that morning, I {{1}} (set) two alarms, but my phone {{2}} (run) out of battery overnight, so neither alarm went off. Worse still, I {{3}} (not / buy) travel insurance.",
+      "blanks": [
+        {
+          "answers": [
+            "had already departed",
+            "'d already departed"
+          ]
+        },
+        {
+          "answers": [
+            "had set",
+            "'d set"
+          ]
+        },
+        {
+          "answers": [
+            "had run",
+            "'d run"
+          ]
+        },
+        {
+          "answers": [
+            "hadn't bought",
+            "had not bought"
+          ]
+        }
+      ],
+      "hint": "All four events happened BEFORE getting to the gate. Watch irregular V3 forms: 'set – set – set', 'run – ran – run', 'buy – bought – bought'.",
+      "explanation": "Each blank describes an earlier event explaining the missed flight: 'had already departed', 'had set' (V3 = set), 'had run' (V3 = run, not ran), and 'hadn't bought' (negative V3).",
+      "audioText": "When I finally got to the gate, my flight had already departed. Earlier that morning, I had set two alarms, but my phone had run out of battery overnight, so neither alarm went off. Worse still, I hadn't bought travel insurance."
+    }
+  ],
+  "08-past-perfect-continuous": [
+    {
+      "id": "papc-1",
+      "type": "multiple-choice",
+      "taskTitle": "Duration Before a Past Event",
+      "instruction": "Choose the correct option to complete the sentence.",
+      "prompt": "We ___ through the canyon for four hours before we finally found a shaded stream.",
+      "options": [
+        "were hiking",
+        "had been hiking",
+        "have been hiking",
+        "had hiking"
+      ],
+      "correctIndex": 1,
+      "hint": "Use Past Perfect Continuous ('had been + V-ing') to state how long an action continued UP TO another past event ('found').",
+      "explanation": "'For four hours before we found...' measures duration leading up to a past event, which requires Past Perfect Continuous ('had been hiking'). 'Were hiking' doesn't express prior duration, 'have been' is present, and 'had hiking' misses 'been'.",
+      "audioText": "We had been hiking through the canyon for four hours before we finally found a shaded stream."
+    },
+    {
+      "id": "papc-2",
+      "type": "multiple-choice",
+      "taskTitle": "Visible Evidence in the Past",
+      "instruction": "Choose the correct option to complete the sentence.",
+      "prompt": "His hands were stained with blue ink because he ___ an old fountain pen.",
+      "options": [
+        "had been repairing",
+        "has been repairing",
+        "was repaired",
+        "had been repair"
+      ],
+      "correctIndex": 0,
+      "hint": "Use 'had been + V-ing' to explain the visible past evidence ('were stained').",
+      "explanation": "Past Perfect Continuous ('had been repairing') explains the cause of a visible condition in the past ('were stained'). 'Has been' is present, 'was repaired' is passive, and 'had been repair' misses '-ing'.",
+      "audioText": "His hands were stained with blue ink because he had been repairing an old fountain pen."
+    },
+    {
+      "id": "papc-3",
+      "type": "fill-blank",
+      "taskTitle": "Ongoing Duration Leading to a Past Result",
+      "instruction": "Complete the sentence with the Past Perfect Continuous form of the verb in parentheses.",
+      "prompt": "Clara ___ (save) money for three years before she opened her own flower shop.",
+      "answers": [
+        "had been saving",
+        "'d been saving"
+      ],
+      "hint": "Drop the silent '-e' in 'save' before adding '-ing' after 'had been'.",
+      "explanation": "'For three years before she opened...' emphasizes continuous effort up to a past milestone, so we use 'had been saving' (drop silent '-e' in 'save').",
+      "audioText": "Clara had been saving money for three years before she opened her own flower shop."
+    },
+    {
+      "id": "papc-4",
+      "type": "fill-blank",
+      "taskTitle": "Negative Past Perfect Continuous",
+      "instruction": "Complete the sentence with the negative Past Perfect Continuous form.",
+      "prompt": "He withdrew from the race because he ___ (not / feel) well all week.",
+      "answers": [
+        "hadn't been feeling",
+        "had not been feeling"
+      ],
+      "hint": "Use 'hadn't' (or 'had not') + 'been' + V-ing.",
+      "explanation": "'All week' leading up to his past withdrawal takes negative Past Perfect Continuous: 'hadn't been feeling' (or 'had not been feeling').",
+      "audioText": "He withdrew from the race because he hadn't been feeling well all week."
+    },
+    {
+      "id": "papc-5",
+      "type": "fill-blank",
+      "taskTitle": "All-Night Weather Evidence",
+      "instruction": "Complete the sentence with the Past Perfect Continuous form of the verb in parentheses.",
+      "prompt": "When we opened the curtains at dawn, the entire valley was white—it ___ (snow) all night.",
+      "answers": [
+        "had been snowing",
+        "'d been snowing"
+      ],
+      "hint": "Do not double the '-w' in 'snow' when adding '-ing'.",
+      "explanation": "The white valley was visible past evidence of a continuous earlier action ('all night'), requiring 'had been snowing'. Never double final 'w', 'x', or 'y' before '-ing'.",
+      "audioText": "When we opened the curtains at dawn, the entire valley was white—it had been snowing all night."
+    },
+    {
+      "id": "papc-6",
+      "type": "word-builder",
+      "taskTitle": "Duration Question in the Past",
+      "instruction": "Arrange the tiles to form a correct Past Perfect Continuous question.",
+      "prompt": "Ask how long they had been living in Dublin before they moved to London.",
+      "tiles": [
+        "they",
+        "in Dublin",
+        "had",
+        "How long",
+        "before they moved?",
+        "been living"
+      ],
+      "answers": [
+        "How long had they been living in Dublin before they moved?"
+      ],
+      "hint": "Pattern: How long + had + subject + been living + place + before clause?",
+      "explanation": "Invert 'had' and 'they' right after 'How long', keeping 'been living' together: 'How long had they been living in Dublin before they moved?'",
+      "audioText": "How long had they been living in Dublin before they moved?"
+    },
+    {
+      "id": "papc-7",
+      "type": "word-builder",
+      "taskTitle": "Waiting Up to a Past Moment",
+      "instruction": "Arrange the tiles to build a natural Past Perfect Continuous sentence.",
+      "prompt": "Say that you had been waiting for nearly an hour when the doctor finally called your name.",
+      "tiles": [
+        "for an hour",
+        "when the doctor",
+        "I had been",
+        "waiting",
+        "called my name."
+      ],
+      "answers": [
+        "I had been waiting for an hour when the doctor called my name."
+      ],
+      "hint": "Start with 'I had been waiting for an hour', then add the 'when' clause.",
+      "explanation": "Past Perfect Continuous ('I had been waiting for an hour') expresses duration up to the Past Simple event ('when the doctor called my name.').",
+      "audioText": "I had been waiting for an hour when the doctor called my name."
+    },
+    {
+      "id": "papc-8",
+      "type": "fix-mistake",
+      "taskTitle": "Past Continuous Instead of Past Perfect Continuous",
+      "instruction": "Spot the grammar mistake and type the corrected word/phrase or full sentence.",
+      "sentence": "She was working at that studio for six years before she became creative director.",
+      "mistakePart": "was working",
+      "correction": "had been working",
+      "answers": [
+        "had been working",
+        "'d been working",
+        "She had been working at that studio for six years before she became creative director."
+      ],
+      "hint": "With 'for six years before she became...', use Past Perfect Continuous, not Past Continuous.",
+      "explanation": "Past Continuous only shows an action in progress at one instant; to measure duration leading up to another past event ('for six years before...'), use 'had been working'.",
+      "audioText": "She had been working at that studio for six years before she became creative director."
+    },
+    {
+      "id": "papc-9",
+      "type": "fix-mistake",
+      "taskTitle": "Stative Verb in Past Perfect Continuous",
+      "instruction": "Spot the grammar mistake and type the corrected word/phrase or full sentence.",
+      "sentence": "They had been knowing each other for a decade before they launched their bakery.",
+      "mistakePart": "had been knowing",
+      "correction": "had known",
+      "answers": [
+        "had known",
+        "They had known each other for a decade before they launched their bakery."
+      ],
+      "hint": "'Know' is a stative verb—even with 'for a decade', it cannot take '-ing'.",
+      "explanation": "Stative verbs like 'know', 'own', and 'belong' must use Past Perfect Simple ('had known') instead of Past Perfect Continuous.",
+      "audioText": "They had known each other for a decade before they launched their bakery."
+    },
+    {
+      "id": "papc-10",
+      "type": "transform",
+      "taskTitle": "Make It Negative",
+      "instruction": "Rewrite the sentence as requested.",
+      "sourceSentence": "The engineers had been testing the new battery since March.",
+      "targetInstruction": "Make it negative:",
+      "answers": [
+        "The engineers hadn't been testing the new battery since March.",
+        "The engineers had not been testing the new battery since March."
+      ],
+      "hint": "Change 'had' to 'hadn't' (or 'had not') and keep 'been testing'.",
+      "explanation": "Make Past Perfect Continuous negative by placing 'not' after 'had': 'The engineers hadn't been testing the new battery since March.'",
+      "audioText": "The engineers hadn't been testing the new battery since March."
+    },
+    {
+      "id": "papc-11",
+      "type": "transform",
+      "taskTitle": "Turn into a Yes/No Question",
+      "instruction": "Rewrite the sentence as requested.",
+      "sourceSentence": "You had been studying all night before the chemistry exam.",
+      "targetInstruction": "Make it a yes/no question:",
+      "answers": [
+        "Had you been studying all night before the chemistry exam?"
+      ],
+      "hint": "Move only 'Had' before 'you' and keep 'been studying' together.",
+      "explanation": "In Past Perfect Continuous questions, invert only 'Had' and the subject: 'Had you been studying all night before the chemistry exam?'",
+      "audioText": "Had you been studying all night before the chemistry exam?"
+    },
+    {
+      "id": "papc-12",
+      "type": "context-cloze",
+      "taskTitle": "After the Big Move",
+      "instruction": "Complete the short passage with the correct Past Perfect Continuous forms.",
+      "text": "By the time the moving truck pulled away at 6 p.m., we were completely worn out. We {{0}} (pack) boxes since sunrise, and my brother {{1}} (carry) heavy furniture down three flights of stairs all afternoon. Because we {{2}} (not / eat) properly all day, we immediately ordered three giant pizzas!",
+      "blanks": [
+        {
+          "answers": [
+            "had been packing",
+            "'d been packing"
+          ]
+        },
+        {
+          "answers": [
+            "had been carrying",
+            "'d been carrying"
+          ]
+        },
+        {
+          "answers": [
+            "hadn't been eating",
+            "had not been eating"
+          ]
+        }
+      ],
+      "hint": "All three blanks explain why they were worn out and hungry by 6 p.m. Keep the 'y' in 'carrying'.",
+      "explanation": "Each verb shows continuous effort (or lack of eating) leading up to 6 p.m.: 'had been packing' (since sunrise), 'had been carrying' (all afternoon, keep '-y' before '-ing'), and 'hadn't been eating' (negative duration all day).",
+      "audioText": "By the time the moving truck pulled away at 6 p.m., we were completely worn out. We had been packing boxes since sunrise, and my brother had been carrying heavy furniture down three flights of stairs all afternoon. Because we hadn't been eating properly all day, we immediately ordered three giant pizzas!"
+    }
+  ]
+}
