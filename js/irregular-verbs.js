@@ -464,7 +464,7 @@
           '</div>' +
           '<div style="display:flex;align-items:center;gap:8px;">' +
             (isMastered ? '<span class="lesson-badge">Mastered ✓</span>' : '') +
-            '<span class="verb-pattern-pill" title="Conjugation pattern">' + escapeHtml(v.group) + '</span>' +
+            '<span class="verb-pattern-pill" id="vp-pattern-badge" title="Conjugation pattern" hidden>' + escapeHtml(v.group) + '</span>' +
           '</div>' +
         '</div>' +
         '<div class="vp-inputs-grid">' +
@@ -496,7 +496,7 @@
             '<span class="vp-v1-label">Choose V2 — V3 for</span>' +
             '<span class="vp-v1-word">' + escapeHtml(v.v1) + '</span>' +
           '</div>' +
-          '<span class="verb-pattern-pill">' + escapeHtml(v.group) + '</span>' +
+          '<span class="verb-pattern-pill" id="vp-pattern-badge" title="Conjugation pattern" hidden>' + escapeHtml(v.group) + '</span>' +
         '</div>' +
         '<div class="vp-quiz-grid" id="vp-quiz-grid">' +
           currentQuizOptions.map(function (opt, idx) {
@@ -594,13 +594,22 @@
 
     if (skipBtn) skipBtn.hidden = vpChecked || disabled;
     if (shortcutHint) {
-      shortcutHint.textContent = vpChecked ? 'Enter for next verb' : 'Enter to check';
+      if (vpChecked) {
+        shortcutHint.textContent = 'Enter for next verb';
+      } else if (verbProgress.drillMode === 'forms') {
+        shortcutHint.textContent = 'Enter: V2 → V3 → Check';
+      } else {
+        shortcutHint.textContent = 'Enter to check';
+      }
     }
   }
 
   function renderPracticeFeedback(kind) {
     const slot = document.getElementById('vp-feedback-slot');
     if (!slot || !currentVerb) return;
+
+    const patternBadge = document.getElementById('vp-pattern-badge');
+    if (patternBadge) patternBadge.hidden = false;
 
     const v = currentVerb;
     const speakPhrase = v.v1 + ', ' + v.v2.split('/')[0].trim() + ', ' + v.v3.split('/')[0].trim() + '. ' + v.example;
@@ -963,16 +972,36 @@
       });
     }
 
-    // Keyboard shortcuts inside Practice Trainer (Enter to check / next, 1-4 in Quick Quiz)
+    // Keyboard shortcuts inside Practice Trainer (Enter: V2 -> V3 -> Check -> Next, 1-4 in Quick Quiz)
     document.addEventListener('keydown', function (e) {
       if (!isOpen() || activeTab !== 'practice' || !currentVerb) return;
 
       if (e.key === 'Enter') {
-        const tag = document.activeElement ? document.activeElement.tagName : '';
-        if (tag === 'BUTTON' && !document.activeElement.classList.contains('vp-quiz-option')) return;
+        const activeEl = document.activeElement;
+        const tag = activeEl ? activeEl.tagName : '';
+        if (tag === 'BUTTON' && !activeEl.classList.contains('vp-quiz-option')) return;
         e.preventDefault();
-        if (vpChecked) pickNextVerb();
-        else handlePracticeCheck();
+        if (vpChecked) {
+          pickNextVerb();
+          return;
+        }
+        // In Type V2 & V3 mode: pressing Enter in V2 jumps directly to V3 without submitting
+        if (verbProgress.drillMode === 'forms' && activeEl && activeEl.id === 'vp-input-v2') {
+          const i3 = document.getElementById('vp-input-v3');
+          if (i3) {
+            i3.focus();
+            i3.select();
+            return;
+          }
+        }
+        if (verbProgress.drillMode === 'forms' && activeEl && activeEl.id === 'vp-input-v3') {
+          const i2 = document.getElementById('vp-input-v2');
+          if (i2 && !i2.value.trim()) {
+            i2.focus();
+            return;
+          }
+        }
+        handlePracticeCheck();
         return;
       }
 

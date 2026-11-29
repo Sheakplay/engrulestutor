@@ -1654,7 +1654,7 @@
       const item = sessionItems[sessionIndex];
       const widgetEl = document.getElementById('active-widget-box');
 
-      // Enter checks answer (or advances directly to next task if already checked!)
+      // Enter jumps between multi-blank inputs (context-cloze), then checks answer, then advances to next task
       if (e.key === 'Enter') {
         // Ignore if focused on a specific button other than input/body/mc option
         if (activeTag === 'BUTTON' && !document.activeElement.classList.contains('mc-option-btn')) {
@@ -1663,9 +1663,18 @@
         e.preventDefault();
         if (sessionMeta.checked) {
           handleNextTask();
-        } else {
-          handleCheckAnswer();
+          return;
         }
+        if (widgetEl && activeTag === 'INPUT' && item && item.exercise.type === 'context-cloze') {
+          const inputs = Array.from(widgetEl.querySelectorAll('input.cloze-input'));
+          const curIdx = inputs.indexOf(document.activeElement);
+          if (curIdx !== -1 && curIdx < inputs.length - 1) {
+            inputs[curIdx + 1].focus();
+            inputs[curIdx + 1].select();
+            return;
+          }
+        }
+        handleCheckAnswer();
         return;
       }
 
