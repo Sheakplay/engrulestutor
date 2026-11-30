@@ -1087,5 +1087,421 @@
       "explanation": "Use 'to run' after 'decide' (infinitive verb), 'increasing' after 'avoid' (gerund verb), 'warming' after the preposition 'without', and 'waking' after the preposition 'at' ('good at waking up').",
       "audioText": "Earlier this year, I decided to run my first half-marathon. My coach warned me to avoid increasing my weekly distance too quickly, and she reminded me never to start a long run without warming up first. Although I have never been good at waking up at dawn, those early morning runs quickly became my favorite habit."
     }
+  ],
+  "24-have-expressions-and-no": [
+    {
+      "id": "hn-1",
+      "type": "multiple-choice",
+      "taskTitle": "3rd-person singular 'have no idea'",
+      "instruction": "Choose the grammatically correct verb to complete the sentence.",
+      "prompt": "Mr Sultonov ___ no idea about the schedule change.",
+      "options": [
+        "have",
+        "has",
+        "having",
+        "is have"
+      ],
+      "correctIndex": 1,
+      "hint": "'Mr Sultonov' is a 3rd-person singular subject (he).",
+      "explanation": "Use 'has' with 3rd-person singular subjects (he, she, it, or a single person's name): 'Mr Sultonov has no idea about it.'",
+      "audioText": "Mr Sultonov has no idea about the schedule change."
+    },
+    {
+      "id": "hn-2",
+      "type": "multiple-choice",
+      "taskTitle": "Avoid double negatives with 'no'",
+      "instruction": "Select the option that avoids a double negative.",
+      "prompt": "The new intern ___ about how the database works.",
+      "options": [
+        "doesn't have no clue",
+        "has no any clue",
+        "has no clue",
+        "don't have any clue"
+      ],
+      "correctIndex": 2,
+      "hint": "Use EITHER an affirmative verb + 'no' OR a negative verb + 'any' — never combine both negatives.",
+      "explanation": "'Has no clue' uses one clear negative ('no') with the 3rd-person singular verb 'has'. Combining 'doesn't' and 'no' creates an incorrect double negative.",
+      "audioText": "The new intern has no clue about how the database works."
+    },
+    {
+      "id": "hn-3",
+      "type": "fill-blank",
+      "taskTitle": "Complete 'has no idea' with a name",
+      "instruction": "Fill in the blank with the correct present form of 'have'.",
+      "prompt": "Honestly, Sarah ___ (have) no idea that we are planning a farewell dinner for her.",
+      "answers": [
+        "has"
+      ],
+      "hint": "Sarah = she (3rd-person singular).",
+      "explanation": "With a singular subject like 'Sarah', 'have' changes to 'has' in the Present Simple affirmative.",
+      "audioText": "Honestly, Sarah has no idea that we are planning a farewell dinner for her."
+    },
+    {
+      "id": "hn-4",
+      "type": "fill-blank",
+      "taskTitle": "Singular indefinite pronoun 'everyone'",
+      "instruction": "Fill in the blank with the correct present form of 'have'.",
+      "prompt": "Everyone in the office ___ (have) access to the shared calendar.",
+      "answers": [
+        "has"
+      ],
+      "hint": "'Everyone' refers to all people, but grammatically it is singular!",
+      "explanation": "Indefinite pronouns like 'everyone', 'someone', and 'nobody' always take singular verbs, so use 'has'.",
+      "audioText": "Everyone in the office has access to the shared calendar."
+    },
+    {
+      "id": "hn-5",
+      "type": "fill-blank",
+      "taskTitle": "Use 'have' after 'doesn't'",
+      "instruction": "Complete the negative sentence with the correct verb form.",
+      "prompt": "My boss doesn't ___ (have) any time for extra calls before noon.",
+      "answers": [
+        "have"
+      ],
+      "hint": "After 'does' or 'doesn't', the main verb always returns to its base form.",
+      "explanation": "Even though 'my boss' is 3rd-person singular, 'doesn't' already carries the 3rd-person marker, so we use base form 'have' (never 'doesn't has').",
+      "audioText": "My boss doesn't have any time for extra calls before noon."
+    },
+    {
+      "id": "hn-6",
+      "type": "word-builder",
+      "taskTitle": "Build a 'has no idea' sentence",
+      "instruction": "Arrange the tiles in the right order to form a natural English sentence.",
+      "prompt": "Say that Mr Sultonov does not know anything about it.",
+      "tiles": [
+        "no idea",
+        "about",
+        "Mr Sultonov",
+        "it.",
+        "has"
+      ],
+      "answers": [
+        "Mr Sultonov has no idea about it."
+      ],
+      "hint": "Subject + has + no idea + about it.",
+      "explanation": "In 3rd-person singular, the fixed expression is 'Subject + has no idea about...'.",
+      "audioText": "Mr Sultonov has no idea about it."
+    },
+    {
+      "id": "hn-7",
+      "type": "word-builder",
+      "taskTitle": "Build a 'has trouble + V-ing' sentence",
+      "instruction": "Arrange the tiles to describe a recurring difficulty.",
+      "prompt": "Say that she finds it hard to remember people's names.",
+      "tiles": [
+        "remembering",
+        "She",
+        "people's",
+        "has trouble",
+        "names."
+      ],
+      "answers": [
+        "She has trouble remembering people's names."
+      ],
+      "hint": "Follow the pattern: Subject + has trouble + V-ing.",
+      "explanation": "'Have/has trouble' is followed directly by a gerund (V-ing): 'She has trouble remembering...'.",
+      "audioText": "She has trouble remembering people's names."
+    },
+    {
+      "id": "hn-8",
+      "type": "fix-mistake",
+      "taskTitle": "Fix the 3rd-person 'have' error",
+      "instruction": "Spot the grammar mistake and type the corrected word/phrase or full sentence.",
+      "sentence": "The manager have no idea where the signed contract is.",
+      "mistakePart": "have",
+      "correction": "has",
+      "answers": [
+        "has",
+        "The manager has no idea where the signed contract is."
+      ],
+      "hint": "Check subject-verb agreement for 'the manager' (he/she).",
+      "explanation": "'The manager' is 3rd-person singular, so 'have' must be 'has'.",
+      "audioText": "The manager has no idea where the signed contract is."
+    },
+    {
+      "id": "hn-9",
+      "type": "fix-mistake",
+      "taskTitle": "Eliminate the double negative",
+      "instruction": "Spot the double-negative mistake and type the corrected phrase or full sentence.",
+      "sentence": "He doesn't have no doubt that the project will succeed.",
+      "mistakePart": "doesn't have no",
+      "correction": "has no",
+      "answers": [
+        "has no",
+        "doesn't have any",
+        "He has no doubt that the project will succeed.",
+        "He doesn't have any doubt that the project will succeed."
+      ],
+      "hint": "Replace the double negative with either 'has no' or 'doesn't have any'.",
+      "explanation": "Standard English uses only one negative per clause: 'He has no doubt' or 'He doesn't have any doubt'.",
+      "audioText": "He has no doubt that the project will succeed."
+    },
+    {
+      "id": "hn-10",
+      "type": "transform",
+      "taskTitle": "Rewrite using 'has no'",
+      "instruction": "Rewrite the sentence using 'has no' instead of 'doesn't have any'.",
+      "sourceSentence": "Elena doesn't have any experience with Python.",
+      "targetInstruction": "Rewrite using 'has no':",
+      "answers": [
+        "Elena has no experience with Python."
+      ],
+      "hint": "Drop 'doesn't', change 'have' to 'has', and replace 'any' with 'no'.",
+      "explanation": "'Doesn't have any + noun' can be transformed into the stronger, cleaner form 'has no + noun'.",
+      "audioText": "Elena has no experience with Python."
+    },
+    {
+      "id": "hn-11",
+      "type": "transform",
+      "taskTitle": "Turn a 'has no' statement into a question",
+      "instruction": "Rewrite the statement as a Yes/No question using 'any'.",
+      "sourceSentence": "Daniel has no idea about the delay.",
+      "targetInstruction": "Make it a question (start with 'Does'):",
+      "answers": [
+        "Does Daniel have any idea about the delay?"
+      ],
+      "hint": "Use 'Does + subject + have + any idea...?'",
+      "explanation": "In questions with 'Does', 'has' returns to base form 'have', and 'no' switches to 'any'.",
+      "audioText": "Does Daniel have any idea about the delay?"
+    },
+    {
+      "id": "hn-12",
+      "type": "context-cloze",
+      "taskTitle": "Complete a workplace story with have/has & no/any",
+      "instruction": "Fill in all four blanks with the correct word (have, has, no, or any).",
+      "text": "Our team lead {{0}} (have) a very busy week, so she {{1}} (have) {{2}} (no / any) time for long meetings. Does anyone else {{3}} (have) the updated budget spreadsheet?",
+      "blanks": [
+        {
+          "answers": [
+            "has"
+          ]
+        },
+        {
+          "answers": [
+            "has"
+          ]
+        },
+        {
+          "answers": [
+            "no"
+          ]
+        },
+        {
+          "answers": [
+            "have"
+          ]
+        }
+      ],
+      "hint": "Check 3rd-person singular subjects ('our team lead', 'she'), affirmative + 'no', and base form after 'Does'.",
+      "explanation": "1) 'has' (3rd person singular), 2) 'has' (she), 3) 'no' (affirmative verb takes 'no'), 4) 'have' (base verb after 'Does').",
+      "audioText": "Our team lead has a very busy week, so she has no time for long meetings. Does anyone else have the updated budget spreadsheet?"
+    }
+  ],
+  "25-else-and-indirect-questions": [
+    {
+      "id": "eq-1",
+      "type": "multiple-choice",
+      "taskTitle": "Choose 'who else' vs 'what else'",
+      "instruction": "Select the correct word to complete the indirect question.",
+      "prompt": "Do you know ___ else we could ask to help with the event?",
+      "options": [
+        "what",
+        "who",
+        "which",
+        "where"
+      ],
+      "correctIndex": 1,
+      "hint": "You are asking about another PERSON to ask for help.",
+      "explanation": "Use 'who else' when referring to an additional person, and 'what else' for things or ideas.",
+      "audioText": "Do you know who else we could ask to help with the event?"
+    },
+    {
+      "id": "eq-2",
+      "type": "multiple-choice",
+      "taskTitle": "Indirect question word order with 'what else'",
+      "instruction": "Choose the option with correct indirect-question word order.",
+      "prompt": "Could you tell me ___ before we submit the order?",
+      "options": [
+        "what else do we need",
+        "what else we need",
+        "which else we need",
+        "else what we need"
+      ],
+      "correctIndex": 1,
+      "hint": "After 'Could you tell me', keep normal statement order (subject + verb) without 'do'.",
+      "explanation": "Embedded questions after 'Could you tell me' do NOT invert or use auxiliary 'do': 'what else we need'.",
+      "audioText": "Could you tell me what else we need before we submit the order?"
+    },
+    {
+      "id": "eq-3",
+      "type": "fill-blank",
+      "taskTitle": "Ask about an additional thing",
+      "instruction": "Fill in the blank with the right question word before 'else'.",
+      "prompt": "We packed the tent and sleeping bags — ___ else should we bring on the camping trip?",
+      "answers": [
+        "what"
+      ],
+      "hint": "We are asking about additional items/things.",
+      "explanation": "Use 'what else' to ask about additional things, items, or information.",
+      "audioText": "We packed the tent and sleeping bags — what else should we bring on the camping trip?"
+    },
+    {
+      "id": "eq-4",
+      "type": "fill-blank",
+      "taskTitle": "Ask about an additional place",
+      "instruction": "Fill in the blank with the right question word before 'else'.",
+      "prompt": "Besides Kyoto and Tokyo, ___ else did you visit in Japan?",
+      "answers": [
+        "where"
+      ],
+      "hint": "Kyoto and Tokyo are places.",
+      "explanation": "Use 'where else' to ask about additional places or destinations.",
+      "audioText": "Besides Kyoto and Tokyo, where else did you visit in Japan?"
+    },
+    {
+      "id": "eq-5",
+      "type": "fill-blank",
+      "taskTitle": "Possessive form with 'else'",
+      "instruction": "Fill in the blank with the correct possessive form of 'someone else'.",
+      "prompt": "Please don't leave your coat on ___ (someone else) chair.",
+      "answers": [
+        "someone else's",
+        "somebody else's"
+      ],
+      "hint": "Attach the possessive 's to 'else', not to 'someone'.",
+      "explanation": "The possessive apostrophe-s always goes on 'else': 'someone else's chair' (never 'someone's else').",
+      "audioText": "Please don't leave your coat on someone else's chair."
+    },
+    {
+      "id": "eq-6",
+      "type": "word-builder",
+      "taskTitle": "Build an indirect 'who else' question",
+      "instruction": "Arrange the tiles in the right order to form a polite indirect question.",
+      "prompt": "Politely ask if the listener knows another person you could ask.",
+      "tiles": [
+        "could ask?",
+        "who else",
+        "Do you know",
+        "we"
+      ],
+      "answers": [
+        "Do you know who else we could ask?"
+      ],
+      "hint": "Start with 'Do you know', then 'who else', then statement order 'we could ask?'.",
+      "explanation": "In indirect questions after 'Do you know', the subject ('we') comes before the modal ('could'): 'Do you know who else we could ask?'.",
+      "audioText": "Do you know who else we could ask?"
+    },
+    {
+      "id": "eq-7",
+      "type": "word-builder",
+      "taskTitle": "Build a 'nothing else' sentence",
+      "instruction": "Arrange the tiles to form a natural English sentence.",
+      "prompt": "Say there is no extra information to add to the report.",
+      "tiles": [
+        "to add",
+        "There is",
+        "to the report.",
+        "nothing else"
+      ],
+      "answers": [
+        "There is nothing else to add to the report."
+      ],
+      "hint": "'else' always goes immediately after 'nothing'.",
+      "explanation": "'else' follows indefinite pronouns like 'nothing': 'There is nothing else to add...'.",
+      "audioText": "There is nothing else to add to the report."
+    },
+    {
+      "id": "eq-8",
+      "type": "fix-mistake",
+      "taskTitle": "Fix inverted word order in an indirect question",
+      "instruction": "Spot the grammar mistake and type the corrected phrase or full sentence.",
+      "sentence": "Do you know who else could we invite to the workshop?",
+      "mistakePart": "could we",
+      "correction": "we could",
+      "answers": [
+        "we could",
+        "Do you know who else we could invite to the workshop?"
+      ],
+      "hint": "After 'Do you know', use statement order instead of question inversion.",
+      "explanation": "Indirect questions keep subject + verb order: 'Do you know who else we could invite...' (not 'could we').",
+      "audioText": "Do you know who else we could invite to the workshop?"
+    },
+    {
+      "id": "eq-9",
+      "type": "fix-mistake",
+      "taskTitle": "Fix misplaced possessive 's with 'else'",
+      "instruction": "Spot the mistake and type the corrected phrase or full sentence.",
+      "sentence": "I grabbed somebody's else charger by accident.",
+      "mistakePart": "somebody's else",
+      "correction": "somebody else's",
+      "answers": [
+        "somebody else's",
+        "someone else's",
+        "I grabbed somebody else's charger by accident."
+      ],
+      "hint": "Where does the possessive 's go in 'somebody else'?",
+      "explanation": "With 'else', the possessive ending always attaches to 'else' ('somebody else's'), never to 'somebody'.",
+      "audioText": "I grabbed somebody else's charger by accident."
+    },
+    {
+      "id": "eq-10",
+      "type": "transform",
+      "taskTitle": "Turn a direct 'what else' question into an indirect question",
+      "instruction": "Make the direct question polite by starting with 'Do you know'.",
+      "sourceSentence": "What else did she mention in the meeting?",
+      "targetInstruction": "Start with 'Do you know':",
+      "answers": [
+        "Do you know what else she mentioned in the meeting?"
+      ],
+      "hint": "Drop 'did' and put 'mention' into Past Simple ('mentioned') in statement order.",
+      "explanation": "When embedding a Past Simple question after 'Do you know', drop 'did' and use the past tense verb: 'what else she mentioned'.",
+      "audioText": "Do you know what else she mentioned in the meeting?"
+    },
+    {
+      "id": "eq-11",
+      "type": "transform",
+      "taskTitle": "Turn a direct 'who else' question into an indirect question",
+      "instruction": "Rewrite using 'I wonder' at the beginning.",
+      "sourceSentence": "Who else is joining us for lunch?",
+      "targetInstruction": "Start with 'I wonder':",
+      "answers": [
+        "I wonder who else is joining us for lunch."
+      ],
+      "hint": "Because 'who else' is the subject, the word order stays the same — just end with a period.",
+      "explanation": "When 'who else' is already the subject of the verb, the embedded clause keeps 'who else is joining', and 'I wonder...' is a statement ending in a period.",
+      "audioText": "I wonder who else is joining us for lunch."
+    },
+    {
+      "id": "eq-12",
+      "type": "context-cloze",
+      "taskTitle": "Complete a dialogue using 'else' expressions",
+      "instruction": "Fill in all four blanks with the correct word (who, what, where, or else).",
+      "text": "A: Do you know {{0}} else we could invite to the presentation? B: Maybe Liam — nobody {{1}} knows the client better. A: Great! And {{2}} else should we prepare? B: Just the slides; there's nothing {{3}} we need.",
+      "blanks": [
+        {
+          "answers": [
+            "who"
+          ]
+        },
+        {
+          "answers": [
+            "else"
+          ]
+        },
+        {
+          "answers": [
+            "what"
+          ]
+        },
+        {
+          "answers": [
+            "else"
+          ]
+        }
+      ],
+      "hint": "Match people ('who'), things ('what'), and indefinite pronouns ('nobody ___', 'nothing ___').",
+      "explanation": "1) 'who' (person: who else we could invite), 2) 'else' (nobody else), 3) 'what' (thing: what else should we prepare), 4) 'else' (nothing else).",
+      "audioText": "Do you know who else we could invite to the presentation? Maybe Liam — nobody else knows the client better. Great! And what else should we prepare? Just the slides; there's nothing else we need."
+    }
   ]
 }

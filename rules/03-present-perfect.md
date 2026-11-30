@@ -41,7 +41,7 @@
   `ever` (questions) · `never` (affirmative verb, negative meaning) · `just` (a very short time ago) · `already` (sooner than expected)
   - *She has **just** arrived.* / *I have **already** paid the bill.*
 - **At the end of negatives and questions:**
-  `yet` (`Have you called him **yet**?` / `I haven't decided **yet**.`)
+  `yet` (*Have you called him **yet**?* / *I haven't decided **yet**.*)
 - **Unfinished time & up-to-now markers:**
   `today` `this week` `this year` `so far` `up to now` `recently` `lately` `in the last few days`
 - **Duration vs. starting point:**

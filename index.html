@@ -3,10 +3,10 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="English Grammar Academy — Interactive dark-themed English grammar trainer with live theory, 6 exercise types, mixed exams, mistake review, irregular verbs trainer, and audio pronunciation.">
+  <meta name="description" content="English Grammar Academy — Interactive dark-themed English grammar trainer with live theory, 6 exercise types, customizable mixed exams, SRS mistakes review, dictation mode, irregular verbs trainer, and activity heatmap.">
   <title>English Grammar Academy — Interactive Grammar Trainer</title>
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%231b1b1d'/%3E%3Cpath d='M16 4L5 8.5v7.2c0 6.4 4.7 12.3 11 13.8 6.3-1.5 11-7.4 11-13.8V8.5L16 4z' fill='%2351b848'/%3E%3Cpath d='M10.5 12.2c1.9-.6 3.8-.3 5.5.8 1.7-1.1 3.6-1.4 5.5-.8v7.6c-1.8-.5-3.7-.2-5.5.9-1.8-1.1-3.7-1.4-5.5-.9v-7.6z' fill='%231b1b1d'/%3E%3C/svg%3E">
-  <link rel="stylesheet" href="./css/styles.css?v=3">
+  <link rel="stylesheet" href="./css/styles.css?v=6">
 </head>
 <body>
   <!-- TOP NAVIGATION BAR (HTML Academy Dark Style) -->
@@ -49,7 +49,7 @@
           </div>
         </div>
 
-        <span class="step-pill" id="step-pill" title="Current lesson position">1 / 23</span>
+        <span class="step-pill" id="step-pill" title="Current lesson position">1 / 25</span>
 
         <button type="button" class="nav-arrow-btn" id="next-lesson-btn" title="Next lesson" aria-label="Next lesson">
           <svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -60,7 +60,16 @@
     </div>
 
     <div class="topbar-right">
-      <!-- TASKS DROPDOWN (Moved to Top Menu) -->
+      <!-- GLOBAL COMMAND PALETTE TRIGGER -->
+      <button type="button" class="topbar-btn topbar-search-btn" id="cmd-search-btn" title="Quick Search lessons, rules &amp; verbs (Ctrl+K / ⌘K)" aria-label="Quick Search (Ctrl+K)">
+        <svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+          <circle cx="7" cy="7" r="4.5"/>
+          <path d="M10.5 10.5L14 14"/>
+        </svg>
+        <span class="kbd-shortcut" aria-hidden="true">⌘K</span>
+      </button>
+
+      <!-- TASKS DROPDOWN -->
       <div class="tasks-dropdown-wrap" id="tasks-dropdown-wrap">
         <button type="button" class="topbar-btn topbar-tasks-btn" id="tasks-selector-btn" aria-haspopup="true" aria-expanded="false" title="View tasks checklist for current session">
           <svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -91,7 +100,16 @@
         </div>
       </div>
 
-      <button type="button" class="topbar-btn" id="mixed-exam-btn" title="Start a 15-question randomized Mixed Exam across all lessons">
+      <button type="button" class="topbar-btn" id="dictation-btn" title="Listening &amp; Dictation Mode — type spoken sentences">
+        <svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M2.5 9.5V8a5.5 5.5 0 0 1 11 0v1.5"/>
+          <rect x="2" y="9" width="2.6" height="4.5" rx="1"/>
+          <rect x="11.4" y="9" width="2.6" height="4.5" rx="1"/>
+        </svg>
+        <span class="topbar-btn-label">Dictation</span>
+      </button>
+
+      <button type="button" class="topbar-btn" id="mixed-exam-btn" title="Customize &amp; launch a Mixed Exam across modules">
         <svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <path d="M2 4h3l2 4 2-4h5"/>
           <path d="M12 2l2 2-2 2"/>
@@ -101,7 +119,7 @@
         <span class="topbar-btn-label">Mixed Exam</span>
       </button>
 
-      <button type="button" class="topbar-btn" id="mistakes-btn" title="Review exercises you previously got wrong">
+      <button type="button" class="topbar-btn" id="mistakes-btn" title="Spaced-repetition Mistakes Review queue">
         <svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <circle cx="8" cy="8" r="6"/>
           <path d="M8 5v3.5"/>
@@ -111,7 +129,7 @@
         <span class="badge-count" id="mistakes-count-badge" hidden>0</span>
       </button>
 
-      <button type="button" class="topbar-btn" id="irregular-verbs-btn" title="Irregular Verbs Reference & Standalone Practice Trainer">
+      <button type="button" class="topbar-btn" id="irregular-verbs-btn" title="Irregular Verbs Reference &amp; Standalone Practice Trainer">
         <svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <path d="M2.5 3.5h11v9h-11z"/>
           <path d="M2.5 6.5h11M6.2 6.5v6M9.8 6.5v6"/>
@@ -119,13 +137,13 @@
         <span class="topbar-btn-label">Irregular Verbs</span>
       </button>
 
-      <div class="progress-pill" id="overall-progress-pill" title="Overall completed exercises">
+      <button type="button" class="progress-pill" id="overall-progress-pill" title="Open Progress, 12-Week Heatmap &amp; JSON Backup">
         <span class="progress-dot" aria-hidden="true"></span>
         <span id="overall-progress-text">0 / 0</span>
         <span class="streak-badge" id="streak-badge" hidden title="Current correct streak">
           <span aria-hidden="true">🔥</span><span id="streak-count">0</span>
         </span>
-      </div>
+      </button>
     </div>
   </header>
 
@@ -133,7 +151,7 @@
   <main class="workspace" id="workspace">
     <!-- LEFT VERTICAL RAIL ("Theory" tab like HTML Academy's "Теория") -->
     <aside class="theory-rail" aria-label="Theory panel toggle">
-      <button type="button" class="theory-rail-btn active" id="theory-rail-btn" aria-expanded="true" title="Toggle Theory Panel">
+      <button type="button" class="theory-rail-btn active" id="theory-rail-btn" aria-expanded="true" title="Toggle Theory Panel (T)">
         <svg class="rail-icon" viewBox="0 0 16 16" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <path d="M2.5 3.2A1.7 1.7 0 0 1 4.2 1.5h9.3v12.2H4.2a1.7 1.7 0 0 0-1.7 1.3V3.2z"/>
           <path d="M2.5 13a1.7 1.7 0 0 1 1.7-1.5h9.3"/>
@@ -153,7 +171,7 @@
           <span class="level-pill" id="theory-level-pill">A2–B1</span>
           <h1 class="theory-title" id="theory-title">Present Simple</h1>
         </div>
-        <button type="button" class="icon-close-btn" id="theory-close-btn" title="Collapse Theory panel" aria-label="Collapse Theory panel">
+        <button type="button" class="icon-close-btn" id="theory-close-btn" title="Collapse Theory panel (T)" aria-label="Collapse Theory panel">
           <svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
             <path d="M4 4l8 8M12 4l-8 8"/>
           </svg>
@@ -174,12 +192,16 @@
         <div class="subbar-left">
           <div class="mode-banner" id="mode-banner" hidden>
             <span class="mode-banner-label" id="mode-banner-label">Mixed Exam</span>
+            <span class="mode-banner-timer" id="mode-banner-timer" hidden>15:00</span>
             <button type="button" class="mode-exit-btn" id="mode-exit-btn" title="Return to Lesson Practice">Exit</button>
           </div>
           <div class="exercise-pills" id="exercise-pills" role="tablist" aria-label="Exercises in current session"></div>
         </div>
         <div class="subbar-right">
           <span class="exercise-type-badge" id="exercise-type-badge">PRACTICE</span>
+          <button type="button" class="accent-toggle-btn" id="speed-toggle-btn" title="Toggle speech playback speed (1× / 0.75× slow)">
+            <span id="speed-toggle-label">1×</span>
+          </button>
           <button type="button" class="accent-toggle-btn" id="accent-toggle-btn" title="Switch pronunciation accent (US / UK)">
             <svg viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <path d="M2.5 6v4h2.8l3.7 3V3L5.3 6H2.5z"/>
@@ -204,7 +226,7 @@
             </svg>
             <span>Check Answer</span>
           </button>
-          <button type="button" class="btn btn-secondary" id="btn-hint" title="Show a helpful grammar hint">
+          <button type="button" class="btn btn-secondary" id="btn-hint" title="Show a helpful grammar hint (H)">
             <svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <path d="M6 12.5h4M6.5 14.5h3M8 1.5a4.5 4.5 0 0 0-2.5 8.2c.5.4.8 1 .8 1.6h3.4c0-.6.3-1.2.8-1.6A4.5 4.5 0 0 0 8 1.5z"/>
             </svg>
@@ -314,7 +336,7 @@
           <div class="verbs-control-group">
             <span class="verbs-control-label">Verb Pool</span>
             <div class="verbs-filter-chips" id="verbs-practice-pool">
-              <button type="button" class="filter-chip active" data-pool="common">Top 40</button>
+              <button type="button" class="filter-chip active" data-pool="common">Top 55</button>
               <button type="button" class="filter-chip" data-pool="all">All 122</button>
               <button type="button" class="filter-chip" data-pool="AAA">AAA</button>
               <button type="button" class="filter-chip" data-pool="ABB">ABB</button>
@@ -356,14 +378,60 @@
     </div>
   </div>
 
+  <!-- STATS, 12-WEEK HEATMAP & JSON BACKUP MODAL -->
+  <div class="modal-overlay" id="stats-modal" role="dialog" aria-modal="true" aria-labelledby="stats-modal-title" hidden>
+    <div class="modal-dialog stats-modal-dialog">
+      <div class="modal-header">
+        <div class="modal-title-group">
+          <h2 id="stats-modal-title">Progress, Activity &amp; Backup</h2>
+          <span class="modal-subtitle">Daily practice goal, 12-week heatmap, weakest topics &amp; JSON sync</span>
+        </div>
+        <div class="modal-header-actions">
+          <button type="button" class="icon-close-btn" id="stats-modal-close" aria-label="Close modal">
+            <svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+              <path d="M4 4l8 8M12 4l-8 8"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+      <div class="stats-modal-body" id="stats-modal-body"></div>
+      <input type="file" id="stats-import-file" accept=".json,application/json" hidden>
+    </div>
+  </div>
+
+  <!-- GLOBAL COMMAND PALETTE (Ctrl+K / Cmd+K) -->
+  <div class="modal-overlay cmd-overlay" id="cmd-palette-modal" role="dialog" aria-modal="true" aria-label="Quick Search Command Palette" hidden>
+    <div class="modal-dialog cmd-dialog">
+      <div class="cmd-input-row">
+        <svg class="cmd-search-icon" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+          <circle cx="7" cy="7" r="4.5"/>
+          <path d="M10.5 10.5L14 14"/>
+        </svg>
+        <input type="search" id="cmd-palette-input" class="cmd-palette-input" placeholder="Search 25 lessons, rule sections, 122 irregular verbs, or actions…" autocomplete="off">
+        <button type="button" class="icon-close-btn" id="cmd-palette-close" aria-label="Close search">
+          <svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <path d="M4 4l8 8M12 4l-8 8"/>
+          </svg>
+        </button>
+      </div>
+      <div class="cmd-palette-list" id="cmd-palette-list" role="listbox"></div>
+      <div class="cmd-footer">
+        <span><kbd>↑</kbd> <kbd>↓</kbd> navigate</span>
+        <span><kbd>↵</kbd> open</span>
+        <span><kbd>Esc</kbd> close</span>
+      </div>
+    </div>
+  </div>
+
   <!-- TOAST NOTIFICATION -->
   <div class="toast-container" id="toast-container" aria-live="polite"></div>
 
   <!-- SCRIPTS (Zero dependencies, pure vanilla JS) -->
-  <script src="./js/markdown.js?v=3"></script>
-  <script src="./js/speech.js?v=3"></script>
-  <script src="./js/irregular-verbs.js?v=3"></script>
-  <script src="./js/exercises.js?v=3"></script>
-  <script src="./js/app.js?v=3"></script>
+  <script src="./js/markdown.js?v=6"></script>
+  <script src="./js/speech.js?v=6"></script>
+  <script src="./js/irregular-verbs.js?v=6"></script>
+  <script src="./js/exercises.js?v=6"></script>
+  <script src="./js/features.js?v=6"></script>
+  <script src="./js/app.js?v=6"></script>
 </body>
 </html>

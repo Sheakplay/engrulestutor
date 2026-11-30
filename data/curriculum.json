@@ -225,6 +225,22 @@
           "shortDesc": "Preposition + -ing (without/before/by + -ing) and key gerund vs infinitive verbs",
           "level": "B1–B2",
           "ruleFile": "rules/23-gerunds-infinitives.md"
+        },
+        {
+          "id": "24-have-expressions-and-no",
+          "number": 24,
+          "title": "Expressions with have/has & no vs not any",
+          "shortDesc": "3rd-person 'has no idea', avoiding double negatives, and everyday 'have' collocations",
+          "level": "A2–B1",
+          "ruleFile": "rules/24-have-expressions-and-no.md"
+        },
+        {
+          "id": "25-else-and-indirect-questions",
+          "number": 25,
+          "title": "who else / what else & Indirect Questions",
+          "shortDesc": "Using 'else' with question words and indefinite pronouns, plus embedded question order",
+          "level": "B1–B2",
+          "ruleFile": "rules/25-else-and-indirect-questions.md"
         }
       ]
     }

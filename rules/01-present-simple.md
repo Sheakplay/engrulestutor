@@ -52,8 +52,8 @@
   - Verbs ending in **vowel + `-y`**: just add **`-s`** (`stay` → `stays`, `enjoy` → `enjoys`).
   - Irregular verb **`have`** → **`has`**.
 - **Base verb after `does` / `doesn't`:** Once `does` or `doesn't` carries the third-person singular marker, the main verb MUST return to its bare infinitive (`V1`) with **no `-s`**.
-- **Subject questions with `who` / `what`:** When *who* or *what* is the subject of the question, do **not** use *do/does* (`Who **lives** in that apartment?` — NOT *Who does live?*).
-- **Emphatic `do` / `does`:** You can add `do/does` in an affirmative sentence to emphasize contrast or insist on a point (`I **do** appreciate your help!`, `She **does** know the answer.`).
+- **Subject questions with `who` / `what`:** When *who* or *what* is the subject of the question, do **not** use *do/does* (*Who **lives** in that apartment?* — NOT *Who does live?*).
+- **Emphatic `do` / `does`:** You can add `do/does` in an affirmative sentence to emphasize contrast or insist on a point (*I **do** appreciate your help!*, *She **does** know the answer.*).
 
 ## Common Mistakes
 
