@@ -51,10 +51,19 @@
       .trim();
   }
 
+  const CYR_MAP = {
+    'а': 'a', 'б': 'b', 'в': 'v', 'г': 'g', 'д': 'd', 'е': 'e', 'ё': 'e',
+    'ж': 'zh', 'з': 'z', 'и': 'i', 'й': 'y', 'к': 'k', 'л': 'l', 'м': 'm',
+    'н': 'n', 'о': 'o', 'п': 'p', 'р': 'r', 'с': 's', 'т': 't', 'у': 'u',
+    'ф': 'f', 'х': 'h', 'ц': 'ts', 'ч': 'ch', 'ш': 'sh', 'щ': 'sch', 'ъ': '',
+    'ы': 'y', 'ь': '', 'э': 'e', 'ю': 'yu', 'я': 'ya'
+  };
+
   function makeSlug(rawHeading, usedCounts) {
-    const plain = stripInlineMarkdown(rawHeading);
+    const plain = stripInlineMarkdown(rawHeading).toLowerCase().replace(/[а-яё]/g, function (ch) {
+      return CYR_MAP[ch] !== undefined ? CYR_MAP[ch] : ch;
+    });
     let slug = plain
-      .toLowerCase()
       .replace(/[^a-z0-9]+/g, '-')
       .replace(/^-+|-+$/g, '');
     if (!slug) slug = 'section';
@@ -289,14 +298,18 @@
   function attachSpeakButtons(html) {
     if (!html || html.indexOf('<em>') === -1) return html;
     return html.replace(/<em>([\s\S]*?)<\/em>/g, function (full, inner, offset, source) {
-      // Skip counter-examples explicitly preceded by "NOT "
-      const before = source.slice(Math.max(0, offset - 12), offset);
-      if (/\bNOT\s+$/i.test(before)) {
+      // Skip counter-examples explicitly preceded by "NOT " or "НЕ "
+      const before = source.slice(Math.max(0, offset - 14), offset);
+      if (/(?:\bNOT|НЕ)\s+$/i.test(before)) {
         return full;
       }
       const plain = decodeBasicEntities(inner.replace(/<[^>]+>/g, ''))
         .replace(/\s+/g, ' ')
         .trim();
+      // Only attach English TTS speaker buttons to English example sentences (skip Cyrillic prose)
+      if (/[а-яё]/i.test(plain)) {
+        return full;
+      }
       if (plain.length < 18 || !/[.?!]["”']?$/.test(plain)) {
         return full;
       }

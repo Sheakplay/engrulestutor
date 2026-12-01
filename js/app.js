@@ -68,6 +68,7 @@
       bestStreak: 0,
       theoryOpen: true,
       theoryWidthPct: 42,
+      theoryLang: 'en',
       dailyLog: {},
       dailyGoal: 15,
       examHistory: [],
@@ -85,7 +86,8 @@
         mistakes: parsed.mistakes && typeof parsed.mistakes === 'object' ? parsed.mistakes : {},
         lastLessonTasks: parsed.lastLessonTasks && typeof parsed.lastLessonTasks === 'object' ? parsed.lastLessonTasks : {},
         dailyLog: parsed.dailyLog && typeof parsed.dailyLog === 'object' ? parsed.dailyLog : {},
-        examHistory: Array.isArray(parsed.examHistory) ? parsed.examHistory : []
+        examHistory: Array.isArray(parsed.examHistory) ? parsed.examHistory : [],
+        theoryLang: parsed.theoryLang === 'ru' ? 'ru' : 'en'
       });
       if (global.AcademyFeatures && typeof global.AcademyFeatures.normalizeAllMistakes === 'function') {
         global.AcademyFeatures.normalizeAllMistakes(merged);
@@ -154,11 +156,68 @@
     return res.text();
   }
 
-  async function loadRule(ruleFile) {
-    if (ruleCache[ruleFile]) return ruleCache[ruleFile];
-    const md = await fetchText(ruleFile);
-    ruleCache[ruleFile] = md;
-    return md;
+  function resolveRulePath(ruleFile, lang) {
+    const activeLang = lang || (progress.theoryLang === 'ru' ? 'ru' : 'en');
+    const clean = String(ruleFile || '').replace(/^\.?\//, '');
+    if (activeLang === 'ru' && clean.startsWith('rules/') && !clean.startsWith('rules/ru/')) {
+      return 'rules/ru/' + clean.slice('rules/'.length);
+    }
+    return clean;
+  }
+
+  async function loadRule(ruleFile, explicitLang) {
+    const activeLang = explicitLang || (progress.theoryLang === 'ru' ? 'ru' : 'en');
+    const resolved = resolveRulePath(ruleFile, activeLang);
+    if (ruleCache[resolved]) return ruleCache[resolved];
+    try {
+      const md = await fetchText(resolved);
+      ruleCache[resolved] = md;
+      return md;
+    } catch (err) {
+      // Graceful fallback to English rule if RU translation is missing
+      if (activeLang === 'ru' && resolved !== ruleFile) {
+        if (ruleCache[ruleFile]) return ruleCache[ruleFile];
+        const fallbackMd = await fetchText(ruleFile);
+        ruleCache[ruleFile] = fallbackMd;
+        return fallbackMd;
+      }
+      throw err;
+    }
+  }
+
+  function syncTheoryLangUi() {
+    const lang = progress.theoryLang === 'ru' ? 'ru' : 'en';
+    const wrap = document.getElementById('theory-lang-switch');
+    if (!wrap) return;
+    wrap.querySelectorAll('.theory-lang-btn').forEach(function (btn) {
+      const isActive = btn.getAttribute('data-lang') === lang;
+      btn.classList.toggle('active', isActive);
+      btn.setAttribute('aria-pressed', String(isActive));
+    });
+  }
+
+  async function setTheoryLang(lang) {
+    const nextLang = lang === 'ru' ? 'ru' : 'en';
+    if (progress.theoryLang === nextLang) return;
+    progress.theoryLang = nextLang;
+    saveProgress();
+    syncTheoryLangUi();
+
+    // Reload currently displayed lesson theory immediately while preserving scroll ratio
+    if (currentTheoryLessonId) {
+      const meta = getLessonMeta(currentTheoryLessonId);
+      const bodyEl = document.getElementById('theory-body');
+      const prevRatio = (bodyEl && bodyEl.scrollHeight > bodyEl.clientHeight)
+        ? (bodyEl.scrollTop / (bodyEl.scrollHeight - bodyEl.clientHeight))
+        : 0;
+      if (meta) {
+        const ok = await renderTheoryForLesson(meta);
+        if (ok && bodyEl && prevRatio > 0) {
+          bodyEl.scrollTop = Math.round(prevRatio * (bodyEl.scrollHeight - bodyEl.clientHeight));
+        }
+      }
+    }
+    showToast(nextLang === 'ru' ? 'Теория переключена на русский (RU)' : 'Theory switched to English (EN)');
   }
 
   async function loadExerciseFile(exerciseFile) {
@@ -723,9 +782,9 @@
     if (!target) {
       const headings = Array.from(bodyEl.querySelectorAll('h2, h3'));
       target = headings.find(function (h) {
-        return /common mistakes/i.test(h.textContent);
+        return /common mistakes|частые ошибки/i.test(h.textContent);
       }) || headings.find(function (h) {
-        return /spelling|tricky|watch out|pitfall|mistake/i.test(h.textContent);
+        return /spelling|tricky|watch out|pitfall|mistake|тонкости|правописание|исключен|ошибк/i.test(h.textContent);
       }) || headings[0] || null;
     }
 
@@ -2805,6 +2864,17 @@
       });
     }
 
+    // Theory EN / RU language switcher
+    const theoryLangWrap = document.getElementById('theory-lang-switch');
+    if (theoryLangWrap) {
+      theoryLangWrap.addEventListener('click', function (e) {
+        const btn = e.target.closest('.theory-lang-btn');
+        if (!btn) return;
+        const lang = btn.getAttribute('data-lang');
+        if (lang) setTheoryLang(lang);
+      });
+    }
+
     // Bottom Action Bar buttons
     const btnCheck = document.getElementById('btn-check');
     const btnHint = document.getElementById('btn-hint');
@@ -3046,6 +3116,7 @@
 
   async function init() {
     syncSpeechUi();
+    syncTheoryLangUi();
     applyLayoutPreferences();
     initSplitter();
     wireEvents();
@@ -3073,6 +3144,7 @@
           progress = loadProgress();
           pruneOrphanedMistakes();
           syncSpeechUi();
+          syncTheoryLangUi();
           applyLayoutPreferences();
           updateGlobalStatsUI();
           renderLessonDropdown();
