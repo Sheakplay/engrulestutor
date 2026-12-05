@@ -598,17 +598,62 @@
   }
 
   function buildFixMistakeAnswers(exercise) {
+    const seen = new Set();
     const list = [];
+
+    function addAnswer(str) {
+      const clean = String(str || '').trim();
+      if (!clean) return;
+      const key = clean.toLowerCase();
+      if (!seen.has(key)) {
+        seen.add(key);
+        list.push(clean);
+      }
+    }
+
     if (Array.isArray(exercise.answers)) {
-      exercise.answers.forEach(function (a) { list.push(a); });
+      exercise.answers.forEach(addAnswer);
     }
     if (exercise.correction) {
-      list.push(exercise.correction);
+      addAnswer(exercise.correction);
     }
+
     if (exercise.sentence && exercise.mistakePart && exercise.correction) {
-      const replaced = exercise.sentence.replace(exercise.mistakePart, exercise.correction);
-      if (replaced !== exercise.sentence) {
-        list.push(replaced);
+      const idx = exercise.sentence.indexOf(exercise.mistakePart);
+      if (idx !== -1) {
+        const beforeText = exercise.sentence.slice(0, idx).trim();
+        const afterText = exercise.sentence.slice(idx + exercise.mistakePart.length).trim();
+        const beforeWords = beforeText ? beforeText.split(/\s+/) : [];
+        const afterWords = afterText
+          ? afterText.split(/\s+/).filter(function (w) { return !/^[.,?!;:]+$/.test(w); })
+          : [];
+        const sentenceWordCount = exercise.sentence.trim().split(/\s+/).length;
+
+        // Collect all valid replacement phrases (main correction + any short alternative answers)
+        const replacements = [exercise.correction];
+        if (Array.isArray(exercise.answers)) {
+          exercise.answers.forEach(function (ans) {
+            const trimmed = String(ans || '').trim();
+            if (!trimmed) return;
+            const wCount = trimmed.split(/\s+/).length;
+            if (wCount <= Math.max(1, sentenceWordCount - 2) && replacements.indexOf(trimmed) === -1) {
+              replacements.push(trimmed);
+            }
+          });
+        }
+
+        // Accept any contiguous phrase from the corrected sentence that contains the full correction
+        // (e.g. "have been waiting", "I have been waiting", "I've been waiting", or full sentence)
+        replacements.forEach(function (rep) {
+          for (let b = 0; b <= beforeWords.length; b += 1) {
+            const leftPart = beforeWords.slice(b);
+            for (let a = 0; a <= afterWords.length; a += 1) {
+              const rightPart = afterWords.slice(0, a);
+              const phrase = leftPart.concat([rep], rightPart).join(' ');
+              addAnswer(phrase);
+            }
+          }
+        });
       }
     }
     return list;
