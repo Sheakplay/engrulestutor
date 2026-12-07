@@ -6,18 +6,61 @@
  * - Stats / Heatmap / Backup Modal
  * - Customizable Mixed Exam Builder
  * - Global Command Palette (Ctrl+K / Cmd+K)
+ * - v9: Lesson-review SRS, haptics, diagnostic scoring, danger zone (reset all progress)
+ *
+ * ---------------------------------------------------------------------------
+ * WIRING NOTES FOR app.js / views.js (ui-shell)
+ * ---------------------------------------------------------------------------
+ * Stats modal:  AcademyFeatures.initStatsModal(ctx, options)
+ *   ctx      — same object as before (getProgress, getFlatLessons, getTotals, setDailyGoal,
+ *              setAutoRead, openLesson, drillWeakest, showToast, onBackupImported).
+ *              New optional ctx.setHaptics(bool): when present a "Vibration feedback" toggle is
+ *              rendered (engine also calls setHapticsEnabled itself).
+ *   options  — optional, backward compatible (omit -> no danger zone):
+ *              options.onResetAll(): called AFTER the user confirms the browser confirm() dialog
+ *              in the red "Reset all progress" button at the bottom of the stats/backup modal.
+ *              The modal closes itself first; the app must reset + save progress and re-render.
+ *              (ctx.onResetAll is accepted as an alias.)
+ *   renderDangerZone(container, onReset) is exported too if a view wants the same block elsewhere.
+ *
+ * Haptics: call AcademyFeatures.setHapticsEnabled(progress.haptics !== false) after loading
+ *   progress and whenever it changes; then haptic('ok' | 'err' | 'tap').
+ *
+ * Lesson reviews (progress.lessonReviews):
+ *   scheduleLessonReview(progress, lessonId)  — when a lesson is fully completed the first time
+ *   getDueLessonReviews(progress)             — [lessonId] most overdue first
+ *   getLessonReviewSummary(progress)          — { due, dueIds, upcoming, mastered, masteredIds }
+ *   recordLessonReviewResult(progress, lessonId, correct, total) — { passed, nextDays, mastered }
+ *   All mutate `progress` only; the caller saves.
+ *
+ * Diagnostic: scoreDiagnostic(results, curriculum, opts?) — opts.isLessonCompleted(lessonId) or
+ *   opts.progress improves the "all correct" fallback recommendation.
+ *
+ * Command palette: initCommandPalette(ctx) — ctx as before; optional ctx.getProgress() adds the
+ *   lesson-review due count to the «Повтор уроков» action. Lessons come from ctx.getFlatLessons(),
+ *   so all curriculum lessons (34 in v9) are searchable automatically.
+ * Command palette navigation actions set location.hash: #dashboard, #courses, #cheatsheet,
+ *   #dashboard?start=diagnostic | translate | review  (ui-shell reads the `start` param).
+ *   If the hash is already identical a synthetic 'hashchange' event is dispatched.
+ * ---------------------------------------------------------------------------
  */
 (function (global) {
   'use strict';
 
   const SRS_INTERVALS_DAYS = [0, 1, 3, 7];
+  const LESSON_REVIEW_INTERVALS_DAYS = [3, 7, 14, 30];
+  const LESSON_REVIEW_PASS_RATIO = 0.8;
+  const LESSON_REVIEW_MASTERED_BOX = 4;
   const MS_PER_DAY = 86400000;
+  // Known keys; any other `ega_*` key in localStorage is backed up too (future-proof).
   const BACKUP_KEYS = [
     'ega_progress_v1',
     'ega_irregular_verbs_v1',
     'ega_accent_v1',
     'ega_speech_rate_v1'
   ];
+  const BACKUP_KEY_PREFIX = 'ega_';
+  const JSON_BACKUP_KEYS = ['ega_progress_v1', 'ega_irregular_verbs_v1'];
 
   function escapeHtml(str) {
     if (global.MarkdownParser && typeof global.MarkdownParser.escapeHtml === 'function') {
@@ -260,9 +303,73 @@
     return cells;
   }
 
+  function isBackupKey(key) {
+    return typeof key === 'string' && (BACKUP_KEYS.indexOf(key) !== -1 || key.indexOf(BACKUP_KEY_PREFIX) === 0);
+  }
+
+  function listBackupKeys() {
+    const keys = BACKUP_KEYS.slice();
+    try {
+      const ls = global.localStorage;
+      for (let i = 0; i < ls.length; i += 1) {
+        const k = ls.key(i);
+        if (isBackupKey(k) && keys.indexOf(k) === -1) keys.push(k);
+      }
+    } catch (_) {
+      // storage not iterable
+    }
+    return keys;
+  }
+
+  /**
+   * Defensive clean-up of the v9 progress fields inside a progress object (mutates + returns it).
+   * Only fields that are present are touched; unknown fields are preserved verbatim.
+   */
+  function sanitizeProgressExtras(progress) {
+    if (!progress || typeof progress !== 'object') return progress;
+    if ('lessonReviews' in progress) {
+      const out = {};
+      const src = progress.lessonReviews;
+      if (src && typeof src === 'object' && !Array.isArray(src)) {
+        Object.keys(src).forEach(function (lid) {
+          const rec = normalizeLessonReview(src[lid]);
+          if (rec) out[lid] = rec;
+        });
+      }
+      progress.lessonReviews = out;
+    }
+    if ('haptics' in progress && typeof progress.haptics !== 'boolean') {
+      progress.haptics = progress.haptics !== 'false' && progress.haptics !== 0;
+    }
+    if ('replayCount' in progress) {
+      const out = {};
+      const src = progress.replayCount;
+      if (src && typeof src === 'object' && !Array.isArray(src)) {
+        Object.keys(src).forEach(function (lid) {
+          const n = Math.floor(Number(src[lid]));
+          if (n > 0) out[lid] = n;
+        });
+      }
+      progress.replayCount = out;
+    }
+    if ('diagnostic' in progress) {
+      const d = progress.diagnostic;
+      if (!d || typeof d !== 'object' || typeof d.score !== 'number' || typeof d.total !== 'number') {
+        progress.diagnostic = null;
+      }
+    }
+    if ('lastRoute' in progress) {
+      const r = progress.lastRoute;
+      if (typeof r !== 'string' || r.length > 300 || (r && r.charAt(0) !== '#')) {
+        delete progress.lastRoute;
+      }
+    }
+    return progress;
+  }
+
   function exportBackupJson() {
     const storage = {};
-    BACKUP_KEYS.forEach(function (k) {
+    listBackupKeys().forEach(function (k) {
       try {
         const val = global.localStorage.getItem(k);
         if (val !== null) {
@@ -275,8 +382,11 @@
 
     const payload = {
       app: 'English Grammar Academy',
-      version: 2,
+      version: 3,
       exportedAt: new Date().toISOString(),
+      // Informational: progress fields that round-trip inside ega_progress_v1
+      progressFields: ['completed', 'mistakes', 'dailyLog', 'dailyGoal', 'examHistory', 'lessonReviews',
+        'haptics', 'replayCount', 'diagnostic', 'lastRoute', 'lastLessonId', 'lastLessonTasks'],
       storage: storage
     };
 
@@ -307,31 +417,42 @@
     const restoredKeys = [];
 
     // Support both wrapped { storage: { ega_... } } and direct progress object
+    function writeKey(key, value) {
+      try {
+        global.localStorage.setItem(key, value);
+        restoredKeys.push(key);
+      } catch (_) {
+        // quota / private mode — skip this key
+      }
+    }
+
     if (parsed.storage && typeof parsed.storage === 'object') {
-      BACKUP_KEYS.forEach(function (key) {
-        if (Object.prototype.hasOwnProperty.call(parsed.storage, key)) {
-          const rawVal = parsed.storage[key];
-          if (typeof rawVal === 'string') {
-            // Validate JSON-encoded keys before saving
-            if (key === 'ega_progress_v1' || key === 'ega_irregular_verbs_v1') {
-              try {
-                const check = JSON.parse(rawVal);
-                if (!check || typeof check !== 'object') return;
-              } catch (_) {
-                return;
-              }
-            }
-            global.localStorage.setItem(key, rawVal);
-            restoredKeys.push(key);
-          } else if (rawVal && typeof rawVal === 'object') {
-            global.localStorage.setItem(key, JSON.stringify(rawVal));
-            restoredKeys.push(key);
+      Object.keys(parsed.storage).forEach(function (key) {
+        if (!isBackupKey(key)) return;
+        const rawVal = parsed.storage[key];
+        let obj = null;
+        if (typeof rawVal === 'string') {
+          if (JSON_BACKUP_KEYS.indexOf(key) === -1) {
+            writeKey(key, rawVal);
+            return;
           }
+          // Validate JSON-encoded keys before saving
+          try {
+            obj = JSON.parse(rawVal);
+          } catch (_) {
+            return;
+          }
+        } else if (rawVal && typeof rawVal === 'object') {
+          obj = rawVal;
+        } else {
+          return;
         }
+        if (!obj || typeof obj !== 'object') return;
+        if (key === 'ega_progress_v1') sanitizeProgressExtras(obj);
+        writeKey(key, JSON.stringify(obj));
       });
     } else if (parsed.completed && typeof parsed.completed === 'object') {
-      global.localStorage.setItem('ega_progress_v1', JSON.stringify(parsed));
-      restoredKeys.push('ega_progress_v1');
+      writeKey('ega_progress_v1', JSON.stringify(sanitizeProgressExtras(parsed)));
     }
 
     if (!restoredKeys.length) {
@@ -346,10 +467,299 @@
   }
 
   /* ========================================================================
+     2b. LESSON-REVIEW SRS (whole-lesson spaced review: 3d -> 7d -> 14d -> 30d -> mastered)
+     ======================================================================== */
+
+  function dateKeyToNoon(key) {
+    const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(key || ''));
+    if (!m) return null;
+    return new Date(Number(m[1]), Number(m[2]) - 1, Number(m[3]), 12, 0, 0, 0);
+  }
+
+  function addDaysKey(baseKey, days) {
+    const d = dateKeyToNoon(baseKey) || new Date();
+    d.setHours(12, 0, 0, 0);
+    d.setDate(d.getDate() + days);
+    return getDateKey(d);
+  }
+
+  function daysBetweenKeys(fromKey, toKey) {
+    const a = dateKeyToNoon(fromKey);
+    const b = dateKeyToNoon(toKey);
+    if (!a || !b) return 0;
+    return Math.round((b.getTime() - a.getTime()) / MS_PER_DAY);
+  }
+
+  function ensureLessonReviews(progress) {
+    if (!progress.lessonReviews || typeof progress.lessonReviews !== 'object' || Array.isArray(progress.lessonReviews)) {
+      progress.lessonReviews = {};
+    }
+    return progress.lessonReviews;
+  }
+
+  function normalizeLessonReview(rec) {
+    if (!rec || typeof rec !== 'object') return null;
+    let box = Math.floor(Number(rec.box));
+    if (!(box >= 0)) box = 0;
+    if (box > LESSON_REVIEW_MASTERED_BOX) box = LESSON_REVIEW_MASTERED_BOX;
+    const due = dateKeyToNoon(rec.due) ? rec.due : getDateKey(new Date());
+    return {
+      box: box,
+      due: due,
+      lastScore: typeof rec.lastScore === 'number' && isFinite(rec.lastScore) ? rec.lastScore : null,
+      history: Array.isArray(rec.history) ? rec.history.slice(-20) : []
+    };
+  }
+
+  /**
+   * Call when every task of a lesson is completed for the first time.
+   * No-op (returns existing record) if a review is already scheduled.
+   */
+  function scheduleLessonReview(progress, lessonId, todayKey) {
+    if (!progress || !lessonId) return null;
+    const reviews = ensureLessonReviews(progress);
+    if (reviews[lessonId]) return reviews[lessonId];
+    const today = todayKey || getDateKey(new Date());
+    reviews[lessonId] = {
+      box: 0,
+      due: addDaysKey(today, LESSON_REVIEW_INTERVALS_DAYS[0]),
+      lastScore: null,
+      history: []
+    };
+    return reviews[lessonId];
+  }
+
+  /** [lessonId] whose review is due today or earlier, most overdue first. Mastered lessons excluded. */
+  function getDueLessonReviews(progress, todayKey) {
+    if (!progress || !progress.lessonReviews || typeof progress.lessonReviews !== 'object') return [];
+    const today = todayKey || getDateKey(new Date());
+    const list = [];
+    Object.keys(progress.lessonReviews).forEach(function (lid) {
+      const rec = normalizeLessonReview(progress.lessonReviews[lid]);
+      if (!rec || rec.box >= LESSON_REVIEW_MASTERED_BOX) return;
+      if (rec.due <= today) list.push({ lessonId: lid, due: rec.due });
+    });
+    list.sort(function (a, b) {
+      if (a.due !== b.due) return a.due < b.due ? -1 : 1;
+      return a.lessonId < b.lessonId ? -1 : (a.lessonId > b.lessonId ? 1 : 0);
+    });
+    return list.map(function (x) { return x.lessonId; });
+  }
+
+  /**
+   * -> { due: number, dueIds: [lessonId], upcoming: [{ lessonId, due, inDays, box }],
+   *      mastered: number, masteredIds: [lessonId] }
+   */
+  function getLessonReviewSummary(progress, todayKey) {
+    const today = todayKey || getDateKey(new Date());
+    const dueIds = getDueLessonReviews(progress, today);
+    const upcoming = [];
+    const masteredIds = [];
+    const reviews = (progress && progress.lessonReviews && typeof progress.lessonReviews === 'object')
+      ? progress.lessonReviews
+      : {};
+    Object.keys(reviews).forEach(function (lid) {
+      const rec = normalizeLessonReview(reviews[lid]);
+      if (!rec) return;
+      if (rec.box >= LESSON_REVIEW_MASTERED_BOX) {
+        masteredIds.push(lid);
+      } else if (rec.due > today) {
+        upcoming.push({ lessonId: lid, due: rec.due, inDays: daysBetweenKeys(today, rec.due), box: rec.box });
+      }
+    });
+    upcoming.sort(function (a, b) { return a.due < b.due ? -1 : (a.due > b.due ? 1 : 0); });
+    return {
+      due: dueIds.length,
+      dueIds: dueIds,
+      upcoming: upcoming,
+      mastered: masteredIds.length,
+      masteredIds: masteredIds
+    };
+  }
+
+  /**
+   * Pass (correct/total >= 0.8) -> box + 1 (next interval, or mastered at box 4).
+   * Fail -> box 0, due tomorrow.
+   * -> { passed, nextDays: number|null, mastered, box, due }
+   */
+  function recordLessonReviewResult(progress, lessonId, correct, total, todayKey) {
+    if (!progress || !lessonId) return { passed: false, nextDays: null, mastered: false };
+    const reviews = ensureLessonReviews(progress);
+    const today = todayKey || getDateKey(new Date());
+    const rec = normalizeLessonReview(reviews[lessonId]) || { box: 0, due: today, lastScore: null, history: [] };
+    const c = Math.max(0, Number(correct) || 0);
+    const t = Math.max(0, Number(total) || 0);
+    const ratio = t > 0 ? c / t : 0;
+    const passed = t > 0 && ratio >= LESSON_REVIEW_PASS_RATIO;
+    let nextDays = null;
+    let mastered = false;
+
+    if (passed) {
+      rec.box = Math.min(LESSON_REVIEW_MASTERED_BOX, rec.box + 1);
+      if (rec.box >= LESSON_REVIEW_MASTERED_BOX) {
+        mastered = true;
+        rec.due = today;
+      } else {
+        nextDays = LESSON_REVIEW_INTERVALS_DAYS[rec.box];
+        rec.due = addDaysKey(today, nextDays);
+      }
+    } else {
+      rec.box = 0;
+      nextDays = 1;
+      rec.due = addDaysKey(today, 1);
+    }
+    rec.lastScore = Math.round(ratio * 100);
+    rec.history.push({ date: today, correct: c, total: t, passed: passed });
+    rec.history = rec.history.slice(-20);
+    reviews[lessonId] = rec;
+    return { passed: passed, nextDays: nextDays, mastered: mastered, box: rec.box, due: rec.due };
+  }
+
+  /* ========================================================================
+     2c. HAPTICS
+     ======================================================================== */
+
+  let hapticsEnabled = true;
+  const HAPTIC_PATTERNS = { ok: [18], err: [40, 60, 40], tap: [8] };
+
+  function setHapticsEnabled(enabled) {
+    hapticsEnabled = enabled !== false;
+    return hapticsEnabled;
+  }
+
+  function isHapticsEnabled() {
+    return hapticsEnabled;
+  }
+
+  function haptic(kind) {
+    if (!hapticsEnabled) return false;
+    const nav = global.navigator;
+    if (!nav || typeof nav.vibrate !== 'function') return false;
+    const pattern = HAPTIC_PATTERNS[kind] || HAPTIC_PATTERNS.tap;
+    try {
+      return Boolean(nav.vibrate(pattern));
+    } catch (_) {
+      return false;
+    }
+  }
+
+  /* ========================================================================
+     2d. PLACEMENT DIAGNOSTIC SCORING
+     ======================================================================== */
+
+  function curriculumLessonOrder(curriculum) {
+    const ids = [];
+    ((curriculum && curriculum.modules) || []).forEach(function (mod) {
+      (mod.lessons || []).forEach(function (l) { if (l && l.id) ids.push(l.id); });
+    });
+    return ids;
+  }
+
+  /**
+   * results = [{ question, isCorrect }] (question has lessonId + level).
+   * opts (optional): { isLessonCompleted(lessonId) -> bool } or { progress }.
+   * -> { score, total, percent, byLevel: { A2: {correct,total}, ... }, weakLessonIds, recommendedLessonId }
+   */
+  function scoreDiagnostic(results, curriculum, opts) {
+    const list = Array.isArray(results) ? results : [];
+    const order = curriculumLessonOrder(curriculum);
+    const rank = {};
+    order.forEach(function (id, i) { rank[id] = i; });
+
+    let score = 0;
+    const byLevel = {};
+    const wrongLessons = {};
+    const coveredCorrect = {};
+    list.forEach(function (r) {
+      const q = (r && r.question) || {};
+      const level = q.level || 'Other';
+      if (!byLevel[level]) byLevel[level] = { correct: 0, total: 0 };
+      byLevel[level].total += 1;
+      if (r && r.isCorrect) {
+        score += 1;
+        byLevel[level].correct += 1;
+        if (q.lessonId) coveredCorrect[q.lessonId] = true;
+      } else if (q.lessonId) {
+        wrongLessons[q.lessonId] = true;
+      }
+    });
+
+    const weakLessonIds = Object.keys(wrongLessons).sort(function (a, b) {
+      const ra = rank[a] === undefined ? 1e6 : rank[a];
+      const rb = rank[b] === undefined ? 1e6 : rank[b];
+      return ra - rb;
+    });
+
+    let recommendedLessonId = null;
+    for (let i = 0; i < weakLessonIds.length; i += 1) {
+      if (rank[weakLessonIds[i]] !== undefined) {
+        recommendedLessonId = weakLessonIds[i];
+        break;
+      }
+    }
+    if (!recommendedLessonId) {
+      const o = opts || {};
+      let isDone = null;
+      if (typeof o.isLessonCompleted === 'function') {
+        isDone = o.isLessonCompleted;
+      } else if (o.progress && typeof o.progress === 'object') {
+        const reviews = o.progress.lessonReviews || {};
+        isDone = function (lid) { return Boolean(reviews[lid]); };
+      }
+      if (isDone) {
+        recommendedLessonId = order.find(function (lid) { return !isDone(lid); }) || null;
+      }
+      if (!recommendedLessonId) {
+        // No completion info: first lesson the diagnostic did not confirm, else the last lesson
+        recommendedLessonId = order.find(function (lid) { return !coveredCorrect[lid]; }) || order[order.length - 1] || null;
+      }
+    }
+
+    return {
+      score: score,
+      total: list.length,
+      percent: list.length ? Math.round((score / list.length) * 100) : 0,
+      byLevel: byLevel,
+      weakLessonIds: weakLessonIds,
+      recommendedLessonId: recommendedLessonId
+    };
+  }
+
+  /* ========================================================================
+     2e. DANGER ZONE (Reset all progress)
+     ======================================================================== */
+
+  const RESET_CONFIRM_TEXT =
+    'Reset ALL progress?\n\nThis deletes completed tasks, streaks, activity heatmap, mistakes queue, ' +
+    'lesson reviews and diagnostic results on this device. It cannot be undone.\n\n' +
+    'Tip: export a JSON backup first.';
+
+  function renderDangerZone(container, onReset) {
+    if (!container || typeof onReset !== 'function') return null;
+    const section = document.createElement('div');
+    section.className = 'stats-section danger-zone';
+    section.innerHTML =
+      '<div class="danger-zone-text">' +
+        '<h3 class="stats-section-title">Danger zone</h3>' +
+        '<p class="stats-section-sub">Erase all learning progress on this device. Export a backup first if you might want it back.</p>' +
+      '</div>' +
+      '<button type="button" class="btn btn-danger-outline" data-danger-reset>Reset all progress</button>';
+    const btn = section.querySelector('[data-danger-reset]');
+    btn.addEventListener('click', function () {
+      const ok = typeof global.confirm === 'function' ? global.confirm(RESET_CONFIRM_TEXT) : false;
+      if (!ok) return;
+      onReset();
+    });
+    container.appendChild(section);
+    return section;
+  }
+
+  /* ========================================================================
      3. STATS, HEATMAP & BACKUP MODAL
      ======================================================================== */
 
   let statsCtx = null;
+  let statsResetHandler = null;
 
   function isStatsModalOpen() {
     const modal = document.getElementById('stats-modal');
@@ -375,6 +785,8 @@
     const cells = buildHeatmapCells(progress, 12);
     const weakest = getWeakestTopics(progress, flatLessons, 5);
     const autoRead = Boolean(progress.autoRead);
+    const hapticsOn = progress.haptics !== false;
+    const canVibrate = Boolean(global.navigator && typeof global.navigator.vibrate === 'function');
 
     const goalOptions = [10, 15, 20, 30].map(function (val) {
       return '<button type="button" class="filter-chip' + (dailyGoal === val ? ' active' : '') + '" data-daily-goal="' + val + '">' + val + '/day</button>';
@@ -464,6 +876,14 @@
           '<span class="toggle-switch-slider"></span>' +
           '<span class="toggle-switch-text"><strong>Auto-read correct answers</strong> — speak example audio automatically when you solve a task</span>' +
         '</label>' +
+        (statsCtx.setHaptics
+          ? '<label class="toggle-switch-row">' +
+              '<input type="checkbox" id="stats-haptics-toggle"' + (hapticsOn ? ' checked' : '') + '>' +
+              '<span class="toggle-switch-slider"></span>' +
+              '<span class="toggle-switch-text"><strong>Vibration feedback</strong> — short buzz on right / wrong answers' +
+                (canVibrate ? '' : ' (not supported on this device)') + '</span>' +
+            '</label>'
+          : '') +
       '</div>' +
 
       '<div class="stats-section stats-backup-section">' +
@@ -526,6 +946,22 @@
       });
     }
 
+    const hapticsToggle = body.querySelector('#stats-haptics-toggle');
+    if (hapticsToggle) {
+      hapticsToggle.addEventListener('change', function () {
+        setHapticsEnabled(hapticsToggle.checked);
+        if (statsCtx.setHaptics) statsCtx.setHaptics(hapticsToggle.checked);
+        haptic('tap');
+      });
+    }
+
+    if (statsResetHandler) {
+      renderDangerZone(body, function () {
+        closeStatsModal();
+        statsResetHandler();
+      });
+    }
+
     const exportBtn = body.querySelector('#stats-export-btn');
     if (exportBtn) {
       exportBtn.addEventListener('click', function () {
@@ -544,8 +980,24 @@
     }
   }
 
-  function initStatsModal(ctx) {
-    statsCtx = ctx;
+  /**
+   * initStatsModal(ctx[, options]) — options.onResetAll enables the danger-zone reset button.
+   * Calling without options keeps the pre-v9 behaviour (no reset button in the modal).
+   */
+  function initStatsModal(ctx, options) {
+    statsCtx = ctx || {};
+    const opts = options && typeof options === 'object' ? options : {};
+    statsResetHandler = typeof opts.onResetAll === 'function'
+      ? opts.onResetAll
+      : (typeof statsCtx.onResetAll === 'function' ? statsCtx.onResetAll : null);
+    if (statsCtx.getProgress) {
+      try {
+        const p = statsCtx.getProgress();
+        if (p) setHapticsEnabled(p.haptics !== false);
+      } catch (_) {
+        // progress not ready yet
+      }
+    }
     const modal = document.getElementById('stats-modal');
     const closeBtn = document.getElementById('stats-modal-close');
     const fileInput = document.getElementById('stats-import-file');
@@ -893,9 +1345,10 @@
 
   function indexRuleHeadingsLazy() {
     if (headingIndexingStarted || !cmdCtx) return;
-    headingIndexingStarted = true;
-    const flatLessons = cmdCtx.getFlatLessons();
+    const flatLessons = (cmdCtx.getFlatLessons && cmdCtx.getFlatLessons()) || [];
+    // Wait until the curriculum is loaded; retried on the next palette open
     if (!flatLessons.length || !cmdCtx.loadRule) return;
+    headingIndexingStarted = true;
 
     Promise.allSettled(flatLessons.map(function (lesson) {
       return cmdCtx.loadRule(lesson.ruleFile).then(function (md) {
@@ -911,21 +1364,102 @@
     });
   }
 
+  /** Navigate via hash; re-fires routing when the hash is already identical. */
+  function navigateHash(hash) {
+    const target = String(hash || '');
+    if (!target) return;
+    if (global.location.hash === target) {
+      let evt;
+      try {
+        evt = new HashChangeEvent('hashchange', { oldURL: global.location.href, newURL: global.location.href });
+      } catch (_) {
+        evt = document.createEvent('Event');
+        evt.initEvent('hashchange', false, false);
+      }
+      global.dispatchEvent(evt);
+    } else {
+      global.location.hash = target;
+    }
+  }
+
+  function callCtx(name) {
+    const args = Array.prototype.slice.call(arguments, 1);
+    if (cmdCtx && typeof cmdCtx[name] === 'function') return cmdCtx[name].apply(null, args);
+    return undefined;
+  }
+
   function buildCommandItems(query) {
     if (!cmdCtx) return [];
     const q = String(query || '').trim();
     const items = [];
     const mistakeCounts = cmdCtx.getMistakeCounts ? cmdCtx.getMistakeCounts() : { due: 0, total: 0 };
+    let reviewSubtitle = 'Spaced review of finished lessons (3 → 7 → 14 → 30 days)';
+    if (cmdCtx.getProgress) {
+      try {
+        const sum = getLessonReviewSummary(cmdCtx.getProgress());
+        reviewSubtitle = sum.due + ' due today · ' + sum.upcoming.length + ' upcoming · ' + sum.mastered + ' mastered';
+      } catch (_) {
+        // keep default subtitle
+      }
+    }
 
     // 1. Quick Actions
     const actions = [
+      {
+        kind: 'action',
+        category: 'Go to',
+        title: 'Моё обучение',
+        subtitle: 'Dashboard — continue learning, daily goal, streak',
+        keywords: 'dashboard home my learning main моё обучение главная',
+        run: function () { navigateHash('#dashboard'); }
+      },
+      {
+        kind: 'action',
+        category: 'Go to',
+        title: 'Курсы',
+        subtitle: 'Course catalog — all modules and lessons',
+        keywords: 'courses catalog modules lessons курсы каталог',
+        run: function () { navigateHash('#courses'); }
+      },
+      {
+        kind: 'action',
+        category: 'Go to',
+        title: 'Шпаргалка',
+        subtitle: 'One-page printable cheat sheet of all formulas',
+        keywords: 'cheatsheet cheat sheet summary formulas print шпаргалка',
+        run: function () { navigateHash('#cheatsheet'); }
+      },
+      {
+        kind: 'action',
+        category: 'Action',
+        title: 'Диагностика',
+        subtitle: 'Placement test — find your level and starting lesson',
+        keywords: 'diagnostic placement test level диагностика тест уровень',
+        run: function () { navigateHash('#dashboard?start=diagnostic'); }
+      },
+      {
+        kind: 'action',
+        category: 'Action',
+        title: 'Перевод RU→EN',
+        subtitle: 'Translate Russian sentences into English',
+        keywords: 'translate translation russian english перевод ru en',
+        run: function () { navigateHash('#dashboard?start=translate'); }
+      },
+      {
+        kind: 'action',
+        category: 'Action',
+        title: 'Повтор уроков',
+        subtitle: reviewSubtitle,
+        keywords: 'lesson review spaced repetition revise повтор уроков повторение',
+        run: function () { navigateHash('#dashboard?start=review'); }
+      },
       {
         kind: 'action',
         category: 'Action',
         title: 'Start Mixed Exam',
         subtitle: 'Customize modules, level, strict mode & timer',
         keywords: 'exam test quiz mixed random',
-        run: function () { cmdCtx.openExamSetup(); }
+        run: function () { callCtx('openExamSetup'); }
       },
       {
         kind: 'action',
@@ -933,7 +1467,7 @@
         title: 'Start Dictation / Listening Mode',
         subtitle: 'Type spoken sentences with 0.75x slow playback',
         keywords: 'dictation listen audio speaking ear',
-        run: function () { cmdCtx.startDictation(); }
+        run: function () { callCtx('startDictation'); }
       },
       {
         kind: 'action',
@@ -941,7 +1475,7 @@
         title: 'Review Mistakes (SRS)',
         subtitle: mistakeCounts.due + ' due today · ' + mistakeCounts.total + ' total queued',
         keywords: 'mistakes review srs errors wrong drill',
-        run: function () { cmdCtx.startMistakesReview(); }
+        run: function () { callCtx('startMistakesReview'); }
       },
       {
         kind: 'action',
@@ -965,7 +1499,7 @@
         title: 'Toggle Theory Panel',
         subtitle: 'Show or collapse the grammar theory sheet (Shortcut: T)',
         keywords: 'theory panel toggle hide show rules',
-        run: function () { cmdCtx.toggleTheory(); }
+        run: function () { callCtx('toggleTheory'); }
       }
     ];
 
@@ -979,26 +1513,27 @@
     });
 
     // 2. Lessons + Headings
-    const flatLessons = cmdCtx.getFlatLessons();
+    const flatLessons = (cmdCtx.getFlatLessons && cmdCtx.getFlatLessons()) || [];
     flatLessons.forEach(function (lesson) {
       const lessonLabel = String(lesson.number).padStart(2, '0') + ' ' + lesson.title;
       const score = q
         ? Math.max(
             fuzzyScore(q, lessonLabel) * 1.05,
             fuzzyScore(q, lesson.shortDesc) * 0.85,
+            fuzzyScore(q, lesson.id) * 0.8,
             fuzzyScore(q, lesson.moduleTitle) * 0.7,
             fuzzyScore(q, lesson.level) * 0.6
           )
-        : 70 - lesson.number * 0.1;
+        : 70 - (Number(lesson.number) || 0) * 0.1;
 
       if (score > 0) {
         items.push({
           kind: 'lesson',
           category: 'Lesson ' + String(lesson.number).padStart(2, '0'),
           title: lesson.title,
-          subtitle: lesson.shortDesc + ' (' + lesson.level + ')',
+          subtitle: (lesson.shortDesc || '') + (lesson.level ? ' (' + lesson.level + ')' : ''),
           score: score,
-          run: function () { cmdCtx.openLesson(lesson.id); }
+          run: function () { callCtx('openLesson', lesson.id); }
         });
       }
 
@@ -1015,7 +1550,7 @@
                 title: h.text,
                 subtitle: 'Lesson ' + String(lesson.number).padStart(2, '0') + ': ' + lesson.title,
                 score: hScore * 0.92,
-                run: function () { cmdCtx.openLessonHeading(lesson.id, h.id); }
+                run: function () { callCtx('openLessonHeading', lesson.id, h.id); }
               });
             }
           });
@@ -1196,6 +1731,23 @@
     matchesLevelFilter: matchesLevelFilter,
     renderExamSetupCard: renderExamSetupCard,
 
+    LESSON_REVIEW_INTERVALS_DAYS: LESSON_REVIEW_INTERVALS_DAYS,
+    scheduleLessonReview: scheduleLessonReview,
+    getDueLessonReviews: getDueLessonReviews,
+    getLessonReviewSummary: getLessonReviewSummary,
+    recordLessonReviewResult: recordLessonReviewResult,
+    addDaysKey: addDaysKey,
+
+    haptic: haptic,
+    setHapticsEnabled: setHapticsEnabled,
+    isHapticsEnabled: isHapticsEnabled,
+
+    scoreDiagnostic: scoreDiagnostic,
+    renderDangerZone: renderDangerZone,
+    sanitizeProgressExtras: sanitizeProgressExtras,
+
+    navigateHash: navigateHash,
+    buildCommandItems: buildCommandItems,
     initCommandPalette: initCommandPalette,
     openCommandPalette: openCommandPalette,
     closeCommandPalette: closeCommandPalette,

@@ -39,7 +39,8 @@
           "level": "B1–B2",
           "ruleFile": "rules/04-present-perfect-continuous.md"
         }
-      ]
+      ],
+      "description": "Habits, actions in progress, life experience and duration up to now."
     },
     {
       "id": "past-tenses",
@@ -78,7 +79,8 @@
           "level": "B2",
           "ruleFile": "rules/08-past-perfect-continuous.md"
         }
-      ]
+      ],
+      "description": "Finished events, background actions, and the \"past before the past\"."
     },
     {
       "id": "future-tenses",
@@ -117,7 +119,8 @@
           "level": "B2",
           "ruleFile": "rules/12-future-perfect-continuous.md"
         }
-      ]
+      ],
+      "description": "Predictions, plans, actions in progress and completed by a future point."
     },
     {
       "id": "tense-contrasts",
@@ -140,7 +143,8 @@
           "level": "B1–B2",
           "ruleFile": "rules/14-present-simple-vs-continuous.md"
         }
-      ]
+      ],
+      "description": "The pairs that confuse learners most — and how to choose between them."
     },
     {
       "id": "essential-grammar",
@@ -179,7 +183,8 @@
           "level": "B1–B2",
           "ruleFile": "rules/18-passive-voice.md"
         }
-      ]
+      ],
+      "description": "Articles, modal verbs, conditionals and the passive voice."
     },
     {
       "id": "patterns-modifiers",
@@ -242,7 +247,102 @@
           "level": "B1–B2",
           "ruleFile": "rules/25-else-and-indirect-questions.md"
         }
-      ]
+      ],
+      "description": "Prepositions of time, relative clauses, comparisons, gerunds and more."
+    },
+    {
+      "id": "speech-habits-wishes",
+      "title": "7. Speech, Habits & Wishes",
+      "exerciseFile": "data/exercises/07-speech-habits-wishes.json",
+      "lessons": [
+        {
+          "id": "26-phrasal-verbs",
+          "number": 26,
+          "title": "Phrasal Verbs",
+          "shortDesc": "Separable vs inseparable phrasal verbs and the 40 most useful ones",
+          "level": "B1–B2",
+          "ruleFile": "rules/26-phrasal-verbs.md"
+        },
+        {
+          "id": "27-reported-speech",
+          "number": 27,
+          "title": "Reported Speech",
+          "shortDesc": "Backshift, reporting verbs, reported questions and commands",
+          "level": "B1–B2",
+          "ruleFile": "rules/27-reported-speech.md"
+        },
+        {
+          "id": "28-used-to-would",
+          "number": 28,
+          "title": "used to / would / be used to",
+          "shortDesc": "Past habits and states vs being accustomed to something",
+          "level": "B1–B2",
+          "ruleFile": "rules/28-used-to-would.md"
+        },
+        {
+          "id": "29-wish-if-only",
+          "number": 29,
+          "title": "wish / if only",
+          "shortDesc": "Regrets and wishes about the present, past and future",
+          "level": "B2",
+          "ruleFile": "rules/29-wish-if-only.md"
+        },
+        {
+          "id": "30-question-tags",
+          "number": 30,
+          "title": "Question Tags",
+          "shortDesc": "isn't it? / don't you? / will you? — forming and intonation",
+          "level": "B1",
+          "ruleFile": "rules/30-question-tags.md"
+        }
+      ],
+      "description": "Phrasal verbs, reported speech, past habits, wishes and question tags."
+    },
+    {
+      "id": "quantity-linking",
+      "title": "8. Quantity, Degree & Linking",
+      "exerciseFile": "data/exercises/08-quantity-linking.json",
+      "lessons": [
+        {
+          "id": "31-countable-uncountable",
+          "number": 31,
+          "title": "Countable & Uncountable (much, many, few, little)",
+          "shortDesc": "Quantifiers, a few vs few, a lot of, any/some with uncountables",
+          "level": "A2–B1",
+          "ruleFile": "rules/31-countable-uncountable.md"
+        },
+        {
+          "id": "32-so-such-too-enough",
+          "number": 32,
+          "title": "so / such, too / enough",
+          "shortDesc": "Intensifiers, word order with enough, so…that / such…that",
+          "level": "B1",
+          "ruleFile": "rules/32-so-such-too-enough.md"
+        },
+        {
+          "id": "33-make-do-say-tell",
+          "number": 33,
+          "title": "make vs do, say vs tell",
+          "shortDesc": "Fixed collocations and reporting verbs that Russian speakers confuse",
+          "level": "A2–B1",
+          "ruleFile": "rules/33-make-do-say-tell.md"
+        },
+        {
+          "id": "34-linking-words",
+          "number": 34,
+          "title": "Linking Words (although, despite, however)",
+          "shortDesc": "Contrast, reason and result linkers and their grammar",
+          "level": "B1–B2",
+          "ruleFile": "rules/34-linking-words.md"
+        }
+      ],
+      "description": "Countable & uncountable nouns, so/such/too/enough, make/do, say/tell and linking words."
     }
-  ]
+  ],
+  "extras": {
+    "diagnosticFile": "data/diagnostic.json",
+    "translationFile": "data/translation-ru-en.json",
+    "cheatsheetFile": "rules/cheatsheet.md",
+    "cheatsheetFileRu": "rules/ru/cheatsheet.md"
+  }
 }

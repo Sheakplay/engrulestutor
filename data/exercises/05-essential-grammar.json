@@ -9,13 +9,14 @@
       "options": [
         "A",
         "An",
-        "The",
-        "— (no article)"
+        "— (no article)",
+        "The"
       ],
-      "correctIndex": 3,
+      "correctIndex": 2,
       "hint": "Is 'patience' referring to a specific instance of patience or to the general quality?",
       "explanation": "Use the zero article before uncountable abstract nouns like 'patience' when speaking in general. 'A/an' cannot be used with uncountable nouns, and 'the' would only fit if 'patience' were defined specifically (e.g., 'The patience she showed was remarkable').",
-      "audioText": "Patience is essential when you are teaching young children."
+      "audioText": "Patience is essential when you are teaching young children.",
+      "ruTrap": "В русском нет артиклей, и часто добавляют the «для надёжности». Абстрактное понятие в общем смысле идёт без артикля: Patience is essential."
     },
     {
       "id": "art-2",
@@ -26,10 +27,10 @@
       "options": [
         "a",
         "an",
-        "the",
-        "— (no article)"
+        "— (no article)",
+        "the"
       ],
-      "correctIndex": 2,
+      "correctIndex": 3,
       "hint": "Oceans, seas, and rivers follow a strict rule with the definite article.",
       "explanation": "Always use 'the' before the names of oceans, seas, rivers, and deserts (the Pacific Ocean, the Nile, the Sahara). Single mountains like Mount Fuji take no article.",
       "audioText": "Last summer we hiked near Mount Fuji and sailed across the Pacific Ocean."
@@ -95,7 +96,8 @@
       ],
       "hint": "Start with 'My older sister' and remember to place 'an' before the profession 'architect'.",
       "explanation": "Singular jobs and professions take 'a' or 'an' ('an architect'), while city names like 'Prague' take no article.",
-      "audioText": "My older sister works as an architect in Prague."
+      "audioText": "My older sister works as an architect in Prague.",
+      "ruTrap": "«Сестра работает архитектором» — русский творительный падеж, а в английском профессия требует артикля: works as an architect."
     },
     {
       "id": "art-7",
@@ -119,7 +121,8 @@
       ],
       "hint": "Musical instruments take 'the' after 'play', and 'wooden stage' is a singular countable noun mentioned for the first time.",
       "explanation": "We use 'the' when talking about playing a musical instrument ('plays the violin') and 'a' before a non-specific singular countable noun ('a wooden stage').",
-      "audioText": "She plays the violin beautifully on a wooden stage."
+      "audioText": "She plays the violin beautifully on a wooden stage.",
+      "ruTrap": "«Она играет на скрипке» — в английском музыкальные инструменты после play обычно с the: plays the violin."
     },
     {
       "id": "art-8",
@@ -139,7 +142,8 @@
       ],
       "hint": "'Advice' is uncountable in English — can it take 'an'?",
       "explanation": "'Advice' is an uncountable noun, so it can never follow 'a' or 'an'. Use 'some advice', 'advice', or 'a piece of advice' instead.",
-      "audioText": "Could you give me some advice on how to prepare for the interview?"
+      "audioText": "Could you give me some advice on how to prepare for the interview?",
+      "ruTrap": "«Дайте совет» — по-русски «совет» исчисляемый, а advice в английском неисчисляемое: some advice, а не an advice / advices."
     },
     {
       "id": "art-9",
@@ -184,7 +188,8 @@
       ],
       "hint": "Remember that singular jobs always require 'a' or 'an', and check the first sound of 'engineer'.",
       "explanation": "Unlike some other languages, English always requires 'a' or 'an' before a singular profession. Since 'engineer' starts with a vowel sound, use 'an engineer'.",
-      "audioText": "He is an engineer."
+      "audioText": "He is an engineer.",
+      "ruTrap": "«Он инженер» — в русском нет ни связки, ни артикля, а в английском нужны оба: He is an engineer."
     },
     {
       "id": "art-12",
@@ -228,15 +233,16 @@
       "instruction": "Choose the modal verb that matches the meaning of the sentence.",
       "prompt": "You ___ pay for the museum exhibition today because admission is free on Sundays.",
       "options": [
-        "mustn't",
         "don't have to",
+        "mustn't",
         "can't",
         "shouldn't"
       ],
-      "correctIndex": 1,
+      "correctIndex": 0,
       "hint": "Is paying forbidden, or is it simply not necessary?",
       "explanation": "Use 'don't have to' when something is unnecessary or optional. 'Mustn't' means something is prohibited or against the rules, which does not match free admission.",
-      "audioText": "You don't have to pay for the museum exhibition today because admission is free on Sundays."
+      "audioText": "You don't have to pay for the museum exhibition today because admission is free on Sundays.",
+      "ruTrap": "«Не должен» по-русски двусмысленно. mustn't = «нельзя», а don't have to = «не обязательно». Бесплатный вход → You don't have to pay."
     },
     {
       "id": "mod-2",
@@ -253,7 +259,8 @@
       "correctIndex": 2,
       "hint": "Which modal is the logical opposite of 'must' when expressing certainty?",
       "explanation": "Use 'can't' when you are almost 100% sure something is impossible. Never use 'mustn't' for logical deduction.",
-      "audioText": "That can't be Liam at the front door; he is on a flight to Tokyo right now."
+      "audioText": "That can't be Liam at the front door; he is on a flight to Tokyo right now.",
+      "ruTrap": "«Это не может быть Лиам» — уверенное отрицание догадки передаётся can't be, а не mustn't be (mustn't означает запрет)."
     },
     {
       "id": "mod-3",
@@ -266,7 +273,8 @@
       ],
       "hint": "Past deduction uses 'modal + have + past participle (V3)'.",
       "explanation": "Use 'must have + V3' ('must have snowed') when you have strong present evidence that something happened in the past.",
-      "audioText": "The ground is covered in fresh snow, so it must have snowed heavily during the night."
+      "audioText": "The ground is covered in fresh snow, so it must have snowed heavily during the night.",
+      "ruTrap": "«Ночью, должно быть, шёл снег» — догадка о прошлом: must have snowed, а не must snow / must snowed."
     },
     {
       "id": "mod-4",
@@ -292,7 +300,8 @@
       ],
       "hint": "To criticize or regret a past action that did not happen, use 'should + have + V3'.",
       "explanation": "'Should have + V3' ('should have checked') shows that checking the timetable was the right thing to do in the past, but it was not done.",
-      "audioText": "You should have checked the train timetable before leaving the hotel."
+      "audioText": "You should have checked the train timetable before leaving the hotel.",
+      "ruTrap": "«Тебе следовало проверить расписание» — упрёк о прошлом передаётся should have + V3: should have checked."
     },
     {
       "id": "mod-6",
@@ -341,7 +350,8 @@
       ],
       "hint": "Begin with 'Despite heavy fog,' and use 'was able to + V1'.",
       "explanation": "For a single successful achievement on a specific past occasion, use 'was/were able to' (or 'managed to'), not 'could'.",
-      "audioText": "Despite heavy fog, the pilot was able to land safely."
+      "audioText": "Despite heavy fog, the pilot was able to land safely.",
+      "ruTrap": "«Пилоту удалось посадить самолёт» — для единичного успеха в прошлом используют was able to / managed to, а не could."
     },
     {
       "id": "mod-8",
@@ -357,7 +367,8 @@
       ],
       "hint": "Pure modals like 'must', 'can', and 'should' are followed directly by the base verb.",
       "explanation": "Pure modal verbs never take 'to' before the main verb. Write 'must complete' (or use the semi-modal 'has to complete').",
-      "audioText": "Every employee must complete the safety training by Friday."
+      "audioText": "Every employee must complete the safety training by Friday.",
+      "ruTrap": "«Должен пройти» — после must, can, should частица to не нужна: must complete, а не must to complete."
     },
     {
       "id": "mod-9",
@@ -452,14 +463,15 @@
       "prompt": "If I ___ you, I would read the lease carefully before signing it.",
       "options": [
         "am",
-        "were",
         "will be",
+        "were",
         "would be"
       ],
-      "correctIndex": 1,
+      "correctIndex": 2,
       "hint": "Which form of 'be' is standard in Second Conditional advice?",
       "explanation": "In the Second Conditional, use Past Simple in the 'if'-clause, and use 'were' in the fixed advice expression 'If I were you'. Never put 'will' or 'would' inside the 'if'-clause.",
-      "audioText": "If I were you, I would read the lease carefully before signing it."
+      "audioText": "If I were you, I would read the lease carefully before signing it.",
+      "ruTrap": "«На твоём месте я бы…» — в русском «бы» одно на всё предложение, а в английском прошедшая форма в if-части и would в результате: If I were you, I would…"
     },
     {
       "id": "con-2",
@@ -470,10 +482,10 @@
       "options": [
         "will live",
         "would have lived",
-        "would live",
-        "lived"
+        "lived",
+        "would live"
       ],
-      "correctIndex": 2,
+      "correctIndex": 3,
       "hint": "Notice the time marker 'now' at the end of the result clause!",
       "explanation": "This is a Mixed Conditional: an unreal past condition ('had accepted') paired with an imaginary present result ('would live ... now'). 'Would have lived' would refer only to the past.",
       "audioText": "If Maya had accepted the job in Berlin three years ago, she would live in Germany now."
@@ -489,7 +501,8 @@
       ],
       "hint": "First Conditional uses Present Simple in the 'if'-clause — remember third-person singular '-s'.",
       "explanation": "Even though the event is in the future, the 'if'-clause in a First Conditional uses Present Simple ('arrives'), never 'will arrive'.",
-      "audioText": "If the parcel arrives before noon, I will bring it to your office."
+      "audioText": "If the parcel arrives before noon, I will bring it to your office.",
+      "ruTrap": "«Если посылка придёт до обеда» — по-русски будущее после «если», но в английском в if-части Present Simple: If the parcel arrives."
     },
     {
       "id": "con-4",
@@ -503,7 +516,8 @@
       ],
       "hint": "Third Conditional result clause formula: 'would + have + V3'. What is V3 of 'pay'?",
       "explanation": "Third Conditional imagines a different past result using 'would have + past participle' ('would have paid'). Note the irregular spelling 'paid' (not 'payed').",
-      "audioText": "If they had booked the hotel earlier, they would have paid half the price."
+      "audioText": "If they had booked the hotel earlier, they would have paid half the price.",
+      "ruTrap": "«Если бы они забронировали раньше, заплатили бы вдвое меньше» — русское «бы» не различает настоящее и прошлое; для прошлого нужно had booked … would have paid."
     },
     {
       "id": "con-5",
@@ -517,7 +531,8 @@
       ],
       "hint": "To express regret about a past mistake, follow 'wish' with Past Perfect.",
       "explanation": "Use 'wish + Past Perfect' ('had listened') when wishing that something in the past had happened differently. Past Simple after 'wish' is used for present wishes.",
-      "audioText": "I wish I had listened to your advice before buying that used car."
+      "audioText": "I wish I had listened to your advice before buying that used car.",
+      "ruTrap": "«Жаль, что я не послушал» — русское отрицание превращается в утвердительное I wish + Past Perfect: I wish I had listened."
     },
     {
       "id": "con-6",
@@ -582,7 +597,8 @@
       ],
       "hint": "Look closely at the verb right after 'If it'.",
       "explanation": "In a First Conditional sentence, use Present Simple ('rains') in the 'if'-clause and keep 'will' only in the main result clause.",
-      "audioText": "If it rains tomorrow morning, we will move the ceremony indoors."
+      "audioText": "If it rains tomorrow morning, we will move the ceremony indoors.",
+      "ruTrap": "«Если завтра пойдёт дождь» — несмотря на «пойдёт», в if-части Present Simple: If it rains tomorrow."
     },
     {
       "id": "con-9",
@@ -598,7 +614,8 @@
       ],
       "hint": "Remember that 'unless' already means 'if ... not'.",
       "explanation": "Because 'unless' contains a negative meaning ('if you do NOT show'), adding 'don't' creates an illogical double negative. Use the affirmative verb 'show' after 'unless'.",
-      "audioText": "You cannot borrow library books unless you show a valid student card."
+      "audioText": "You cannot borrow library books unless you show a valid student card.",
+      "ruTrap": "unless уже означает «если не», поэтому второе отрицание не нужно: unless you show, а не unless you don't show."
     },
     {
       "id": "con-10",
@@ -684,7 +701,8 @@
       "correctIndex": 1,
       "hint": "Is 'a sharp chisel' the person who carved the statue or the tool that was used?",
       "explanation": "Use 'with' before tools, instruments, and materials ('carved with a sharp chisel'). Use 'by' for the person or agent who performed the action ('carved by a local artist').",
-      "audioText": "The wooden statue was carved with a sharp chisel over several months."
+      "audioText": "The wooden statue was carved with a sharp chisel over several months.",
+      "ruTrap": "Русский творительный падеж передаёт и исполнителя, и инструмент («вырезана мастером / стамеской»). В английском исполнитель — by, инструмент — with: with a sharp chisel."
     },
     {
       "id": "pv-2",
@@ -695,13 +713,14 @@
       "options": [
         "was happened",
         "has been happened",
-        "happened",
-        "is being happened"
+        "is being happened",
+        "happened"
       ],
-      "correctIndex": 2,
+      "correctIndex": 3,
       "hint": "Can the verb 'happen' take a direct object?",
       "explanation": "'Happen' is an intransitive verb (it has no direct object), so it can NEVER be used in the passive voice. Use the active Past Simple form 'happened'.",
-      "audioText": "A sudden power outage happened across the entire district during the thunderstorm."
+      "audioText": "A sudden power outage happened across the entire district during the thunderstorm.",
+      "ruTrap": "«Произошло отключение» — русские возвратные глаголы на -ся тянут к пассиву, но happen непереходный: happened, а не was happened."
     },
     {
       "id": "pv-3",
@@ -788,7 +807,8 @@
       ],
       "hint": "Follow the pattern: Subject + 'is believed to be' + complement.",
       "explanation": "Impersonal passive reporting ('is believed to be', 'is said to be') is widely used in journalism and formal writing to state widely held estimates without naming a single source.",
-      "audioText": "The missing painting is believed to be worth millions."
+      "audioText": "The missing painting is believed to be worth millions.",
+      "ruTrap": "«Считается, что картина стоит миллионы» — безличный оборот переводится личным пассивом: The painting is believed to be worth millions."
     },
     {
       "id": "pv-8",
@@ -820,7 +840,8 @@
       ],
       "hint": "'Arrive' is an intransitive verb — can it take 'was' before it?",
       "explanation": "Intransitive verbs like 'arrive', 'happen', 'appear', and 'die' cannot form a passive. Use the active Past Simple 'arrived'.",
-      "audioText": "The overnight train from Vienna arrived twenty minutes ahead of schedule."
+      "audioText": "The overnight train from Vienna arrived twenty minutes ahead of schedule.",
+      "ruTrap": "«Поезд прибыл» — arrive непереходный и в пассиве не используется: arrived, а не was arrived."
     },
     {
       "id": "pv-10",
@@ -834,7 +855,8 @@
       ],
       "hint": "Use Past Simple Passive ('was + V3' of 'steal') and do not include 'by someone'.",
       "explanation": "When the agent is unknown ('someone'), omit 'by someone' in the passive sentence. Past Simple Passive of 'steal' is 'was stolen'.",
-      "audioText": "Elena's laptop was stolen from the library desk."
+      "audioText": "Elena's laptop was stolen from the library desk.",
+      "ruTrap": "«У Елены украли ноутбук» — русская безличная форма «украли» по-английски передаётся пассивом: Elena's laptop was stolen."
     },
     {
       "id": "pv-11",

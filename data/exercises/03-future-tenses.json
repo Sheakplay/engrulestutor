@@ -15,7 +15,8 @@
       "correctIndex": 1,
       "hint": "The speaker only just found out there is no milk, so this is an on-the-spot decision.",
       "explanation": "Use 'will' ('ll + V1) for spontaneous decisions made at the moment of speaking. 'Am going to go' implies you had already planned the trip earlier, while 'going to go' and 'will going' are grammatically incorrect.",
-      "audioText": "We're completely out of milk. Don't worry, I'll go to the corner shop right now."
+      "audioText": "We're completely out of milk. Don't worry, I'll go to the corner shop right now.",
+      "ruTrap": "«Сейчас схожу в магазин» — по-русски настоящая/будущая форма без вспомогательных слов, и выходит «I go». Для решения в момент речи нужно I'll go."
     },
     {
       "id": "fs-2",
@@ -25,11 +26,11 @@
       "prompt": "Look at how fast that cyclist is approaching the sharp corner! He ___ off his bike!",
       "options": [
         "will fall",
-        "is going to fall",
         "falls",
+        "is going to fall",
         "will have fallen"
       ],
-      "correctIndex": 1,
+      "correctIndex": 2,
       "hint": "Notice the clue 'Look at how fast...'—there is visible physical evidence right in front of the speaker.",
       "explanation": "Use 'be going to' ('is going to fall') for predictions backed by clear present evidence that you can see, hear, or feel right now. 'Will fall' is used more for general opinions or guesses without immediate visual proof.",
       "audioText": "Look at how fast that cyclist is approaching the sharp corner! He is going to fall off his bike!"
@@ -46,7 +47,8 @@
       ],
       "hint": "They have already saved money for this—it is a prior plan decided before speaking.",
       "explanation": "Because the decision was clearly made in advance ('have already saved enough money'), use 'be going to': 'are going to buy' (or ''re going to buy').",
-      "audioText": "We have already saved enough money, so we are going to buy a used camper van this summer."
+      "audioText": "We have already saved enough money, so we are going to buy a used camper van this summer.",
+      "ruTrap": "«Этим летом мы купим фургон» — русское простое будущее, но если решение уже принято заранее, по-английски естественнее be going to: we are going to buy."
     },
     {
       "id": "fs-4",
@@ -73,7 +75,8 @@
       ],
       "hint": "Watch out for the linker 'as soon as'! What tense follows future time conjunctions?",
       "explanation": "Never use 'will' directly after time linkers like 'as soon as', 'when', 'before', 'after', or 'until'. Use the Present Simple ('emails' for the singular subject 'the airline').",
-      "audioText": "I'll send you the boarding passes as soon as the airline emails them to me."
+      "audioText": "I'll send you the boarding passes as soon as the airline emails them to me.",
+      "ruTrap": "«Пришлю, как только авиакомпания пришлёт» — в русском будущее в обеих частях, а в английском после as soon as нужен Present Simple: as soon as the airline emails."
     },
     {
       "id": "fs-6",
@@ -151,7 +154,8 @@
       ],
       "hint": "Check the verb right after 'when'. Should 'will' be used in a future time clause?",
       "explanation": "In English, future time clauses introduced by 'when', 'until', 'before', or 'as soon as' use the Present Simple ('arrive'), never 'will'.",
-      "audioText": "Call me when you arrive at the train station."
+      "audioText": "Call me when you arrive at the train station.",
+      "ruTrap": "«Позвони, когда приедешь» — «приедешь» по форме будущее, но после when в английском Present Simple: when you arrive (не when you will arrive)."
     },
     {
       "id": "fs-10",
@@ -181,7 +185,8 @@
       ],
       "hint": "Use the pattern: Shall + I + base verb ...?",
       "explanation": "'Shall I + V1?' is a classic, polite way to offer help in English: 'Shall I carry those grocery bags for you?'",
-      "audioText": "Shall I carry those grocery bags for you?"
+      "audioText": "Shall I carry those grocery bags for you?",
+      "ruTrap": "«Помочь донести сумки?» — по-русски инфинитив, а в английском предложение помощи оформляется как Shall I carry…?"
     },
     {
       "id": "fs-12",
@@ -228,14 +233,15 @@
       "prompt": "Don't phone me between 2 and 4 p.m. tomorrow; I ___ a job candidate.",
       "options": [
         "will interview",
-        "will be interviewing",
+        "interview",
         "will have interviewed",
-        "interview"
+        "will be interviewing"
       ],
-      "correctIndex": 1,
+      "correctIndex": 3,
       "hint": "The time range 'between 2 and 4 p.m. tomorrow' highlights an action in progress throughout that window.",
       "explanation": "Use Future Continuous ('will be interviewing') for an action that will be in progress during a specific future time frame. 'Will interview' does not emphasize the ongoing duration, and 'will have interviewed' means the interview is already finished.",
-      "audioText": "Don't phone me between 2 and 4 p.m. tomorrow; I will be interviewing a job candidate."
+      "audioText": "Don't phone me between 2 and 4 p.m. tomorrow; I will be interviewing a job candidate.",
+      "ruTrap": "«Завтра с 2 до 4 я буду проводить собеседование» — «буду + несовершенный вид» как раз соответствует will be interviewing; простое will interview потеряет идею «в процессе в это время»."
     },
     {
       "id": "fc-2",
@@ -244,15 +250,16 @@
       "instruction": "Choose the most polite, indirect way to ask about someone's plans.",
       "prompt": "Excuse me, ___ your car later this evening? I was hoping to borrow it for an hour.",
       "options": [
-        "will you be using",
-        "do you use",
         "will you have used",
+        "do you use",
+        "will you be using",
         "are you used"
       ],
-      "correctIndex": 0,
+      "correctIndex": 2,
       "hint": "Future Continuous questions sound softer because they ask about existing plans rather than making a blunt demand.",
       "explanation": "'Will you be using...?' is the standard polite way to check someone's future plans before asking for a favor. It avoids sounding pushy.",
-      "audioText": "Excuse me, will you be using your car later this evening? I was hoping to borrow it for an hour."
+      "audioText": "Excuse me, will you be using your car later this evening? I was hoping to borrow it for an hour.",
+      "ruTrap": "«Вы будете пользоваться машиной вечером?» — Will you use… звучит как просьба, а вежливый вопрос о планах — Will you be using…?"
     },
     {
       "id": "fc-3",
@@ -372,7 +379,8 @@
       ],
       "hint": "Is 'know' a dynamic action or a stative verb?",
       "explanation": "'Know' is a stative verb describing a mental state, so it does not normally take continuous forms. Use Future Simple: 'will know'.",
-      "audioText": "By tomorrow evening, everyone will know the final decision."
+      "audioText": "By tomorrow evening, everyone will know the final decision.",
+      "ruTrap": "«Завтра все будут знать» похоже на «будут + процесс», но know — глагол состояния: will know, а не will be knowing."
     },
     {
       "id": "fc-10",
@@ -449,15 +457,16 @@
       "instruction": "Choose the correct tense to emphasize completion before a deadline.",
       "prompt": "By the end of this month, the construction crew ___ the new pedestrian bridge.",
       "options": [
-        "will complete",
-        "will be completing",
         "will have completed",
+        "will be completing",
+        "will complete",
         "has completed"
       ],
-      "correctIndex": 2,
+      "correctIndex": 0,
       "hint": "The phrase 'By the end of this month' signals that the action will already be finished before that point.",
       "explanation": "Use Future Perfect ('will have completed') with 'by + future time' to highlight that an action will be completed prior to a deadline.",
-      "audioText": "By the end of this month, the construction crew will have completed the new pedestrian bridge."
+      "audioText": "By the end of this month, the construction crew will have completed the new pedestrian bridge.",
+      "ruTrap": "«К концу месяца строители закончат мост» — по-русски простое будущее совершенного вида, но с by (к сроку) английский требует will have completed."
     },
     {
       "id": "fp-2",
@@ -502,7 +511,8 @@
       ],
       "hint": "Use won't / will not + have + V3.",
       "explanation": "Negative Future Perfect uses 'won't have + V3' (or 'will not have + V3') to show that an action will NOT yet be completed by a deadline: 'won't have finished'.",
-      "audioText": "Please don't call at 5 p.m.—I won't have finished my presentation by then."
+      "audioText": "Please don't call at 5 p.m.—I won't have finished my presentation by then.",
+      "ruTrap": "«Я не закончу презентацию к пяти» — русское «не закончу» тянет к won't finish, но с дедлайном by then нужно won't have finished."
     },
     {
       "id": "fp-5",
@@ -516,7 +526,8 @@
       ],
       "hint": "'Be' is a stative verb, so use Future Perfect (will + have + V3) with 'for fifty years'.",
       "explanation": "With stative verbs like 'be' or 'know', use Future Perfect ('will have been') to express how long a state will have lasted up to a future point.",
-      "audioText": "Next August, my grandparents will have been married for fifty years."
+      "audioText": "Next August, my grandparents will have been married for fifty years.",
+      "ruTrap": "«В следующем августе будет пятьдесят лет, как они женаты» — в английском состояние до будущей точки: will have been married for fifty years."
     },
     {
       "id": "fp-6",
@@ -595,7 +606,8 @@
       ],
       "hint": "Check the tense inside the 'by the time' clause—should 'will' appear there?",
       "explanation": "Never use 'will' after 'by the time'. Use the Present Simple ('reaches' for the singular subject 'the train'), while the main clause takes Future Perfect ('will have read').",
-      "audioText": "By the time the train reaches Paris, I will have read the whole book."
+      "audioText": "By the time the train reaches Paris, I will have read the whole book.",
+      "ruTrap": "«К тому времени, как поезд приедет в Париж» — «приедет» по-русски будущее, но после by the time в английском Present Simple: reaches."
     },
     {
       "id": "fp-10",
@@ -673,14 +685,15 @@
       "prompt": "By next September, Dr. Lin ___ at this university for twenty-five years.",
       "options": [
         "will be teaching",
-        "will have been teaching",
         "is teaching",
+        "will have been teaching",
         "will teach"
       ],
-      "correctIndex": 1,
+      "correctIndex": 2,
       "hint": "Notice the classic two-part clue: a future deadline ('By next September') + a duration ('for twenty-five years').",
       "explanation": "Use Future Perfect Continuous ('will have been teaching') when you combine a future reference point ('By next September') with a duration ('for twenty-five years') for an ongoing dynamic activity.",
-      "audioText": "By next September, Dr. Lin will have been teaching at this university for twenty-five years."
+      "audioText": "By next September, Dr. Lin will have been teaching at this university for twenty-five years.",
+      "ruTrap": "«В сентябре будет 25 лет, как доктор Лин преподаёт» — по-русски настоящее время внутри, а в английском длительность до будущей точки: will have been teaching."
     },
     {
       "id": "fpc-2",
@@ -690,11 +703,11 @@
       "prompt": "By 6 p.m., the bakery ___ over three hundred loaves of sourdough bread.",
       "options": [
         "will have been baking",
-        "will have baked",
+        "will have been bake",
         "will be baking",
-        "will have been bake"
+        "will have baked"
       ],
-      "correctIndex": 1,
+      "correctIndex": 3,
       "hint": "Does the sentence focus on 'how long' or on a specific completed quantity ('over three hundred loaves')?",
       "explanation": "When a sentence states a completed countable quantity ('over three hundred loaves'), use Future Perfect Simple ('will have baked'), NOT Future Perfect Continuous.",
       "audioText": "By 6 p.m., the bakery will have baked over three hundred loaves of sourdough bread."
@@ -724,7 +737,8 @@
       ],
       "hint": "Only 'will' comes before the subject 'we': will + subject + have + been + V-ing.",
       "explanation": "In Future Perfect Continuous questions, invert 'will' and the subject while keeping 'have been + V-ing' together after the subject: 'will we have been driving'.",
-      "audioText": "By the time we reach Chicago, how long will we have been driving?"
+      "audioText": "By the time we reach Chicago, how long will we have been driving?",
+      "ruTrap": "«Сколько мы уже будем в пути, когда доедем до Чикаго?» — в английском How long will we have been driving, а не How long will we drive."
     },
     {
       "id": "fpc-5",
@@ -805,7 +819,8 @@
       ],
       "hint": "'Know' is a stative verb—it cannot take a continuous (-ing) form.",
       "explanation": "Because 'know' is a stative verb, switch from Future Perfect Continuous to Future Perfect Simple: 'will have known'.",
-      "audioText": "By next July, I will have known Sofia for fifteen years."
+      "audioText": "By next July, I will have known Sofia for fifteen years.",
+      "ruTrap": "«В июле будет 15 лет, как я знаю Софию» — know — глагол состояния, поэтому will have known, а не will have been knowing."
     },
     {
       "id": "fpc-9",
@@ -837,7 +852,8 @@
       ],
       "hint": "Calculate the duration from 2023 to 2028 (five years) and use 'will have been building'.",
       "explanation": "From 2023 to 2028 is five years. Using Future Perfect Continuous expresses the ongoing duration up to 2028: 'By 2028, we will have been building this sailboat for five years.'",
-      "audioText": "By 2028, we will have been building this sailboat for five years."
+      "audioText": "By 2028, we will have been building this sailboat for five years.",
+      "ruTrap": "«К 2028 году мы будем строить яхту уже пять лет» — «будем строить» тянет к will be building, но длительность до точки требует will have been building."
     },
     {
       "id": "fpc-11",

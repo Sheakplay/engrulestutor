@@ -8,11 +8,11 @@
       "prompt": "We ___ the late ferry because the road to the harbor was closed.",
       "options": [
         "didn't caught",
-        "didn't catch",
+        "don't caught",
         "wasn't catch",
-        "don't caught"
+        "didn't catch"
       ],
-      "correctIndex": 1,
+      "correctIndex": 3,
       "hint": "After 'didn't', always return the main verb to its base form (V1).",
       "explanation": "Past Simple negatives use 'didn't + base verb (V1)': 'didn't catch'. 'Didn't caught' wrongly keeps V2, 'wasn't catch' misuses 'be', and 'don't' is present tense.",
       "audioText": "We didn't catch the late ferry because the road to the harbor was closed."
@@ -26,13 +26,14 @@
       "options": [
         "Did",
         "Was",
-        "Were",
-        "Are"
+        "Are",
+        "Were"
       ],
-      "correctIndex": 2,
+      "correctIndex": 3,
       "hint": "There is no action verb here—use the past form of 'be' that agrees with plural 'tickets'.",
       "explanation": "With adjectives like 'expensive', use the verb 'to be' (never 'did'). Because 'the concert tickets' is plural and 'last night' is past, 'Were' is the only correct choice.",
-      "audioText": "Were the concert tickets expensive last night?"
+      "audioText": "Were the concert tickets expensive last night?",
+      "ruTrap": "«Билеты были дорогими?» — по-русски вопрос интонацией. С глаголом be did не нужен: Were the tickets expensive? (не «Did the tickets were…»)."
     },
     {
       "id": "pas-3",
@@ -92,7 +93,8 @@
       ],
       "hint": "Follow: Wh- word + did + subject + base verb + object?",
       "explanation": "Past Simple questions use 'did' before the subject and keep the main verb in base form ('buy'): 'Where did you buy that jacket?'",
-      "audioText": "Where did you buy that jacket?"
+      "audioText": "Where did you buy that jacket?",
+      "ruTrap": "«Где ты купил эту куртку?» — в русском прошедшее время отмечено на самом глаголе, поэтому хочется сказать Where you bought. В английском нужен did + базовая форма: Where did you buy…?"
     },
     {
       "id": "pas-7",
@@ -112,7 +114,8 @@
       ],
       "hint": "Put 'three years ago.' together at the end of the sentence.",
       "explanation": "Expressions with 'ago' ('three years ago') always pair with Past Simple and normally appear at the end of the sentence: 'We moved to Seattle three years ago.'",
-      "audioText": "We moved to Seattle three years ago."
+      "audioText": "We moved to Seattle three years ago.",
+      "ruTrap": "«Переехали три года назад» — совершенный вид «переехали» не означает Present Perfect. С ago используется только Past Simple: We moved three years ago."
     },
     {
       "id": "pas-8",
@@ -128,7 +131,8 @@
       ],
       "hint": "'Did' already shows past tense, so the main verb must be in base form.",
       "explanation": "Never combine 'did' with a V2 past form. Always use the bare infinitive after 'did': 'Did you go to the farmer's market on Saturday?'",
-      "audioText": "Did you go to the farmer's market on Saturday?"
+      "audioText": "Did you go to the farmer's market on Saturday?",
+      "ruTrap": "Русский маркирует прошлое на смысловом глаголе («ходил»), поэтому появляется «Did you went». Прошлое уже несёт did, глагол остаётся в базовой форме: Did you go…?"
     },
     {
       "id": "pas-9",
@@ -146,7 +150,8 @@
       ],
       "hint": "The verb 'to be' never uses 'didn't'—make 'was' negative directly.",
       "explanation": "Never use 'didn't' with 'was' or 'were'. Form the negative of 'to be' directly with 'wasn't' (or 'was not'): 'I wasn't ready for the surprise quiz.'",
-      "audioText": "I wasn't ready for the surprise quiz."
+      "audioText": "I wasn't ready for the surprise quiz.",
+      "ruTrap": "«Я не был готов» — с be did не используется: I wasn't ready, а не I didn't be ready."
     },
     {
       "id": "pas-10",
@@ -221,14 +226,15 @@
       "prompt": "I ___ across the bridge when the sudden thunderstorm broke out.",
       "options": [
         "walked",
-        "was walking",
+        "am walking",
         "were walking",
-        "am walking"
+        "was walking"
       ],
-      "correctIndex": 1,
+      "correctIndex": 3,
       "hint": "Use Past Continuous for the longer background action that was interrupted by 'when... broke out'.",
       "explanation": "The storm interrupted an ongoing action in the past, so we use Past Continuous ('was walking') with 'I'. 'Were walking' doesn't agree with 'I', and 'am walking' is present tense.",
-      "audioText": "I was walking across the bridge when the sudden thunderstorm broke out."
+      "audioText": "I was walking across the bridge when the sudden thunderstorm broke out.",
+      "ruTrap": "Подсказка — вид глагола: «я шёл» (несовершенный, процесс) → was walking, «началась» (совершенный, событие) → Past Simple broke out."
     },
     {
       "id": "pac-2",
@@ -238,11 +244,11 @@
       "prompt": "While Maya ___ the slides, Amir was rehearsing his opening speech.",
       "options": [
         "updated",
-        "was updating",
+        "were updating",
         "is updating",
-        "were updating"
+        "was updating"
       ],
-      "correctIndex": 1,
+      "correctIndex": 3,
       "hint": "Two longer actions happening simultaneously in the past both take Past Continuous.",
       "explanation": "Use Past Continuous in both clauses for two parallel actions happening at the same time in the past: 'While Maya was updating..., Amir was rehearsing...'. Singular 'Maya' takes 'was'.",
       "audioText": "While Maya was updating the slides, Amir was rehearsing his opening speech."
@@ -258,7 +264,8 @@
       ],
       "hint": "'My roommates' is plural—use 'were' + V-ing.",
       "explanation": "A specific past clock time ('At 10 p.m. last night') highlights an action in progress at that moment. Plural 'my roommates' requires 'were watching'.",
-      "audioText": "At 10 p.m. last night, my roommates were watching a live soccer match."
+      "audioText": "At 10 p.m. last night, my roommates were watching a live soccer match.",
+      "ruTrap": "«В 10 вечера соседи смотрели матч» — несовершенный вид в конкретный момент прошлого переводится Past Continuous: were watching, а не watched."
     },
     {
       "id": "pac-4",
@@ -306,7 +313,8 @@
       ],
       "hint": "Start with 'What were you doing' followed by the 'when' clause.",
       "explanation": "Invert 'were' and 'you' after 'What' to ask about an interrupted past activity: 'What were you doing when the power went out?'",
-      "audioText": "What were you doing when the power went out?"
+      "audioText": "What were you doing when the power went out?",
+      "ruTrap": "«Что ты делал, когда отключили свет?» — «делал» здесь процесс в момент события, поэтому What were you doing, а не What did you do."
     },
     {
       "id": "pac-7",
@@ -359,7 +367,8 @@
       ],
       "hint": "Cooking was the ongoing background action interrupted by the smoke alarm.",
       "explanation": "Use Past Continuous ('was cooking') for the longer action already in progress when the shorter event ('went off') happened.",
-      "audioText": "He was cooking pasta when the smoke alarm suddenly went off."
+      "audioText": "He was cooking pasta when the smoke alarm suddenly went off.",
+      "ruTrap": "«Он готовил пасту, когда сработала сигнализация» — фоновый процесс (несов. вид) → was cooking, внезапное событие (сов. вид) → went off. Не путайте местами."
     },
     {
       "id": "pac-10",
@@ -433,14 +442,15 @@
       "prompt": "By the time we reached the theater, the first act ___.",
       "options": [
         "has already started",
-        "had already started",
+        "had already start",
         "already starts",
-        "had already start"
+        "had already started"
       ],
-      "correctIndex": 1,
+      "correctIndex": 3,
       "hint": "Use 'had + V3' to show the first act started BEFORE we reached the theater.",
       "explanation": "'By the time' + Past Simple ('reached') signals that the other action happened even earlier: Past Perfect ('had already started'). 'Has' is present perfect, and 'had start' misses V3.",
-      "audioText": "By the time we reached the theater, the first act had already started."
+      "audioText": "By the time we reached the theater, the first act had already started.",
+      "ruTrap": "«Когда мы пришли, первый акт уже начался» — в русском оба глагола просто в прошедшем. В английском более раннее действие уходит в Past Perfect: had already started."
     },
     {
       "id": "pap-2",
@@ -457,7 +467,8 @@
       "correctIndex": 0,
       "hint": "Leaving the keys happened BEFORE she tried to unlock her door.",
       "explanation": "Past Perfect ('had left') explains the earlier cause of a past situation ('couldn't unlock'). The past participle of 'leave' is 'left' (leave – left – left).",
-      "audioText": "Elena couldn't unlock her apartment because she had left her keys at the office."
+      "audioText": "Elena couldn't unlock her apartment because she had left her keys at the office.",
+      "ruTrap": "«Не смогла открыть, потому что оставила ключи на работе» — русский не различает «раньше прошлого», а английский требует had left для более раннего действия."
     },
     {
       "id": "pap-3",
@@ -471,7 +482,8 @@
       ],
       "hint": "Put 'never' between 'had' and the irregular past participle of 'see' (seen).",
       "explanation": "'Until our trip... last winter' sets a past reference point. Experience up to that past moment uses Past Perfect: 'had never seen'.",
-      "audioText": "Until our trip to Hokkaido last winter, I had never seen snow that deep."
+      "audioText": "Until our trip to Hokkaido last winter, I had never seen snow that deep.",
+      "ruTrap": "«До той поездки я никогда не видел такого снега» — опыт до момента в прошлом: had never seen, а не never saw / have never seen."
     },
     {
       "id": "pap-4",
@@ -556,7 +568,8 @@
       ],
       "hint": "The main anchor verb 'arrived' is in the past, so you need the past auxiliary 'had'.",
       "explanation": "Never mix Present Perfect ('have spread') with a past sequence ('arrived'). An event completed before another past event requires Past Perfect: 'had already spread'.",
-      "audioText": "When the firefighters arrived, the flames had already spread to the roof."
+      "audioText": "When the firefighters arrived, the flames had already spread to the roof.",
+      "ruTrap": "Слово «уже» тянет к has already, но рассказ идёт в прошлом («когда пожарные приехали»), поэтому нужно had already spread."
     },
     {
       "id": "pap-9",
@@ -649,15 +662,16 @@
       "instruction": "Choose the correct option to complete the sentence.",
       "prompt": "We ___ through the canyon for four hours before we finally found a shaded stream.",
       "options": [
-        "were hiking",
         "had been hiking",
+        "were hiking",
         "have been hiking",
         "had hiking"
       ],
-      "correctIndex": 1,
+      "correctIndex": 0,
       "hint": "Use Past Perfect Continuous ('had been + V-ing') to state how long an action continued UP TO another past event ('found').",
       "explanation": "'For four hours before we found...' measures duration leading up to a past event, which requires Past Perfect Continuous ('had been hiking'). 'Were hiking' doesn't express prior duration, 'have been' is present, and 'had hiking' misses 'been'.",
-      "audioText": "We had been hiking through the canyon for four hours before we finally found a shaded stream."
+      "audioText": "We had been hiking through the canyon for four hours before we finally found a shaded stream.",
+      "ruTrap": "«Мы шли по каньону уже четыре часа, когда нашли ручей» — русский несовершенный вид подталкивает к were hiking, но длительность до момента в прошлом требует had been hiking."
     },
     {
       "id": "papc-2",
@@ -737,7 +751,8 @@
       ],
       "hint": "Pattern: How long + had + subject + been living + place + before clause?",
       "explanation": "Invert 'had' and 'they' right after 'How long', keeping 'been living' together: 'How long had they been living in Dublin before they moved?'",
-      "audioText": "How long had they been living in Dublin before they moved?"
+      "audioText": "How long had they been living in Dublin before they moved?",
+      "ruTrap": "«Сколько они прожили в Дублине до переезда?» — по-русски обычное прошедшее, а в английском длительность до прошлого момента: How long had they been living…?"
     },
     {
       "id": "papc-7",
@@ -757,7 +772,8 @@
       ],
       "hint": "Start with 'I had been waiting for an hour', then add the 'when' clause.",
       "explanation": "Past Perfect Continuous ('I had been waiting for an hour') expresses duration up to the Past Simple event ('when the doctor called my name.').",
-      "audioText": "I had been waiting for an hour when the doctor called my name."
+      "audioText": "I had been waiting for an hour when the doctor called my name.",
+      "ruTrap": "«Я ждал уже час, когда врач назвал моё имя» — «уже час» сигнализирует о длительности: had been waiting, а не was waiting."
     },
     {
       "id": "papc-8",
@@ -790,7 +806,8 @@
       ],
       "hint": "'Know' is a stative verb—even with 'for a decade', it cannot take '-ing'.",
       "explanation": "Stative verbs like 'know', 'own', and 'belong' must use Past Perfect Simple ('had known') instead of Past Perfect Continuous.",
-      "audioText": "They had known each other for a decade before they launched their bakery."
+      "audioText": "They had known each other for a decade before they launched their bakery.",
+      "ruTrap": "«Они были знакомы десять лет» — know — глагол состояния, поэтому had known, а не had been knowing."
     },
     {
       "id": "papc-10",

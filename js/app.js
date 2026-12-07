@@ -2,14 +2,21 @@
  * js/app.js
  * Main controller for English Grammar Academy.
  * Manages curriculum loading, caching, localStorage progress persistence,
- * Lesson / Customizable Mixed Exam / SRS Mistakes Review / Dictation modes,
+ * the hash router (#dashboard, #courses, #course/<moduleId>, #roadmap, #cheatsheet,
+ * #trainer/<moduleId>/<lessonId>, #matrix, #mistakes, #dictation, #diagnostic,
+ * #translate, #review/<lessonId>), Lesson / Mixed Exam / SRS Mistakes / Dictation /
+ * Lesson Review / Level Diagnostic / RU→EN Translation session modes,
  * Theory deep-links, split-pane resizing, and extended keyboard shortcuts.
+ * Non-trainer screens are rendered by js/views.js (window.AcademyViews).
  */
 (function (global) {
   'use strict';
 
   const STORAGE_KEY = 'ega_progress_v1';
   const DICTATION_COUNT = 10;
+  const TRANSLATION_COUNT = 10;
+  const REVIEW_TASK_COUNT = 6;
+  const LESSON_REVIEW_FALLBACK_INTERVALS = [3, 7, 14, 30];
 
   // In-memory state
   let curriculum = null;
@@ -17,6 +24,8 @@
   const ruleCache = {}; // ruleFile -> markdown string
   const exerciseFileCache = {}; // exerciseFile -> { [lessonId]: Exercise[] }
   const lessonExercisesCache = {}; // lessonId -> Exercise[]
+  const exerciseFileState = {}; // exerciseFile -> 'ok' | 'failed'
+  let extrasCache = {}; // relPath -> parsed JSON (diagnostic / translation)
 
   let progress = loadProgress();
 
@@ -25,8 +34,14 @@
   let theorySeq = 0;
   let currentTheoryLessonId = null;
 
+  // Screen state: 'app' (dashboard/catalog/course/roadmap/cheatsheet) | 'trainer'
+  let currentScreen = 'app';
+  let currentRoute = { name: 'dashboard', params: [] };
+  let viewSeq = 0;
+
   // Active session state
-  let mode = 'lesson'; // 'lesson' | 'exam-setup' | 'exam' | 'mistakes' | 'dictation'
+  // 'lesson' | 'exam-setup' | 'exam' | 'mistakes' | 'dictation' | 'review' | 'diagnostic' | 'translate'
+  let mode = 'lesson';
   let currentLessonId = null;
   let sessionItems = [];
   let sessionIndex = 0;
@@ -44,6 +59,12 @@
   let mistakesFilter = 'due'; // 'due' | 'all'
   let mistakesSubLabel = ''; // '' or 'Weakest 10 Drill'
   let dictationScope = 'all'; // 'all' | 'lesson'
+  let translationScope = 'all'; // 'all' | 'lesson'
+  let reviewLessonId = null;
+  let reviewRecorded = false;
+  let reviewResult = null;
+  let diagnosticRecorded = false;
+  let diagnosticResult = null;
   let examConfig = {
     selectedModules: [],
     level: 'all',
@@ -72,8 +93,64 @@
       dailyLog: {},
       dailyGoal: 15,
       examHistory: [],
-      autoRead: false
+      autoRead: false,
+      lessonReviews: {},
+      haptics: true,
+      replayCount: {},
+      diagnostic: null,
+      lastRoute: null,
+      lastLessonTaskIds: {}
     };
+  }
+
+  function isPlainObject(v) {
+    return Boolean(v) && typeof v === 'object' && !Array.isArray(v);
+  }
+
+  function sanitizeLessonReviews(raw) {
+    const out = {};
+    if (!isPlainObject(raw)) return out;
+    Object.keys(raw).forEach(function (lid) {
+      const rec = raw[lid];
+      if (!isPlainObject(rec)) return;
+      const box = Math.max(0, Math.min(4, Math.floor(Number(rec.box) || 0)));
+      const due = typeof rec.due === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(rec.due) ? rec.due : dateKey(new Date());
+      out[lid] = Object.assign({}, rec, {
+        box: box,
+        due: due,
+        lastScore: typeof rec.lastScore === 'number' && isFinite(rec.lastScore) ? rec.lastScore : null,
+        history: Array.isArray(rec.history) ? rec.history.slice(-20) : []
+      });
+    });
+    return out;
+  }
+
+  function sanitizeCountMap(raw) {
+    const out = {};
+    if (!isPlainObject(raw)) return out;
+    Object.keys(raw).forEach(function (k) {
+      const n = Math.floor(Number(raw[k]));
+      if (isFinite(n) && n > 0) out[k] = Math.min(n, 100000);
+    });
+    return out;
+  }
+
+  function sanitizeDiagnostic(raw) {
+    if (!isPlainObject(raw)) return null;
+    const score = Number(raw.score);
+    const total = Number(raw.total);
+    if (!isFinite(score) || !isFinite(total) || total <= 0) return null;
+    return {
+      takenAt: Number(raw.takenAt) || Date.now(),
+      score: Math.max(0, Math.round(score)),
+      total: Math.round(total),
+      recommendedLessonId: typeof raw.recommendedLessonId === 'string' ? raw.recommendedLessonId : null,
+      level: typeof raw.level === 'string' ? raw.level : null
+    };
+  }
+
+  function sanitizeRoute(raw) {
+    return typeof raw === 'string' && /^#[a-z]/.test(raw) && raw.length < 200 ? raw : null;
   }
 
   function loadProgress() {
@@ -87,10 +164,19 @@
         lastLessonTasks: parsed.lastLessonTasks && typeof parsed.lastLessonTasks === 'object' ? parsed.lastLessonTasks : {},
         dailyLog: parsed.dailyLog && typeof parsed.dailyLog === 'object' ? parsed.dailyLog : {},
         examHistory: Array.isArray(parsed.examHistory) ? parsed.examHistory : [],
-        theoryLang: parsed.theoryLang === 'ru' ? 'ru' : 'en'
+        theoryLang: parsed.theoryLang === 'ru' ? 'ru' : 'en',
+        lessonReviews: sanitizeLessonReviews(parsed.lessonReviews),
+        haptics: parsed.haptics !== false,
+        replayCount: sanitizeCountMap(parsed.replayCount),
+        diagnostic: sanitizeDiagnostic(parsed.diagnostic),
+        lastRoute: sanitizeRoute(parsed.lastRoute),
+        lastLessonTaskIds: isPlainObject(parsed.lastLessonTaskIds) ? parsed.lastLessonTaskIds : {}
       });
       if (global.AcademyFeatures && typeof global.AcademyFeatures.normalizeAllMistakes === 'function') {
         global.AcademyFeatures.normalizeAllMistakes(merged);
+      }
+      if (global.AcademyFeatures && typeof global.AcademyFeatures.sanitizeProgressExtras === 'function') {
+        try { global.AcademyFeatures.sanitizeProgressExtras(merged); } catch (_) { /* keep app-side sanitising */ }
       }
       return merged;
     } catch (_) {
@@ -116,6 +202,120 @@
       .replace(/>/g, '&gt;')
       .replace(/"/g, '&quot;')
       .replace(/'/g, '&#39;');
+  }
+
+  /** Local-date key "YYYY-MM-DD" (same format as AcademyFeatures.getDateKey). */
+  function dateKey(d) {
+    const dt = d || new Date();
+    return dt.getFullYear() + '-' + String(dt.getMonth() + 1).padStart(2, '0') + '-' + String(dt.getDate()).padStart(2, '0');
+  }
+
+  /** Whole days from today (local) until "YYYY-MM-DD" (negative = overdue). */
+  function daysUntil(key) {
+    const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(key || ''));
+    if (!m) return 0;
+    const target = new Date(Number(m[1]), Number(m[2]) - 1, Number(m[3]), 12, 0, 0, 0);
+    const now = new Date();
+    now.setHours(12, 0, 0, 0);
+    return Math.round((target.getTime() - now.getTime()) / 86400000);
+  }
+
+  function addDaysKey(days) {
+    const d = new Date();
+    d.setHours(12, 0, 0, 0);
+    d.setDate(d.getDate() + days);
+    return dateKey(d);
+  }
+
+  // Deterministic PRNG (xmur3 string hash + mulberry32) for stable per-lesson task order
+  function xmur3(str) {
+    let h = 1779033703 ^ str.length;
+    for (let i = 0; i < str.length; i += 1) {
+      h = Math.imul(h ^ str.charCodeAt(i), 3432918353);
+      h = (h << 13) | (h >>> 19);
+    }
+    return function () {
+      h = Math.imul(h ^ (h >>> 16), 2246822507);
+      h = Math.imul(h ^ (h >>> 13), 3266489909);
+      return (h ^= h >>> 16) >>> 0;
+    };
+  }
+
+  function mulberry32(a) {
+    return function () {
+      a |= 0;
+      a = (a + 0x6D2B79F5) | 0;
+      let t = Math.imul(a ^ (a >>> 15), 1 | a);
+      t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+      return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+    };
+  }
+
+  /**
+   * Seeded Fisher–Yates shuffle + a deterministic pass that breaks up runs of the
+   * same exercise type, so lessons are mixed (not MC,MC,fill,fill…) yet STABLE
+   * across reloads for the same seed (lessonId + replayCount).
+   */
+  function seededShuffle(list, seedStr) {
+    const rand = mulberry32(xmur3(String(seedStr))());
+    const arr = list.slice();
+    for (let i = arr.length - 1; i > 0; i -= 1) {
+      const j = Math.floor(rand() * (i + 1));
+      const tmp = arr[i];
+      arr[i] = arr[j];
+      arr[j] = tmp;
+    }
+    function typeOf(x) { return x && x.type; }
+    for (let i = 1; i < arr.length; i += 1) {
+      if (typeOf(arr[i]) !== typeOf(arr[i - 1])) continue;
+      for (let j = i + 1; j < arr.length; j += 1) {
+        if (typeOf(arr[j]) !== typeOf(arr[i - 1]) && (i + 1 >= arr.length || typeOf(arr[j]) !== typeOf(arr[i + 1]) || j === i + 1)) {
+          const tmp = arr[i];
+          arr[i] = arr[j];
+          arr[j] = tmp;
+          break;
+        }
+      }
+    }
+    return arr;
+  }
+
+  function randomShuffle(list) {
+    const arr = list.slice();
+    for (let i = arr.length - 1; i > 0; i -= 1) {
+      const j = Math.floor(Math.random() * (i + 1));
+      const tmp = arr[i];
+      arr[i] = arr[j];
+      arr[j] = tmp;
+    }
+    return arr;
+  }
+
+  function features() {
+    return global.AcademyFeatures || null;
+  }
+
+  function featureFn(name) {
+    const f = global.AcademyFeatures;
+    return f && typeof f[name] === 'function' ? f[name] : null;
+  }
+
+  function syncHaptics() {
+    const fn = featureFn('setHapticsEnabled');
+    if (fn) {
+      try { fn(progress.haptics !== false); } catch (_) { /* ignore */ }
+    }
+  }
+
+  function hapticFx(kind) {
+    if (progress.haptics === false) return;
+    // Browsers block (and log) vibrate() before the first user gesture
+    const ua = global.navigator && global.navigator.userActivation;
+    if (ua && !ua.hasBeenActive) return;
+    const fn = featureFn('haptic');
+    if (fn) {
+      try { fn(kind); } catch (_) { /* ignore */ }
+    }
   }
 
   function showToast(message, tone) {
@@ -220,9 +420,35 @@
     showToast(nextLang === 'ru' ? 'Теория переключена на русский (RU)' : 'Theory switched to English (EN)');
   }
 
-  async function loadExerciseFile(exerciseFile) {
-    if (exerciseFileCache[exerciseFile]) return exerciseFileCache[exerciseFile];
-    const data = await fetchJson(exerciseFile);
+  const exerciseFilePromises = {}; // exerciseFile -> in-flight Promise (dedupes parallel loads)
+
+  function loadExerciseFile(exerciseFile) {
+    if (exerciseFileCache[exerciseFile]) return Promise.resolve(exerciseFileCache[exerciseFile]);
+    if (exerciseFileState[exerciseFile] === 'failed') {
+      return Promise.reject(new Error('Exercise bank not available yet: ' + exerciseFile));
+    }
+    if (!exerciseFilePromises[exerciseFile]) {
+      exerciseFilePromises[exerciseFile] = fetchExerciseFile(exerciseFile).then(function (data) {
+        delete exerciseFilePromises[exerciseFile];
+        return data;
+      }, function (err) {
+        delete exerciseFilePromises[exerciseFile];
+        throw err;
+      });
+    }
+    return exerciseFilePromises[exerciseFile];
+  }
+
+  async function fetchExerciseFile(exerciseFile) {
+    let data;
+    try {
+      data = await fetchJson(exerciseFile);
+    } catch (err) {
+      exerciseFileState[exerciseFile] = 'failed';
+      throw err;
+    }
+    if (!data || typeof data !== 'object') data = {};
+    exerciseFileState[exerciseFile] = 'ok';
     exerciseFileCache[exerciseFile] = data;
     Object.keys(data).forEach(function (lessonId) {
       if (Array.isArray(data[lessonId])) {
@@ -236,7 +462,11 @@
     if (lessonExercisesCache[lessonId]) return lessonExercisesCache[lessonId];
     const meta = getLessonMeta(lessonId);
     if (!meta) return [];
-    await loadExerciseFile(meta.exerciseFile);
+    try {
+      await loadExerciseFile(meta.exerciseFile);
+    } catch (_) {
+      return [];
+    }
     return lessonExercisesCache[lessonId] || [];
   }
 
@@ -546,6 +776,23 @@
       return;
     }
 
+    if (mode === 'review' || mode === 'diagnostic' || mode === 'translate') {
+      const reviewMeta = mode === 'review' ? getLessonMeta(reviewLessonId) : null;
+      if (numEl) numEl.textContent = mode === 'review' ? '↻' : (mode === 'diagnostic' ? 'DG' : 'RU');
+      if (titleEl) {
+        titleEl.textContent = mode === 'review'
+          ? 'Повтор: ' + (reviewMeta ? reviewMeta.title : '')
+          : (mode === 'diagnostic' ? 'Диагностика уровня' : 'Перевод RU→EN');
+      }
+      if (stepEl) {
+        stepEl.hidden = Boolean(sessionMeta.showingSummary) || !sessionItems.length;
+        stepEl.textContent = (sessionIndex + 1) + ' / ' + sessionItems.length;
+      }
+      if (prevBtn) prevBtn.disabled = true;
+      if (nextBtn) nextBtn.disabled = true;
+      return;
+    }
+
     const meta = getLessonMeta(currentLessonId);
     if (!meta) return;
 
@@ -646,6 +893,8 @@
     if (lessonMenu && !lessonMenu.hidden) return true;
     const tasksMenu = document.getElementById('tasks-dropdown-menu');
     if (tasksMenu && !tasksMenu.hidden) return true;
+    const moreMenu = document.getElementById('action-more-menu');
+    if (moreMenu && !moreMenu.hidden) return true;
     return false;
   }
 
@@ -732,7 +981,8 @@
     const bodyEl = document.getElementById('theory-body');
     if (!bodyEl) return;
 
-    if (badgeEl) badgeEl.textContent = mode === 'dictation' ? 'Dictation' : 'Mixed Exam';
+    const lockBadges = { dictation: 'Dictation', diagnostic: 'Диагностика', translate: 'RU→EN', review: 'Повтор' };
+    if (badgeEl) badgeEl.textContent = lockBadges[mode] || 'Mixed Exam';
     if (levelEl) levelEl.hidden = true;
     if (titleEl) titleEl.textContent = customTitle || 'Theory Hidden';
 
@@ -851,11 +1101,18 @@
      SESSION MANAGEMENT: LESSON / EXAM / MISTAKES / DICTATION
      ======================================================================== */
 
+  /**
+   * Open a lesson in the trainer.
+   * startMode: 'exact' (reload: saved task or Task 1), true (saved task, else first unsolved),
+   *            'restart' (Task 1 of a freshly re-shuffled order), false/undefined (Task 1).
+   */
   async function openLesson(lessonId, startMode) {
     const meta = getLessonMeta(lessonId);
     if (!meta) return;
 
     const mySeq = ++navigationSeq;
+    enterTrainerScreen();
+    syncHash(lessonRouteHash(meta));
     stopExamTimer();
     if (global.SpeechManager) global.SpeechManager.stop();
 
@@ -878,8 +1135,21 @@
     if (stage) stage.innerHTML = '<div class="loading-state">Loading lesson exercises…</div>';
 
     try {
-      const exList = await loadLessonExercises(meta.id);
+      const rawList = await loadLessonExercises(meta.id);
       if (mySeq !== navigationSeq) return;
+
+      if (!rawList.length) {
+        sessionItems = [];
+        sessionStatus = {};
+        sessionIndex = 0;
+        sessionMeta.showingSummary = true;
+        renderComingSoonState(meta);
+        return;
+      }
+
+      // Deterministic per-lesson shuffle: mixed order, but STABLE across reloads (seed = lessonId + replayCount)
+      const replay = (progress.replayCount && progress.replayCount[meta.id]) || 0;
+      const exList = seededShuffle(rawList, meta.id + '#' + replay);
 
       sessionItems = exList.map(function (ex) {
         return {
@@ -905,9 +1175,15 @@
 
       let startIdx = 0;
       const hasPerLessonSaved = progress.lastLessonTasks && typeof progress.lastLessonTasks[meta.id] === 'number';
-      const savedIdx = hasPerLessonSaved
+      let savedIdx = hasPerLessonSaved
         ? progress.lastLessonTasks[meta.id]
         : (prevLessonId === meta.id && typeof progress.lastTaskIndex === 'number' ? progress.lastTaskIndex : null);
+      // Prefer the saved exercise ID (robust to order changes); fall back to the saved index
+      const savedTaskId = isPlainObject(progress.lastLessonTaskIds) ? progress.lastLessonTaskIds[meta.id] : null;
+      if (savedTaskId) {
+        const byId = sessionItems.findIndex(function (it) { return it.exercise.id === savedTaskId; });
+        if (byId !== -1) savedIdx = byId;
+      }
 
       if (startMode === 'exact' && savedIdx !== null && savedIdx >= 0 && savedIdx < sessionItems.length) {
         startIdx = savedIdx;
@@ -934,6 +1210,8 @@
 
   async function openExamSetup() {
     const mySeq = ++navigationSeq;
+    enterTrainerScreen();
+    syncHash('#matrix');
     stopExamTimer();
     closeLessonDropdown();
     closeTasksDropdown();
@@ -955,7 +1233,7 @@
     );
 
     const stage = document.getElementById('exercise-stage');
-    if (stage) stage.innerHTML = '<div class="loading-state">Loading all 300 exercises for Exam Builder…</div>';
+    if (stage) stage.innerHTML = '<div class="loading-state">Loading all exercises for Exam Builder…</div>';
 
     await loadAllExerciseFiles();
     if (mySeq !== navigationSeq) return;
@@ -979,6 +1257,8 @@
 
   async function startMixedExam(customConfig) {
     const mySeq = ++navigationSeq;
+    enterTrainerScreen();
+    syncHash('#matrix');
     stopExamTimer();
     closeLessonDropdown();
     closeTasksDropdown();
@@ -1068,6 +1348,8 @@
 
   async function startMistakesReview(preferredFilter) {
     const mySeq = ++navigationSeq;
+    enterTrainerScreen();
+    syncHash('#mistakes');
     stopExamTimer();
     closeLessonDropdown();
     closeTasksDropdown();
@@ -1166,6 +1448,8 @@
 
   async function startWeakestDrill() {
     const mySeq = ++navigationSeq;
+    enterTrainerScreen();
+    syncHash('#mistakes');
     stopExamTimer();
     closeLessonDropdown();
     closeTasksDropdown();
@@ -1247,6 +1531,8 @@
 
   async function startDictationMode(scope) {
     const mySeq = ++navigationSeq;
+    enterTrainerScreen();
+    syncHash('#dictation');
     stopExamTimer();
     closeLessonDropdown();
     closeTasksDropdown();
@@ -1339,6 +1625,15 @@
       } else if (mode === 'dictation') {
         modeBanner.hidden = false;
         modeBannerLabel.textContent = 'Dictation (' + (dictationScope === 'lesson' ? 'Current Lesson' : 'All Topics') + ')';
+      } else if (mode === 'review') {
+        modeBanner.hidden = false;
+        modeBannerLabel.textContent = 'Повтор урока';
+      } else if (mode === 'diagnostic') {
+        modeBanner.hidden = false;
+        modeBannerLabel.textContent = 'Диагностика (' + sessionItems.length + ')';
+      } else if (mode === 'translate') {
+        modeBanner.hidden = false;
+        modeBannerLabel.textContent = 'RU→EN (' + (translationScope === 'lesson' ? 'урок' : 'все темы') + ')';
       } else {
         modeBanner.hidden = true;
       }
@@ -1417,6 +1712,8 @@
               : it.audioText.slice(0, 46) + (it.audioText.length > 46 ? '…' : '');
           } else if (mode === 'exam' && (st === 'pending' || examConfig.strict)) {
             displayTitle = 'Exam Question #' + (idx + 1);
+          } else if (mode === 'diagnostic') {
+            displayTitle = 'Вопрос ' + (idx + 1) + (it.level ? ' · ' + it.level : '');
           } else {
             displayTitle = it.exercise.taskTitle || ('Task ' + (idx + 1));
           }
@@ -1462,8 +1759,9 @@
     actionBar.hidden = false;
     const isLast = sessionIndex >= sessionItems.length - 1;
     const item = sessionItems[sessionIndex];
-    const isStrictExam = mode === 'exam' && examConfig.strict;
-    const isExamLocked = mode === 'exam' && (sessionMeta.checked || sessionStatus[sessionIndex] !== 'pending');
+    const isStrictExam = isStrictMode();
+    const isExamLocked = isGradeLocked();
+    const noHints = isStrictExam || mode === 'diagnostic';
 
     let nextLabel = mode === 'dictation' ? 'Next Sentence' : 'Next Task';
     if (isLast && mode === 'exam') {
@@ -1474,15 +1772,17 @@
       nextLabel = 'Dictation Summary';
     } else if (isLast && mode === 'lesson') {
       nextLabel = 'Lesson Summary';
+    } else if (isLast && (mode === 'review' || mode === 'diagnostic' || mode === 'translate')) {
+      nextLabel = 'Результаты';
     }
 
     if (btnHint) {
-      const hasHint = mode === 'dictation' ? true : Boolean(item && item.exercise.hint);
-      btnHint.disabled = isStrictExam || !hasHint || sessionMeta.hintVisible || sessionMeta.checked || isExamLocked;
+      const hasHint = mode === 'dictation' ? true : Boolean(item && (item.exercise.hint || item.exercise.ruTrap));
+      btnHint.disabled = noHints || !hasHint || sessionMeta.hintVisible || sessionMeta.checked || isExamLocked;
     }
 
     if (btnShow) {
-      btnShow.disabled = isStrictExam || sessionMeta.checked || isExamLocked;
+      btnShow.disabled = noHints || sessionMeta.checked || isExamLocked;
     }
 
     if (btnCheck) {
@@ -1521,6 +1821,52 @@
     if (btnReset) {
       btnReset.disabled = isExamLocked;
     }
+
+    // Mobile "⋯" overflow menu mirrors Show Answer / Reset / Skip
+    const moreShow = document.getElementById('more-show-answer');
+    const moreReset = document.getElementById('more-reset');
+    const moreSkip = document.getElementById('more-skip');
+    if (moreShow && btnShow) moreShow.disabled = btnShow.disabled;
+    if (moreReset && btnReset) moreReset.disabled = btnReset.disabled;
+    if (moreSkip && btnNext) {
+      moreSkip.disabled = Boolean(btnNext.hidden);
+      moreSkip.textContent = isLast ? nextLabel : 'Skip →';
+    }
+    const moreBtn = document.getElementById('btn-more');
+    if (moreBtn) {
+      const allDisabled = (!moreShow || moreShow.disabled) && (!moreReset || moreReset.disabled) && (!moreSkip || moreSkip.disabled);
+      moreBtn.disabled = allDisabled;
+      if (allDisabled) closeActionMoreMenu();
+    }
+  }
+
+  function closeActionMoreMenu() {
+    const menu = document.getElementById('action-more-menu');
+    const btn = document.getElementById('btn-more');
+    if (menu) menu.hidden = true;
+    if (btn) btn.setAttribute('aria-expanded', 'false');
+  }
+
+  function toggleActionMoreMenu() {
+    const menu = document.getElementById('action-more-menu');
+    const btn = document.getElementById('btn-more');
+    if (!menu || !btn) return;
+    const willOpen = menu.hidden;
+    menu.hidden = !willOpen;
+    btn.setAttribute('aria-expanded', String(willOpen));
+  }
+
+  function isLockedGradingMode() {
+    return mode === 'exam' || mode === 'review' || mode === 'diagnostic';
+  }
+
+  function isStrictMode() {
+    return mode === 'exam' && Boolean(examConfig.strict);
+  }
+
+  /** True when the current task was already graded in a locked-grading mode (exam/review/diagnostic). */
+  function isGradeLocked() {
+    return isLockedGradingMode() && (sessionMeta.checked || sessionStatus[sessionIndex] !== 'pending');
   }
 
   function isCurrentLessonAllSolved() {
@@ -1615,9 +1961,17 @@
     });
   }
 
+  function stopSpeechInput() {
+    const eng = global.ExerciseEngine;
+    if (eng && typeof eng.stopListening === 'function') {
+      try { eng.stopListening(); } catch (_) { /* ignore */ }
+    }
+  }
+
   function renderCurrentSessionExercise(options) {
     const opts = options || {};
     if (global.SpeechManager) global.SpeechManager.stop();
+    stopSpeechInput();
 
     const stage = document.getElementById('exercise-stage');
     if (!stage) return;
@@ -1640,7 +1994,8 @@
 
     const item = sessionItems[sessionIndex];
     const ex = item.exercise;
-    const alreadyExamGraded = mode === 'exam' && Boolean(examRecords[sessionIndex]);
+    const alreadyExamGraded = isLockedGradingMode() && Boolean(examRecords[sessionIndex]);
+    const strictNow = isStrictMode();
 
     sessionMeta.hintVisible = false;
     sessionMeta.checked = alreadyExamGraded;
@@ -1657,20 +2012,26 @@
         progress.lastLessonTasks = {};
       }
       progress.lastLessonTasks[currentLessonId] = sessionIndex;
+      if (!isPlainObject(progress.lastLessonTaskIds)) progress.lastLessonTaskIds = {};
+      if (ex && ex.id) progress.lastLessonTaskIds[currentLessonId] = ex.id;
       saveProgress();
     }
 
     // Update Theory panel depending on mode
     if (mode === 'exam') {
-      if (alreadyExamGraded && !examConfig.strict) {
+      if (alreadyExamGraded && !strictNow) {
         const meta = getLessonMeta(item.lessonId);
         if (meta) renderTheoryForLesson(meta);
       } else {
         renderExamTheoryLock();
       }
-    } else if (mode === 'mistakes') {
+    } else if (mode === 'mistakes' || mode === 'review') {
       const meta = getLessonMeta(item.lessonId);
-      if (meta) renderTheoryForLesson(meta);
+      if (meta && currentTheoryLessonId !== meta.id) renderTheoryForLesson(meta);
+    } else if (mode === 'diagnostic') {
+      renderExamTheoryLock('Диагностика уровня', 'Теория скрыта, пока идёт тест — так результат будет честным. После теста вы получите рекомендацию, с какого урока начать.');
+    } else if (mode === 'translate') {
+      renderExamTheoryLock('Перевод RU→EN', 'Переведите фразу на английский. После проверки откроется правило, к которому она относится.');
     }
 
     stage.innerHTML = '';
@@ -1682,10 +2043,11 @@
     const card = document.createElement('div');
     card.className = 'exercise-card';
 
-    const showSourceMeta = mode === 'mistakes' || (alreadyExamGraded && !examConfig.strict);
+    const showSourceMeta = mode === 'mistakes' || mode === 'review' || (alreadyExamGraded && !strictNow && mode !== 'diagnostic');
     const kickerText = 'Task ' + (sessionIndex + 1) + ' of ' + sessionItems.length;
-    const titleText = (mode === 'exam' && (!alreadyExamGraded || examConfig.strict))
-      ? (global.ExerciseEngine.getTypeLabel(ex.type) + ' — Question ' + (sessionIndex + 1))
+    const hideTitle = (mode === 'exam' && (!alreadyExamGraded || strictNow)) || mode === 'diagnostic' || (mode === 'translate' && !alreadyExamGraded);
+    const titleText = hideTitle
+      ? (global.ExerciseEngine.getTypeLabel(ex.type) + ' — ' + (mode === 'diagnostic' ? 'Вопрос ' : 'Question ') + (sessionIndex + 1))
       : (ex.taskTitle || ('Task ' + (sessionIndex + 1)));
 
     const srsRec = mode === 'mistakes' ? progress.mistakes[ex.id] : null;
@@ -1708,6 +2070,25 @@
       '<h2 class="exercise-title" id="exercise-card-title">' + escapeHtml(titleText) + '</h2>' +
       '<p class="exercise-instruction">' + escapeHtml(ex.instruction || '') + '</p>';
 
+    if (mode === 'translate') {
+      const chips = document.createElement('div');
+      chips.className = 'verbs-filter-chips mode-scope-chips';
+      chips.id = 'translate-scope-chips';
+      chips.innerHTML =
+        '<button type="button" class="filter-chip' + (translationScope === 'all' ? ' active' : '') + '" data-tscope="all">Все уроки</button>' +
+        (currentLessonId
+          ? '<button type="button" class="filter-chip' + (translationScope === 'lesson' ? ' active' : '') + '" data-tscope="lesson">Текущий урок</button>'
+          : '');
+      chips.addEventListener('click', function (e) {
+        const btn = e.target.closest('[data-tscope]');
+        if (!btn) return;
+        const sc = btn.getAttribute('data-tscope');
+        if (sc && sc !== translationScope) startTranslationMode(sc);
+      });
+      const kickerRow = headerEl.querySelector('.exercise-kicker-row');
+      if (kickerRow) kickerRow.appendChild(chips);
+    }
+
     const widgetBox = document.createElement('div');
     widgetBox.className = 'widget-box';
     widgetBox.id = 'active-widget-box';
@@ -1728,8 +2109,8 @@
 
     global.ExerciseEngine.renderWidget(ex, widgetBox, {
       onInteraction: function () {
-        // BUG FIX 2: Never unlock graded exam questions or revealed answers on edit!
-        if (mode === 'exam') return;
+        // BUG FIX 2: Never unlock graded exam/review/diagnostic questions or revealed answers on edit!
+        if (isLockedGradingMode()) return;
         if (sessionMeta.revealed) return;
         if (sessionMeta.checked && sessionStatus[sessionIndex] !== 'solved') {
           sessionMeta.checked = false;
@@ -1741,7 +2122,7 @@
     // If returning to an already-graded exam question, lock & show its recorded state
     if (alreadyExamGraded) {
       const rec = examRecords[sessionIndex];
-      if (examConfig.strict) {
+      if (strictNow) {
         renderStrictRecordedBanner();
       } else {
         renderFeedbackBanner(rec.status === 'solved' ? 'correct' : 'wrong', item, rec.correctDisplay, rec.diffHtml);
@@ -1964,7 +2345,7 @@
      ======================================================================== */
 
   function revealExamTopicIfApplicable(item) {
-    if (mode !== 'exam' || examConfig.strict) return;
+    if (!(mode === 'exam' || mode === 'translate') || isStrictMode()) return;
     const tag = document.getElementById('exercise-source-tag');
     if (tag) tag.hidden = false;
     const titleEl = document.getElementById('exercise-card-title');
@@ -2002,9 +2383,18 @@
       '</div>';
   }
 
-  function renderFeedbackBanner(kind, item, correctDisplay, diffHtml) {
+  function ruTrapHtml(text) {
+    if (!text) return '';
+    return '<div class="rutrap-callout" role="note">' +
+      '<span class="rutrap-label"><span aria-hidden="true">🇷🇺</span> Ловушка</span>' +
+      '<span class="rutrap-text">' + escapeHtml(text) + '</span>' +
+    '</div>';
+  }
+
+  function renderFeedbackBanner(kind, item, correctDisplay, diffHtml, extra) {
     const slot = document.getElementById('feedback-slot');
     if (!slot) return;
+    const opts = extra || {};
 
     const ex = item.exercise || {};
     const audioText = item.audioText || ex.audioText || correctDisplay || '';
@@ -2053,9 +2443,17 @@
         (showAnswerLine
           ? '<div class="feedback-correct-answer">' + answerLabel + '<strong>' + escapeHtml(correctDisplay) + '</strong></div>'
           : '') +
+        (opts.nudge === 'apostrophe'
+          ? '<div class="apostrophe-note feedback-nudge apostrophe-nudge" role="note">Don\'t forget the apostrophe' +
+              ((opts.nudgeWords && opts.nudgeWords.length)
+                ? ': <strong>' + opts.nudgeWords.map(escapeHtml).join(', ') + '</strong>'
+                : (correctDisplay ? ': <strong>' + escapeHtml(correctDisplay) + '</strong>' : '')) +
+            '</div>'
+          : '') +
         (ex.explanation
           ? '<p class="feedback-explanation">' + escapeHtml(ex.explanation) + '</p>'
           : '') +
+        (!isStrictMode() ? ruTrapHtml(ex.ruTrap) : '') +
       '</div>';
 
     const listenBtn = slot.querySelector('#feedback-listen-btn');
@@ -2083,8 +2481,8 @@
       return;
     }
 
-    // Lock already-graded exam questions & revealed tasks
-    if (mode === 'exam' && (sessionMeta.checked || sessionStatus[sessionIndex] !== 'pending')) return;
+    // Lock already-graded exam/review/diagnostic questions & revealed tasks
+    if (isGradeLocked()) return;
     if (sessionMeta.revealed) return;
 
     const item = sessionItems[sessionIndex];
@@ -2094,12 +2492,19 @@
 
     const result = global.ExerciseEngine.checkAnswer(ex, widgetEl);
     if (result.empty) {
-      showToast('Enter or select an answer first.', 'amber');
+      if (result.incomplete) {
+        showToast(ex.type === 'categorize' ? 'Сначала распределите все элементы.' : 'Сначала соедините все пары.', 'amber');
+      } else {
+        showToast('Enter or select an answer first.', 'amber');
+      }
       return;
     }
 
     // FEATURE 2: Typo Nudge on first check (non-strict exam)
-    const isStrictExam = mode === 'exam' && examConfig.strict;
+    const isStrictExam = isStrictMode();
+    // Translation / diagnostic items are not part of the lesson banks: never store them
+    // in progress.completed or the SRS mistakes queue (they would be pruned as orphans).
+    const tracksLessonProgress = mode !== 'translate' && mode !== 'diagnostic';
     if (!result.isCorrect && result.nearTypo && !sessionMeta.typoNudged && !isStrictExam) {
       sessionMeta.typoNudged = true;
       renderTypoNudgeBanner();
@@ -2109,6 +2514,7 @@
     }
 
     sessionMeta.checked = true;
+    hapticFx(result.isCorrect ? 'ok' : 'err');
 
     if (result.isCorrect) {
       sessionStatus[sessionIndex] = 'solved';
@@ -2121,13 +2527,15 @@
         global.AcademyFeatures.recordDailyPractice(progress, 1);
       }
 
-      progress.completed[ex.id] = {
-        lessonId: item.lessonId,
-        solvedAt: Date.now()
-      };
+      if (tracksLessonProgress) {
+        progress.completed[ex.id] = {
+          lessonId: item.lessonId,
+          solvedAt: Date.now()
+        };
+      }
 
-      // SRS advancement: clean first-try solve in Mistakes Review OR Lesson mode
-      if ((mode === 'mistakes' || mode === 'lesson') && !sessionMeta.revealed && !sessionMeta.hadWrongAttempt && progress.mistakes[ex.id]) {
+      // SRS advancement: clean first-try solve in Mistakes Review / Lesson / Lesson Review mode
+      if ((mode === 'mistakes' || mode === 'lesson' || mode === 'review') && !sessionMeta.revealed && !sessionMeta.hadWrongAttempt && progress.mistakes[ex.id]) {
         if (global.AcademyFeatures) {
           const srsRes = global.AcademyFeatures.advanceMistakeSRS(progress, ex.id);
           if (srsRes) {
@@ -2143,7 +2551,7 @@
         }
       }
 
-      if (mode === 'exam') {
+      if (isLockedGradingMode()) {
         examRecords[sessionIndex] = {
           status: 'solved',
           userDisplay: result.userDisplay || '',
@@ -2153,12 +2561,13 @@
       }
 
       saveProgress();
+      if (tracksLessonProgress) maybeScheduleLessonReview(item.lessonId);
 
       if (isStrictExam) {
         renderStrictRecordedBanner();
       } else {
         revealExamTopicIfApplicable(item);
-        renderFeedbackBanner('correct', item, result.correctDisplay, '');
+        renderFeedbackBanner('correct', item, result.correctDisplay, '', { nudge: result.nudge, nudgeWords: result.nudgeWords });
         ensureLessonCompleteBanner(document.getElementById('exercise-stage'));
 
         // Optional Auto-read on correct answer
@@ -2172,7 +2581,9 @@
       sessionStatus[sessionIndex] = 'wrong';
       progress.streak = 0;
 
-      if (global.AcademyFeatures) {
+      if (!tracksLessonProgress) {
+        // no SRS record for translation / diagnostic items
+      } else if (global.AcademyFeatures) {
         global.AcademyFeatures.recordMistakeWrong(progress, ex.id, item.lessonId);
       } else {
         const prev = progress.mistakes[ex.id];
@@ -2185,7 +2596,7 @@
         };
       }
 
-      if (mode === 'exam') {
+      if (isLockedGradingMode()) {
         examRecords[sessionIndex] = {
           status: 'wrong',
           userDisplay: result.userDisplay || '',
@@ -2212,29 +2623,35 @@
 
   function handleShowHint() {
     if (sessionMeta.showingSummary || mode === 'exam-setup' || !sessionItems.length) return;
-    if (mode === 'exam' && examConfig.strict) return;
+    if (isStrictMode() || mode === 'diagnostic') return;
     if (mode === 'dictation') {
       handleDictationHint();
       return;
     }
     const item = sessionItems[sessionIndex];
     const hint = item.exercise.hint;
+    const ruTrap = item.exercise.ruTrap;
     const hintSlot = document.getElementById('hint-slot');
-    if (!hint || !hintSlot) return;
+    if ((!hint && !ruTrap) || !hintSlot) return;
 
     sessionMeta.hintVisible = true;
+    hapticFx('tap');
     hintSlot.hidden = false;
     hintSlot.innerHTML =
-      '<div class="hint-box">' +
-        '<span class="hint-box-label">Hint:</span>' +
-        '<span>' + escapeHtml(hint) + '</span>' +
-      '</div>';
+      (hint
+        ? '<div class="hint-box">' +
+            '<span class="hint-box-label">Hint:</span>' +
+            '<span>' + escapeHtml(hint) + '</span>' +
+          '</div>'
+        : '') +
+      ruTrapHtml(ruTrap);
     updateActionBarState();
   }
 
   function handleShowAnswer() {
     if (sessionMeta.showingSummary || mode === 'exam-setup' || !sessionItems.length) return;
-    if (mode === 'exam' && (examConfig.strict || sessionMeta.checked || sessionStatus[sessionIndex] !== 'pending')) return;
+    if (isStrictMode() || mode === 'diagnostic' || isGradeLocked()) return;
+    if (sessionMeta.checked && sessionStatus[sessionIndex] === 'solved') return;
     if (mode === 'dictation') {
       handleDictationShowAnswer();
       return;
@@ -2251,8 +2668,8 @@
     progress.streak = 0;
 
     if (sessionStatus[sessionIndex] !== 'solved') {
-      sessionStatus[sessionIndex] = mode === 'exam' ? 'wrong' : 'revealed';
-      if (!progress.mistakes[ex.id]) {
+      sessionStatus[sessionIndex] = isLockedGradingMode() ? 'wrong' : 'revealed';
+      if (mode !== 'translate' && !progress.mistakes[ex.id]) {
         if (global.AcademyFeatures) {
           global.AcademyFeatures.recordMistakeWrong(progress, ex.id, item.lessonId);
         } else {
@@ -2267,7 +2684,7 @@
       }
     }
 
-    if (mode === 'exam') {
+    if (isLockedGradingMode()) {
       examRecords[sessionIndex] = {
         status: 'wrong',
         userDisplay: '(revealed)',
@@ -2287,10 +2704,10 @@
 
   function handleResetExercise() {
     if (sessionMeta.showingSummary || mode === 'exam-setup' || !sessionItems.length) return;
-    if (mode === 'exam' && (sessionMeta.checked || sessionStatus[sessionIndex] !== 'pending')) return;
+    if (isGradeLocked()) return;
 
     // BUG FIX 2: Keep hadWrongAttempt in Mistakes Review so Reset cannot cheat SRS mastery!
-    const preserveWrong = mode === 'mistakes' && sessionMeta.hadWrongAttempt;
+    const preserveWrong = (mode === 'mistakes' || mode === 'lesson') && sessionMeta.hadWrongAttempt;
     renderCurrentSessionExercise({ preserveWrongAttempt: preserveWrong });
   }
 
@@ -2384,6 +2801,7 @@
             (it.exercise.explanation
               ? '<p class="exam-missed-exp">' + escapeHtml(it.exercise.explanation) + '</p>'
               : '') +
+            ruTrapHtml(it.exercise.ruTrap) +
           '</div>'
         );
       }).filter(Boolean).join('');
@@ -2495,6 +2913,12 @@
       stage.querySelector('#summary-back-lesson-btn').addEventListener('click', function () {
         openLesson(currentLessonId || flatLessons[0].id, 'exact');
       });
+    } else if (mode === 'review') {
+      renderReviewSummary(stage, solved, total);
+    } else if (mode === 'diagnostic') {
+      renderDiagnosticSummary(stage);
+    } else if (mode === 'translate') {
+      renderTranslationSummary(stage, solved, total, accuracy);
     } else {
       // Lesson summary
       const meta = getLessonMeta(currentLessonId);
@@ -2522,6 +2946,8 @@
               ? '<button type="button" class="btn btn-primary" id="summary-next-lesson-btn">Continue to Lesson ' + String(nextLesson.number).padStart(2, '0') + ': ' + escapeHtml(nextLesson.title) + ' →</button>'
               : '<button type="button" class="btn btn-primary" id="summary-exam-btn">Start Final Mixed Exam →</button>') +
             '<button type="button" class="btn btn-secondary" id="summary-review-lesson-btn">Review Tasks</button>' +
+            (allDone ? '<button type="button" class="btn btn-ghost" id="summary-replay-lesson-btn">Пройти ещё раз</button>' : '') +
+            '<button type="button" class="btn btn-ghost" id="summary-course-btn">К курсу</button>' +
           '</div>' +
         '</div>';
 
@@ -2536,6 +2962,11 @@
       stage.querySelector('#summary-review-lesson-btn').addEventListener('click', function () {
         sessionIndex = 0;
         renderCurrentSessionExercise();
+      });
+      const replayBtn = stage.querySelector('#summary-replay-lesson-btn');
+      if (replayBtn) replayBtn.addEventListener('click', function () { replayLesson(meta.id); });
+      stage.querySelector('#summary-course-btn').addEventListener('click', function () {
+        navigateTo('#course/' + encodeURIComponent(meta.moduleId));
       });
     }
 
@@ -2630,17 +3061,1147 @@
   }
 
   /* ========================================================================
+     HASH ROUTER & SCREEN SWITCHING
+     ======================================================================== */
+
+  const STABLE_ROUTE_RE = /^#(dashboard|courses|roadmap|cheatsheet|matrix|mistakes|course\/[^/]+|trainer\/[^/]+\/[^/]+)$/;
+  const ROUTE_TITLES = {
+    dashboard: 'Моё обучение',
+    courses: 'Курсы',
+    roadmap: 'Карта обучения',
+    cheatsheet: 'Шпаргалка',
+    matrix: 'Матрица навыков',
+    mistakes: 'Повторение ошибок',
+    dictation: 'Диктант',
+    diagnostic: 'Диагностика уровня',
+    translate: 'Перевод RU→EN',
+    review: 'Повтор урока'
+  };
+
+  function parseRoute(hash) {
+    let raw = String(hash || '').replace(/^#\/?/, '');
+    const query = {};
+    const qIdx = raw.indexOf('?');
+    if (qIdx !== -1) {
+      raw.slice(qIdx + 1).split('&').forEach(function (pair) {
+        const kv = pair.split('=');
+        if (!kv[0]) return;
+        try { query[decodeURIComponent(kv[0])] = decodeURIComponent(kv[1] || ''); } catch (_) { /* ignore */ }
+      });
+      raw = raw.slice(0, qIdx);
+    }
+    const parts = raw.split('/').filter(function (p) { return p !== ''; }).map(function (p) {
+      try { return decodeURIComponent(p); } catch (_) { return p; }
+    });
+    const name = parts.length ? parts[0] : '';
+    return { name: name, params: parts.slice(1), hash: '#' + raw, query: query };
+  }
+
+  function isKnownRoute(route) {
+    if (!route || !route.name) return false;
+    switch (route.name) {
+      case 'dashboard':
+      case 'courses':
+      case 'roadmap':
+      case 'cheatsheet':
+      case 'matrix':
+      case 'mistakes':
+      case 'dictation':
+      case 'diagnostic':
+      case 'translate':
+        return true;
+      case 'course':
+        return Boolean(curriculum && (curriculum.modules || []).some(function (m) { return m.id === route.params[0]; }));
+      case 'trainer':
+        return Boolean(getLessonMeta(route.params[1]) || getLessonMeta(route.params[0]));
+      case 'review':
+        return Boolean(getLessonMeta(route.params[0]));
+      default:
+        return false;
+    }
+  }
+
+  function lessonRouteHash(meta) {
+    return '#trainer/' + encodeURIComponent(meta.moduleId) + '/' + encodeURIComponent(meta.id);
+  }
+
+  function rememberRoute(hash) {
+    if (!STABLE_ROUTE_RE.test(hash)) return;
+    if (progress.lastRoute === hash) return;
+    progress.lastRoute = hash;
+    saveProgress();
+  }
+
+  /** Reflect the active screen/mode in the URL without triggering the router. */
+  function syncHash(hash) {
+    if (global.location.hash !== hash) {
+      try {
+        global.history.pushState(null, '', hash);
+      } catch (_) {
+        // history API unavailable (exotic sandbox): skip URL sync silently
+      }
+    }
+    rememberRoute(hash);
+    currentRoute = parseRoute(hash);
+  }
+
+  /** Navigate to a hash route. opts.force re-runs the route even if the hash is unchanged. */
+  function navigateTo(hash, opts) {
+    const o = opts || {};
+    if (!hash) return;
+    if (global.location.hash === hash) {
+      if (o.force || currentRoute.hash !== hash) handleRoute(parseRoute(hash));
+      return;
+    }
+    if (o.replace) {
+      try {
+        global.history.replaceState(null, '', hash);
+      } catch (_) { /* ignore */ }
+      handleRoute(parseRoute(hash));
+      return;
+    }
+    global.location.hash = hash; // fires hashchange -> handleRoute
+  }
+
+  function setDocumentTitle(label) {
+    document.title = (label ? label + ' — ' : '') + 'English Grammar Academy';
+  }
+
+  function updateTopnavActive(routeName) {
+    const map = { course: 'courses' };
+    const key = map[routeName] || routeName;
+    document.querySelectorAll('#topnav .topnav-link').forEach(function (a) {
+      const on = a.getAttribute('data-nav') === key;
+      a.classList.toggle('active', on);
+      if (on) a.setAttribute('aria-current', 'page');
+      else a.removeAttribute('aria-current');
+    });
+    const myBtn = document.getElementById('my-learning-btn');
+    if (myBtn) myBtn.classList.toggle('active-mode', routeName === 'dashboard');
+  }
+
+  function enterTrainerScreen() {
+    viewSeq += 1; // cancel any pending app-screen render
+    if (currentScreen === 'trainer') return;
+    currentScreen = 'trainer';
+    document.body.classList.add('screen-trainer');
+    document.body.classList.remove('screen-app');
+    const sv = document.getElementById('screen-view');
+    const ws = document.getElementById('workspace');
+    if (sv) sv.hidden = true;
+    if (ws) ws.hidden = false;
+    updateTopnavActive(null);
+    applyLayoutPreferences();
+  }
+
+  function showAppScreen() {
+    navigationSeq += 1; // cancel any pending trainer load
+    stopExamTimer();
+    stopSpeechInput();
+    if (global.SpeechManager) global.SpeechManager.stop();
+    closeLessonDropdown();
+    closeTasksDropdown();
+    closeActionMoreMenu();
+    if (currentScreen !== 'app') {
+      currentScreen = 'app';
+      document.body.classList.add('screen-app');
+      document.body.classList.remove('screen-trainer');
+      const ws = document.getElementById('workspace');
+      if (ws) ws.hidden = true;
+      const backdrop = document.getElementById('theory-backdrop');
+      if (backdrop) backdrop.hidden = true;
+    }
+    const sv = document.getElementById('screen-view');
+    if (sv) sv.hidden = false;
+  }
+
+  function handleRoute(route) {
+    if (!curriculum || !flatLessons.length) return;
+    closeLessonDropdown();
+    closeTasksDropdown();
+    closeActionMoreMenu();
+
+    // Command palette deep links: #dashboard?start=diagnostic|translate|review
+    if (route.query && route.query.start) {
+      const start = route.query.start;
+      if (start === 'diagnostic' || start === 'translate') {
+        navigateTo('#' + start, { replace: true });
+        return;
+      }
+      if (start === 'review') {
+        const due = getDueReviewIds();
+        if (due.length) {
+          navigateTo('#review/' + encodeURIComponent(due[0]), { replace: true });
+        } else {
+          showToast('Сегодня нет уроков для повтора.', 'amber');
+          navigateTo('#dashboard', { replace: true });
+        }
+        return;
+      }
+    }
+
+    if (!isKnownRoute(route)) {
+      navigateTo('#dashboard', { replace: true });
+      return;
+    }
+    currentRoute = route;
+    setDocumentTitle(ROUTE_TITLES[route.name] || '');
+
+    switch (route.name) {
+      case 'dashboard':
+      case 'courses':
+      case 'roadmap':
+      case 'cheatsheet':
+      case 'course':
+        renderAppRoute(route);
+        return;
+      case 'trainer': {
+        const meta = getLessonMeta(route.params[1]) || getLessonMeta(route.params[0]);
+        setDocumentTitle(meta ? meta.title : '');
+        if (currentScreen === 'trainer' && mode === 'lesson' && currentLessonId === meta.id && sessionItems.length && !sessionMeta.showingSummary) {
+          rememberRoute(lessonRouteHash(meta));
+          return;
+        }
+        openLesson(meta.id, true);
+        return;
+      }
+      case 'matrix':
+        openExamSetup();
+        return;
+      case 'mistakes':
+        startMistakesReview();
+        return;
+      case 'dictation':
+        startDictationMode(dictationScope);
+        return;
+      case 'diagnostic':
+        startDiagnostic();
+        return;
+      case 'translate':
+        startTranslationMode();
+        return;
+      case 'review':
+        startLessonReview(route.params[0]);
+        return;
+      default:
+        navigateTo('#dashboard', { replace: true });
+    }
+  }
+
+  function exitCurrentMode() {
+    if (mode === 'review' && reviewLessonId) {
+      const meta = getLessonMeta(reviewLessonId);
+      navigateTo(meta ? '#course/' + encodeURIComponent(meta.moduleId) : '#dashboard');
+      return;
+    }
+    if (mode === 'diagnostic' || mode === 'translate') {
+      navigateTo('#dashboard');
+      return;
+    }
+    if (currentLessonId && getLessonMeta(currentLessonId)) {
+      openLesson(currentLessonId, 'exact');
+    } else {
+      navigateTo('#dashboard');
+    }
+  }
+
+  /* ========================================================================
+     APP SCREENS (Dashboard / Courses / Course / Roadmap / Cheatsheet)
+     ======================================================================== */
+
+  let cheatsheetState = { status: 'loading', html: '', lang: 'en' };
+
+  function lessonStats(lessonId) {
+    const meta = getLessonMeta(lessonId);
+    const list = lessonExercisesCache[lessonId];
+    const total = Array.isArray(list) ? list.length : 0;
+    let done = 0;
+    if (total) {
+      list.forEach(function (ex) {
+        if (ex && progress.completed[ex.id]) done += 1;
+      });
+    }
+    const st = meta ? exerciseFileState[meta.exerciseFile] : 'failed';
+    const available = st === 'failed' ? false : (st === 'ok' ? total > 0 : true);
+    return { done: done, total: total, available: available };
+  }
+
+  function isLessonComplete(lessonId) {
+    const s = lessonStats(lessonId);
+    return s.total > 0 && s.done >= s.total;
+  }
+
+  function moduleStats(moduleId) {
+    const lessons = flatLessons.filter(function (l) { return l.moduleId === moduleId; });
+    let done = 0;
+    let total = 0;
+    let available = false;
+    let lessonsDone = 0;
+    lessons.forEach(function (l) {
+      const s = lessonStats(l.id);
+      done += s.done;
+      total += s.total;
+      if (s.available) available = true;
+      if (s.total > 0 && s.done >= s.total) lessonsDone += 1;
+    });
+    return { done: done, total: total, available: available, lessonsDone: lessonsDone, lessonsTotal: lessons.length };
+  }
+
+  function resumeLesson() {
+    if (!flatLessons.length) return null;
+    const last = progress.lastLessonId ? getLessonMeta(progress.lastLessonId) : null;
+    const start = last ? last.flatIndex : 0;
+    for (let k = 0; k < flatLessons.length; k += 1) {
+      const l = flatLessons[(start + k) % flatLessons.length];
+      if (lessonStats(l.id).available && !isLessonComplete(l.id)) return l;
+    }
+    return last || flatLessons[0];
+  }
+
+  function moduleResumeLesson(moduleId) {
+    const lessons = flatLessons.filter(function (l) { return l.moduleId === moduleId; });
+    if (!lessons.length) return null;
+    const last = progress.lastLessonId ? getLessonMeta(progress.lastLessonId) : null;
+    if (last && last.moduleId === moduleId && lessonStats(last.id).available && !isLessonComplete(last.id)) return last;
+    const next = lessons.find(function (l) { return lessonStats(l.id).available && !isLessonComplete(l.id); });
+    return next || lessons[0];
+  }
+
+  function reviewInfo(lessonId) {
+    const rec = progress.lessonReviews && progress.lessonReviews[lessonId];
+    if (!rec) return null;
+    if ((Number(rec.box) || 0) >= 4) return { status: 'mastered', days: 0 };
+    const d = daysUntil(rec.due);
+    return d <= 0 ? { status: 'due', days: d } : { status: 'scheduled', days: d };
+  }
+
+  function getDueReviewIds() {
+    const fn = featureFn('getDueLessonReviews');
+    let ids = null;
+    if (fn) {
+      try { ids = fn(progress); } catch (_) { ids = null; }
+    }
+    if (!Array.isArray(ids)) {
+      ids = Object.keys(progress.lessonReviews || {}).filter(function (lid) {
+        const info = reviewInfo(lid);
+        return info && info.status === 'due';
+      }).sort(function (a, b) {
+        return daysUntil(progress.lessonReviews[a].due) - daysUntil(progress.lessonReviews[b].due);
+      });
+    }
+    return ids.filter(function (lid) { return Boolean(getLessonMeta(lid)); });
+  }
+
+  function getUpcomingReviews() {
+    return Object.keys(progress.lessonReviews || {}).map(function (lid) {
+      const info = reviewInfo(lid);
+      return info && info.status === 'scheduled' && getLessonMeta(lid) ? { lessonId: lid, days: info.days } : null;
+    }).filter(Boolean).sort(function (a, b) { return a.days - b.days; });
+  }
+
+  function getMistakeCountsSafe() {
+    const fn = featureFn('getMistakeCounts');
+    if (fn) return fn(progress);
+    const n = Object.keys(progress.mistakes || {}).length;
+    return { due: n, total: n };
+  }
+
+  function buildViewCtx() {
+    return {
+      curriculum: curriculum,
+      flatLessons: flatLessons,
+      progress: progress,
+      escapeHtml: escapeHtml,
+      lessonStats: lessonStats,
+      moduleStats: moduleStats,
+      totals: getOverallTotals,
+      resumeLesson: resumeLesson,
+      moduleResumeLesson: moduleResumeLesson,
+      reviewInfo: reviewInfo,
+      dueReviews: getDueReviewIds,
+      upcomingReviews: getUpcomingReviews,
+      mistakeCounts: getMistakeCountsSafe,
+      todayCount: function () {
+        const fn = featureFn('getTodayCount');
+        return fn ? (Number(fn(progress)) || 0) : 0;
+      },
+      dailyGoal: function () { return Number(progress.dailyGoal) || 15; },
+      dailyStreak: function () {
+        const fn = featureFn('getDailyStreak');
+        return fn ? (Number(fn(progress)) || 0) : 0;
+      },
+      heatmapCells: function (weeks) {
+        const fn = featureFn('buildHeatmapCells');
+        try { return fn ? fn(progress, weeks) : []; } catch (_) { return []; }
+      }
+    };
+  }
+
+  function drawAppView(route) {
+    const container = document.getElementById('screen-view');
+    if (!container) return;
+    const views = global.AcademyViews;
+    if (!views) {
+      container.innerHTML = '<div class="app-page"><div class="summary-card error-card"><h2>Interface failed to load</h2><p>js/views.js is missing.</p></div></div>';
+      return;
+    }
+    const ctx = buildViewCtx();
+    switch (route.name) {
+      case 'dashboard':
+        views.renderDashboard(container, ctx);
+        break;
+      case 'courses':
+        views.renderCourses(container, ctx);
+        break;
+      case 'course':
+        views.renderCourse(container, ctx, route.params[0]);
+        {
+          const mod = (curriculum.modules || []).find(function (m) { return m.id === route.params[0]; });
+          if (mod) setDocumentTitle(String(mod.title).replace(/^\s*\d+\.\s*/, ''));
+        }
+        break;
+      case 'roadmap':
+        views.renderRoadmap(container, ctx);
+        break;
+      case 'cheatsheet':
+        views.renderCheatsheet(container, ctx, cheatsheetState);
+        break;
+      default:
+        break;
+    }
+  }
+
+  async function renderAppRoute(route) {
+    showAppScreen();
+    const mySeq = ++viewSeq;
+    rememberRoute(route.hash);
+    updateTopnavActive(route.name);
+    updateGlobalStatsUI();
+
+    const container = document.getElementById('screen-view');
+    drawAppView(route);
+    if (container) container.scrollTop = 0;
+
+    if (route.name === 'cheatsheet') {
+      loadCheatsheet(mySeq);
+      return;
+    }
+
+    const needsLoad = (curriculum.modules || []).some(function (m) {
+      return !exerciseFileState[m.exerciseFile];
+    });
+    if (!needsLoad) return;
+    await loadAllExerciseFiles();
+    if (mySeq !== viewSeq || currentScreen !== 'app') return;
+    pruneOrphanedMistakes();
+    backfillLessonReviews();
+    const prevScroll = container ? container.scrollTop : 0;
+    drawAppView(route);
+    if (container) container.scrollTop = prevScroll;
+    updateGlobalStatsUI();
+  }
+
+  /** Re-render the visible app screen (e.g. after settings / backup changes). */
+  function refreshAppScreen() {
+    if (currentScreen !== 'app' || !curriculum) return;
+    const container = document.getElementById('screen-view');
+    const prevScroll = container ? container.scrollTop : 0;
+    drawAppView(currentRoute);
+    if (container) container.scrollTop = prevScroll;
+    updateGlobalStatsUI();
+  }
+
+  async function loadCheatsheet(mySeq) {
+    const lang = progress.theoryLang === 'ru' ? 'ru' : 'en';
+    const extras = (curriculum && curriculum.extras) || {};
+    const enPath = extras.cheatsheetFile || 'rules/cheatsheet.md';
+    const ruPath = extras.cheatsheetFileRu || 'rules/ru/cheatsheet.md';
+    cheatsheetState = { status: 'loading', html: '', lang: lang };
+    drawAppView(currentRoute);
+
+    const candidates = lang === 'ru' ? [ruPath, enPath] : [enPath];
+    let md = null;
+    for (let i = 0; i < candidates.length && md === null; i += 1) {
+      const path = candidates[i];
+      if (ruleCache[path]) {
+        md = ruleCache[path];
+        break;
+      }
+      try {
+        md = await fetchText(path);
+        ruleCache[path] = md;
+      } catch (_) {
+        md = null;
+      }
+    }
+    if (mySeq !== viewSeq || currentScreen !== 'app' || currentRoute.name !== 'cheatsheet') return;
+    cheatsheetState = md !== null && global.MarkdownParser
+      ? { status: 'ok', html: global.MarkdownParser.render(md), lang: lang }
+      : { status: 'missing', html: '', lang: lang };
+    drawAppView(currentRoute);
+  }
+
+  function runViewAction(action, arg, el) {
+    switch (action) {
+      case 'review':
+        if (arg) navigateTo('#review/' + encodeURIComponent(arg));
+        break;
+      case 'replay':
+        if (arg) replayLesson(arg);
+        break;
+      case 'module-exam':
+        if (arg) startModuleExam(arg);
+        break;
+      case 'verbs':
+        if (global.IrregularVerbs) global.IrregularVerbs.open();
+        break;
+      case 'stats':
+        if (global.AcademyFeatures) global.AcademyFeatures.openStatsModal();
+        break;
+      case 'haptics':
+        progress.haptics = Boolean(el && el.checked);
+        saveProgress();
+        syncHaptics();
+        if (progress.haptics) hapticFx('tap');
+        showToast(progress.haptics ? 'Вибрация включена' : 'Вибрация выключена');
+        break;
+      case 'theory-lang':
+        setTheoryLang(arg === 'ru' ? 'ru' : 'en').then(refreshAppScreen);
+        break;
+      case 'cheatsheet-lang':
+        setTheoryLang(arg === 'ru' ? 'ru' : 'en').then(function () {
+          if (currentRoute.name === 'cheatsheet') loadCheatsheet(viewSeq);
+        });
+        break;
+      case 'print':
+        try { global.print(); } catch (_) { /* ignore */ }
+        break;
+      default:
+        break;
+    }
+  }
+
+  function startModuleExam(moduleId) {
+    const mod = curriculum && (curriculum.modules || []).find(function (m) { return m.id === moduleId; });
+    if (!mod) return;
+    startMixedExam({
+      selectedModules: [mod.id],
+      level: 'all',
+      count: 15,
+      strict: false,
+      timed: false
+    });
+  }
+
+  /** «Пройти ещё раз»: new deterministic order (replayCount + 1) and start at Task 1. */
+  function replayLesson(lessonId) {
+    const meta = getLessonMeta(lessonId);
+    if (!meta) return;
+    if (!isPlainObject(progress.replayCount)) progress.replayCount = {};
+    progress.replayCount[meta.id] = (Number(progress.replayCount[meta.id]) || 0) + 1;
+    if (progress.lastLessonTasks) delete progress.lastLessonTasks[meta.id];
+    if (isPlainObject(progress.lastLessonTaskIds)) delete progress.lastLessonTaskIds[meta.id];
+    saveProgress();
+    showToast('Задания перемешаны — начинаем с первого');
+    openLesson(meta.id, 'restart');
+  }
+
+  function makeSessionItem(meta, ex, extra) {
+    return Object.assign({
+      exercise: ex,
+      lessonId: meta ? meta.id : null,
+      lessonTitle: meta ? meta.title : '',
+      lessonNumber: meta ? meta.number : 0,
+      level: meta ? meta.level : '',
+      ruleFile: meta ? meta.ruleFile : ''
+    }, extra || {});
+  }
+
+  function resetSessionForMode(newMode) {
+    stopExamTimer();
+    closeLessonDropdown();
+    closeTasksDropdown();
+    closeActionMoreMenu();
+    if (global.SpeechManager) global.SpeechManager.stop();
+    mode = newMode;
+    sessionItems = [];
+    sessionIndex = 0;
+    sessionStatus = {};
+    examRecords = {};
+    sessionMeta.showingSummary = true;
+    renderPracticeChrome();
+    updateActionBarState();
+    updateTopbarLessonInfo();
+    updateGlobalStatsUI();
+  }
+
+  function renderInfoCard(stage, title, text, buttons) {
+    stage.innerHTML =
+      '<div class="summary-card">' +
+        '<div class="summary-header">' +
+          '<div class="summary-badge-icon">⏳</div>' +
+          '<div><h2>' + escapeHtml(title) + '</h2><p>' + escapeHtml(text) + '</p></div>' +
+        '</div>' +
+        '<div class="summary-actions">' +
+          buttons.map(function (b, i) {
+            return '<button type="button" class="btn ' + (i === 0 ? 'btn-primary' : 'btn-secondary') + '" data-info-btn="' + i + '">' + escapeHtml(b.label) + '</button>';
+          }).join('') +
+        '</div>' +
+      '</div>';
+    stage.querySelectorAll('[data-info-btn]').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        const b = buttons[Number(btn.getAttribute('data-info-btn'))];
+        if (b && b.onClick) b.onClick();
+      });
+    });
+  }
+
+  function renderComingSoonState(meta) {
+    const stage = document.getElementById('exercise-stage');
+    sessionMeta.showingSummary = true;
+    if (stage) {
+      renderInfoCard(stage, 'Скоро', 'Задания для урока «' + (meta ? meta.title : '') + '» ещё готовятся. Теория уже доступна слева.', [
+        { label: 'К курсу', onClick: function () { navigateTo(meta ? '#course/' + encodeURIComponent(meta.moduleId) : '#courses'); } },
+        { label: 'Моё обучение', onClick: function () { navigateTo('#dashboard'); } }
+      ]);
+    }
+    renderPracticeChrome();
+    updateTopbarLessonInfo();
+    updateActionBarState();
+  }
+
+  function renderExtrasMissing(title) {
+    const stage = document.getElementById('exercise-stage');
+    sessionMeta.showingSummary = true;
+    if (stage) {
+      renderInfoCard(stage, title + ': скоро', 'Этот режим появится, как только будут готовы данные. Загляните чуть позже!', [
+        { label: 'Моё обучение', onClick: function () { navigateTo('#dashboard'); } }
+      ]);
+    }
+    renderPracticeChrome();
+    updateTopbarLessonInfo();
+    updateActionBarState();
+  }
+
+  async function loadExtrasJson(key, fallbackPath) {
+    const path = (curriculum && curriculum.extras && curriculum.extras[key]) || fallbackPath;
+    if (extrasCache[path]) return extrasCache[path];
+    const data = await fetchJson(path);
+    extrasCache[path] = data;
+    return data;
+  }
+
+  /* ========================================================================
+     LESSON REVIEWS (spaced lesson repetition: 3 → 7 → 14 → 30 days)
+     ======================================================================== */
+
+  function fallbackScheduleLessonReview(lessonId) {
+    if (!isPlainObject(progress.lessonReviews)) progress.lessonReviews = {};
+    if (progress.lessonReviews[lessonId]) return;
+    progress.lessonReviews[lessonId] = {
+      box: 0,
+      due: addDaysKey(LESSON_REVIEW_FALLBACK_INTERVALS[0]),
+      lastScore: null,
+      history: []
+    };
+  }
+
+  function scheduleReview(lessonId) {
+    const fn = featureFn('scheduleLessonReview');
+    if (fn) {
+      try {
+        fn(progress, lessonId);
+      } catch (_) {
+        fallbackScheduleLessonReview(lessonId);
+      }
+    } else {
+      fallbackScheduleLessonReview(lessonId);
+    }
+    if (!isPlainObject(progress.lessonReviews)) progress.lessonReviews = {};
+  }
+
+  /** Call after a task is solved: schedules the first lesson review when the lesson is 100% complete for the first time. */
+  function maybeScheduleLessonReview(lessonId) {
+    if (!lessonId) return;
+    const list = lessonExercisesCache[lessonId];
+    if (!Array.isArray(list) || !list.length) return;
+    if (!list.every(function (ex) { return Boolean(progress.completed[ex.id]); })) return;
+    if (progress.lessonReviews && progress.lessonReviews[lessonId]) return;
+    scheduleReview(lessonId);
+    if (progress.lessonReviews && progress.lessonReviews[lessonId]) {
+      saveProgress();
+      showToast('Урок пройден — повтор через 3 дня');
+    }
+  }
+
+  /** Silently schedule reviews for lessons completed before lesson reviews existed (v8 users). */
+  function backfillLessonReviews() {
+    let changed = false;
+    flatLessons.forEach(function (l) {
+      if (progress.lessonReviews && progress.lessonReviews[l.id]) return;
+      if (!isLessonComplete(l.id)) return;
+      scheduleReview(l.id);
+      changed = true;
+    });
+    if (changed) saveProgress();
+  }
+
+  function fallbackRecordReview(lessonId, correct, total) {
+    if (!isPlainObject(progress.lessonReviews)) progress.lessonReviews = {};
+    const rec = progress.lessonReviews[lessonId] || { box: 0, due: dateKey(new Date()), lastScore: null, history: [] };
+    const score = total > 0 ? correct / total : 0;
+    const passed = score >= 0.8;
+    rec.box = passed ? Math.min(4, (Number(rec.box) || 0) + 1) : 0;
+    const mastered = rec.box >= 4;
+    const nextDays = mastered ? null : (passed ? LESSON_REVIEW_FALLBACK_INTERVALS[rec.box] : 1);
+    if (!mastered) rec.due = addDaysKey(nextDays);
+    rec.lastScore = Math.round(score * 100);
+    rec.history = (Array.isArray(rec.history) ? rec.history : []).concat([{ date: dateKey(new Date()), correct: correct, total: total }]).slice(-20);
+    progress.lessonReviews[lessonId] = rec;
+    return { passed: passed, nextDays: nextDays, mastered: mastered };
+  }
+
+  async function startLessonReview(lessonId) {
+    const meta = getLessonMeta(lessonId);
+    if (!meta) {
+      navigateTo('#dashboard', { replace: true });
+      return;
+    }
+    const mySeq = ++navigationSeq;
+    enterTrainerScreen();
+    syncHash('#review/' + encodeURIComponent(meta.id));
+    resetSessionForMode('review');
+    reviewLessonId = meta.id;
+    currentLessonId = meta.id;
+    reviewRecorded = false;
+    reviewResult = null;
+    updateTopbarLessonInfo();
+
+    const stage = document.getElementById('exercise-stage');
+    if (stage) stage.innerHTML = '<div class="loading-state">Готовим повтор урока…</div>';
+    renderTheoryForLesson(meta);
+
+    const list = await loadLessonExercises(meta.id);
+    if (mySeq !== navigationSeq) return;
+    if (!list.length) {
+      renderComingSoonState(meta);
+      return;
+    }
+
+    const picked = randomShuffle(list).slice(0, REVIEW_TASK_COUNT);
+    sessionItems = picked.map(function (ex) { return makeSessionItem(meta, ex); });
+    sessionStatus = {};
+    sessionItems.forEach(function (_, idx) { sessionStatus[idx] = 'pending'; });
+    sessionIndex = 0;
+    sessionMeta.showingSummary = false;
+
+    updateTopbarLessonInfo();
+    updateGlobalStatsUI();
+    showToast('Повтор урока: ' + sessionItems.length + ' заданий, засчитывается первая попытка', 'amber');
+    renderCurrentSessionExercise();
+  }
+
+  function renderReviewSummary(stage, solved, total) {
+    const meta = getLessonMeta(reviewLessonId);
+    if (!reviewRecorded && meta && total > 0) {
+      reviewRecorded = true;
+      const fn = featureFn('recordLessonReviewResult');
+      let res = null;
+      if (fn) {
+        try { res = fn(progress, meta.id, solved, total); } catch (_) { res = null; }
+      }
+      if (!res || typeof res !== 'object') res = fallbackRecordReview(meta.id, solved, total);
+      reviewResult = res;
+      saveProgress();
+      hapticFx(res.passed ? 'ok' : 'err');
+    }
+    const res = reviewResult || { passed: false, nextDays: 1, mastered: false };
+    const pctScore = total > 0 ? Math.round((solved / total) * 100) : 0;
+    let message;
+    if (res.mastered) {
+      message = 'Урок закреплён — больше повторять его не нужно. 🎉';
+    } else if (res.passed) {
+      message = 'Отлично! Следующий повтор через ' + (global.AcademyViews ? global.AcademyViews.countLabel(res.nextDays || 0, ['день', 'дня', 'дней']) : (res.nextDays + ' дн.')) + '.';
+    } else {
+      message = 'Нужно 80% для перехода на следующий интервал. Повторим ' + ((res.nextDays || 1) <= 1 ? 'завтра' : 'через ' + res.nextDays + ' дн.') + '.';
+    }
+    const nextDue = getDueReviewIds().filter(function (lid) { return lid !== reviewLessonId; });
+
+    stage.innerHTML =
+      '<div class="summary-card">' +
+        '<div class="summary-header">' +
+          '<div class="summary-badge-icon">' + (res.passed ? '✓' : '↻') + '</div>' +
+          '<div>' +
+            '<h2>' + (res.passed ? 'Повтор пройден!' : 'Стоит повторить ещё раз') + '</h2>' +
+            '<p>' + (meta ? 'Урок ' + String(meta.number).padStart(2, '0') + ': ' + escapeHtml(meta.title) : '') + '</p>' +
+          '</div>' +
+        '</div>' +
+        '<div class="summary-stats-grid">' +
+          '<div class="stat-box"><div class="stat-value">' + solved + '/' + total + '</div><div class="stat-label">Верно</div></div>' +
+          '<div class="stat-box"><div class="stat-value" style="color:var(--amber)">' + pctScore + '%</div><div class="stat-label">Результат</div></div>' +
+          '<div class="stat-box"><div class="stat-value" style="color:var(--blue)">' + (res.mastered ? '★' : (res.nextDays != null ? res.nextDays + ' дн.' : '—')) + '</div><div class="stat-label">Следующий повтор</div></div>' +
+        '</div>' +
+        '<p class="review-result-msg">' + escapeHtml(message) + '</p>' +
+        '<div class="summary-actions">' +
+          (nextDue.length
+            ? '<button type="button" class="btn btn-primary" id="review-next-due-btn">Следующий повтор (' + nextDue.length + ')</button>'
+            : '<button type="button" class="btn btn-primary" id="review-dashboard-btn">Моё обучение</button>') +
+          (meta ? '<button type="button" class="btn btn-secondary" id="review-open-lesson-btn">Открыть урок</button>' : '') +
+          (nextDue.length ? '<button type="button" class="btn btn-ghost" id="review-dashboard-btn">Моё обучение</button>' : '') +
+        '</div>' +
+      '</div>';
+
+    const nextBtn = stage.querySelector('#review-next-due-btn');
+    if (nextBtn) nextBtn.addEventListener('click', function () { navigateTo('#review/' + encodeURIComponent(nextDue[0])); });
+    const dashBtn = stage.querySelector('#review-dashboard-btn');
+    if (dashBtn) dashBtn.addEventListener('click', function () { navigateTo('#dashboard'); });
+    const lessonBtn = stage.querySelector('#review-open-lesson-btn');
+    if (lessonBtn && meta) lessonBtn.addEventListener('click', function () { openLesson(meta.id, 'exact'); });
+  }
+
+  /* ========================================================================
+     LEVEL DIAGNOSTIC (data/diagnostic.json, locked grading, no hints)
+     ======================================================================== */
+
+  async function startDiagnostic() {
+    const mySeq = ++navigationSeq;
+    enterTrainerScreen();
+    syncHash('#diagnostic');
+    resetSessionForMode('diagnostic');
+    diagnosticRecorded = false;
+    diagnosticResult = null;
+    renderExamTheoryLock('Диагностика уровня', 'Теория скрыта, пока идёт тест.');
+
+    const stage = document.getElementById('exercise-stage');
+    if (stage) stage.innerHTML = '<div class="loading-state">Загружаем диагностический тест…</div>';
+
+    let data = null;
+    try {
+      data = await loadExtrasJson('diagnosticFile', 'data/diagnostic.json');
+    } catch (_) {
+      data = null;
+    }
+    if (mySeq !== navigationSeq) return;
+    const questions = data && Array.isArray(data.questions) ? data.questions.filter(function (q) { return q && q.type; }) : [];
+    if (!questions.length) {
+      renderExtrasMissing('Диагностика уровня');
+      return;
+    }
+
+    sessionItems = questions.map(function (q) {
+      const meta = getLessonMeta(q.lessonId);
+      return makeSessionItem(meta, q, { level: q.level || (meta ? meta.level : '') });
+    });
+    sessionStatus = {};
+    sessionItems.forEach(function (_, idx) { sessionStatus[idx] = 'pending'; });
+    sessionIndex = 0;
+    sessionMeta.showingSummary = false;
+
+    updateTopbarLessonInfo();
+    updateGlobalStatsUI();
+    showToast('Диагностика: ' + sessionItems.length + ' вопросов, без подсказок', 'amber');
+    renderCurrentSessionExercise();
+  }
+
+  function localScoreDiagnostic(results) {
+    const byLevel = {};
+    let score = 0;
+    const wrongLessons = {};
+    results.forEach(function (r) {
+      const lvl = (r.question && r.question.level) || '—';
+      if (!byLevel[lvl]) byLevel[lvl] = { correct: 0, total: 0 };
+      byLevel[lvl].total += 1;
+      if (r.isCorrect) {
+        byLevel[lvl].correct += 1;
+        score += 1;
+      } else if (r.question && r.question.lessonId) {
+        wrongLessons[r.question.lessonId] = true;
+      }
+    });
+    const weakLessonIds = flatLessons.filter(function (l) { return wrongLessons[l.id]; }).map(function (l) { return l.id; });
+    let recommended = weakLessonIds[0] || null;
+    if (!recommended) {
+      const firstOpen = flatLessons.find(function (l) { return !isLessonComplete(l.id); });
+      recommended = firstOpen ? firstOpen.id : (flatLessons[0] && flatLessons[0].id);
+    }
+    function ratio(lvl) {
+      const b = byLevel[lvl];
+      return b && b.total ? b.correct / b.total : null;
+    }
+    const a2 = ratio('A2');
+    const b1 = ratio('B1');
+    const b2 = ratio('B2');
+    let level = 'A1–A2';
+    if (b2 !== null && b2 >= 0.7 && (b1 === null || b1 >= 0.7)) level = 'B2';
+    else if (b1 !== null && b1 >= 0.6 && (a2 === null || a2 >= 0.6)) level = 'B1';
+    else if (a2 !== null && a2 >= 0.6) level = 'A2';
+    return { score: score, total: results.length, byLevel: byLevel, weakLessonIds: weakLessonIds, recommendedLessonId: recommended, level: level };
+  }
+
+  function renderDiagnosticSummary(stage) {
+    const results = sessionItems.map(function (it, idx) {
+      return { question: it.exercise, isCorrect: sessionStatus[idx] === 'solved' };
+    });
+
+    if (!diagnosticRecorded && results.length) {
+      diagnosticRecorded = true;
+      const local = localScoreDiagnostic(results);
+      let scored = null;
+      const fn = featureFn('scoreDiagnostic');
+      if (fn) {
+        try { scored = fn(results, curriculum, { progress: progress }); } catch (_) { scored = null; }
+      }
+      const rec = scored && typeof scored.recommendedLessonId === 'string' && getLessonMeta(scored.recommendedLessonId)
+        ? scored.recommendedLessonId
+        : local.recommendedLessonId;
+      const weak = scored && Array.isArray(scored.weakLessonIds)
+        ? scored.weakLessonIds.filter(function (lid) { return Boolean(getLessonMeta(lid)); })
+        : local.weakLessonIds;
+      diagnosticResult = Object.assign({}, local, { recommendedLessonId: rec, weakLessonIds: weak });
+      progress.diagnostic = {
+        takenAt: Date.now(),
+        score: local.score,
+        total: local.total,
+        recommendedLessonId: rec,
+        level: local.level
+      };
+      saveProgress();
+    }
+
+    const r = diagnosticResult || localScoreDiagnostic(results);
+    const recMeta = r.recommendedLessonId ? getLessonMeta(r.recommendedLessonId) : null;
+    const pctScore = r.total ? Math.round((r.score / r.total) * 100) : 0;
+    const levelRows = ['A2', 'B1', 'B2'].concat(Object.keys(r.byLevel).filter(function (k) { return ['A2', 'B1', 'B2'].indexOf(k) === -1; }))
+      .filter(function (lvl) { return r.byLevel[lvl]; })
+      .map(function (lvl) {
+        const b = r.byLevel[lvl];
+        const p = b.total ? Math.round((b.correct / b.total) * 100) : 0;
+        return '<div class="diag-level-row">' +
+          '<span class="diag-level-name">' + escapeHtml(lvl) + '</span>' +
+          '<span class="diag-level-bar"><span class="diag-level-fill" style="width:' + p + '%"></span></span>' +
+          '<span class="diag-level-val">' + b.correct + '/' + b.total + '</span>' +
+        '</div>';
+      }).join('');
+    const weakChips = (r.weakLessonIds || []).slice(0, 8).map(function (lid) {
+      const m = getLessonMeta(lid);
+      return m ? '<button type="button" class="weakest-topic-chip" data-open-lesson="' + escapeHtml(m.id) + '"><span>' + String(m.number).padStart(2, '0') + ' ' + escapeHtml(m.title) + '</span></button>' : '';
+    }).join('');
+
+    stage.innerHTML =
+      '<div class="summary-card exam-summary">' +
+        '<div class="summary-header">' +
+          '<div class="summary-badge-icon">🎯</div>' +
+          '<div>' +
+            '<h2>Диагностика завершена</h2>' +
+            '<p>Ориентировочный уровень: <strong>' + escapeHtml(r.level || '—') + '</strong></p>' +
+          '</div>' +
+        '</div>' +
+        '<div class="summary-stats-grid">' +
+          '<div class="stat-box"><div class="stat-value">' + r.score + '/' + r.total + '</div><div class="stat-label">Верно</div></div>' +
+          '<div class="stat-box"><div class="stat-value" style="color:var(--amber)">' + pctScore + '%</div><div class="stat-label">Результат</div></div>' +
+          '<div class="stat-box"><div class="stat-value" style="color:var(--blue)">' + escapeHtml(r.level || '—') + '</div><div class="stat-label">Уровень</div></div>' +
+        '</div>' +
+        (levelRows ? '<div class="diag-levels">' + levelRows + '</div>' : '') +
+        (recMeta
+          ? '<div class="diag-recommend">' +
+              '<span class="diag-recommend-label">Рекомендуем начать с</span>' +
+              '<strong>Урок ' + String(recMeta.number).padStart(2, '0') + ': ' + escapeHtml(recMeta.title) + '</strong>' +
+            '</div>'
+          : '') +
+        (weakChips
+          ? '<div class="exam-missed-section"><div class="exam-setup-label">Темы с ошибками</div><div class="weakest-chips-row">' + weakChips + '</div></div>'
+          : '') +
+        '<div class="summary-actions">' +
+          (recMeta ? '<button type="button" class="btn btn-primary" id="diag-open-rec-btn">Начать урок ' + String(recMeta.number).padStart(2, '0') + ' →</button>' : '') +
+          '<button type="button" class="btn btn-secondary" id="diag-dashboard-btn">Моё обучение</button>' +
+          '<button type="button" class="btn btn-ghost" id="diag-retry-btn">Пройти заново</button>' +
+        '</div>' +
+      '</div>';
+
+    const recBtn = stage.querySelector('#diag-open-rec-btn');
+    if (recBtn && recMeta) recBtn.addEventListener('click', function () { openLesson(recMeta.id, true); });
+    stage.querySelector('#diag-dashboard-btn').addEventListener('click', function () { navigateTo('#dashboard'); });
+    stage.querySelector('#diag-retry-btn').addEventListener('click', function () { startDiagnostic(); });
+    stage.querySelectorAll('[data-open-lesson]').forEach(function (btn) {
+      btn.addEventListener('click', function () { openLesson(btn.getAttribute('data-open-lesson'), true); });
+    });
+  }
+
+  /* ========================================================================
+     RU → EN TRANSLATION MODE (data/translation-ru-en.json)
+     ======================================================================== */
+
+  function engineSupportsType(type) {
+    const eng = global.ExerciseEngine;
+    if (!eng) return false;
+    if (typeof eng.supportsType === 'function') {
+      try { return Boolean(eng.supportsType(type)); } catch (_) { /* fall through */ }
+    }
+    return typeof eng.getTypeLabel === 'function' && eng.getTypeLabel(type) !== 'Practice';
+  }
+
+  /** Use the engine's native `translate` widget; fall back to a `transform`-shaped exercise if unavailable. */
+  function toTranslateExercise(raw) {
+    const ex = Object.assign({}, raw, { type: 'translate' });
+    if (engineSupportsType('translate')) return ex;
+    return Object.assign({}, raw, {
+      type: 'transform',
+      sourceSentence: raw.sourceRu || '',
+      targetInstruction: raw.instruction || 'Translate into English:'
+    });
+  }
+
+  async function startTranslationMode(scope) {
+    if (scope === 'all' || scope === 'lesson') translationScope = scope;
+    const mySeq = ++navigationSeq;
+    enterTrainerScreen();
+    syncHash('#translate');
+    resetSessionForMode('translate');
+    renderExamTheoryLock('Перевод RU→EN', 'Переведите фразу на английский.');
+
+    const stage = document.getElementById('exercise-stage');
+    if (stage) stage.innerHTML = '<div class="loading-state">Загружаем фразы для перевода…</div>';
+
+    let data = null;
+    try {
+      data = await loadExtrasJson('translationFile', 'data/translation-ru-en.json');
+    } catch (_) {
+      data = null;
+    }
+    if (mySeq !== navigationSeq) return;
+    const all = data && Array.isArray(data.items) ? data.items.filter(function (it) { return it && it.sourceRu && Array.isArray(it.answers) && it.answers.length; }) : [];
+    if (!all.length) {
+      renderExtrasMissing('Перевод RU→EN');
+      return;
+    }
+
+    let pool = all;
+    if (translationScope === 'lesson' && currentLessonId) {
+      pool = all.filter(function (it) { return it.lessonId === currentLessonId; });
+      if (!pool.length) {
+        showToast('Для текущего урока фраз пока нет — берём все темы.', 'amber');
+        translationScope = 'all';
+        pool = all;
+      }
+    }
+
+    const picked = randomShuffle(pool).slice(0, TRANSLATION_COUNT);
+    sessionItems = picked.map(function (raw) {
+      return makeSessionItem(getLessonMeta(raw.lessonId), toTranslateExercise(raw));
+    });
+    sessionStatus = {};
+    sessionItems.forEach(function (_, idx) { sessionStatus[idx] = 'pending'; });
+    sessionIndex = 0;
+    sessionMeta.showingSummary = false;
+
+    updateTopbarLessonInfo();
+    updateGlobalStatsUI();
+    renderCurrentSessionExercise();
+  }
+
+  function renderTranslationSummary(stage, solved, total, accuracy) {
+    stage.innerHTML =
+      '<div class="summary-card">' +
+        '<div class="summary-header">' +
+          '<div class="summary-badge-icon">RU→EN</div>' +
+          '<div>' +
+            '<h2>Перевод завершён</h2>' +
+            '<p>Русские ловушки побеждены в ' + solved + ' из ' + total + ' фраз.</p>' +
+          '</div>' +
+        '</div>' +
+        '<div class="summary-stats-grid">' +
+          '<div class="stat-box"><div class="stat-value">' + solved + '/' + total + '</div><div class="stat-label">Верно</div></div>' +
+          '<div class="stat-box"><div class="stat-value" style="color:var(--amber)">' + accuracy + '%</div><div class="stat-label">Точность</div></div>' +
+          '<div class="stat-box"><div class="stat-value" style="color:var(--blue)">' + (progress.bestStreak || 0) + '</div><div class="stat-label">Лучшая серия</div></div>' +
+        '</div>' +
+        '<div class="summary-actions">' +
+          '<button type="button" class="btn btn-primary" id="tr-new-set-btn">Новый набор</button>' +
+          (currentLessonId ? '<button type="button" class="btn btn-secondary" id="tr-back-lesson-btn">К уроку</button>' : '') +
+          '<button type="button" class="btn btn-ghost" id="tr-dashboard-btn">Моё обучение</button>' +
+        '</div>' +
+      '</div>';
+    stage.querySelector('#tr-new-set-btn').addEventListener('click', function () { startTranslationMode(translationScope); });
+    const backBtn = stage.querySelector('#tr-back-lesson-btn');
+    if (backBtn) backBtn.addEventListener('click', function () { openLesson(currentLessonId, 'exact'); });
+    stage.querySelector('#tr-dashboard-btn').addEventListener('click', function () { navigateTo('#dashboard'); });
+  }
+
+  /* ========================================================================
+     RESET ALL PROGRESS (invoked from the Stats / Backup modal danger zone)
+     ======================================================================== */
+
+  /**
+   * Wipes learning progress but keeps UI preferences (theory language, layout, haptics).
+   * Pass `true` (or { confirmed: true }) when the caller already asked the user to confirm.
+   */
+  function resetAllProgress(confirmed) {
+    const skip = confirmed === true || (confirmed && confirmed.confirmed === true);
+    if (!skip) {
+      const ok = global.confirm('Сбросить весь прогресс: выполненные задания, серии, журнал активности, ошибки и повторы? Это действие нельзя отменить.');
+      if (!ok) return false;
+    }
+    const keep = {
+      theoryLang: progress.theoryLang,
+      theoryOpen: progress.theoryOpen,
+      theoryWidthPct: progress.theoryWidthPct,
+      haptics: progress.haptics,
+      autoRead: progress.autoRead,
+      dailyGoal: progress.dailyGoal
+    };
+    progress = Object.assign(defaultProgress(), keep);
+    saveProgress();
+    syncHaptics();
+    sessionItems = [];
+    sessionStatus = {};
+    if (global.AcademyFeatures && global.AcademyFeatures.isStatsModalOpen && global.AcademyFeatures.isStatsModalOpen()) {
+      global.AcademyFeatures.closeStatsModal();
+    }
+    renderLessonDropdown();
+    updateGlobalStatsUI();
+    showToast('Весь прогресс сброшен.', 'amber');
+    navigateTo('#dashboard', { force: true });
+    return true;
+  }
+
+  /* ========================================================================
      EVENT WIRING & EXTENDED KEYBOARD SHORTCUTS
      ======================================================================== */
 
   function wireEvents() {
-    // Brand home button -> back to current lesson preserving exact saved task
+    // Brand home button -> Dashboard «Моё обучение»
     const brandBtn = document.getElementById('brand-home-btn');
     if (brandBtn) {
       brandBtn.addEventListener('click', function () {
-        if (flatLessons.length) {
-          openLesson(currentLessonId || flatLessons[0].id, 'exact');
+        navigateTo('#dashboard');
+      });
+    }
+
+    // Hash router
+    global.addEventListener('hashchange', function () {
+      handleRoute(parseRoute(global.location.hash));
+    });
+
+    // Delegated actions for non-trainer screens (views.js renders data-action / data-go)
+    const screenView = document.getElementById('screen-view');
+    if (screenView) {
+      screenView.addEventListener('click', function (e) {
+        const goEl = e.target.closest('[data-go]');
+        if (goEl && screenView.contains(goEl)) {
+          e.preventDefault();
+          navigateTo(goEl.getAttribute('data-go'));
+          return;
         }
+        const actEl = e.target.closest('[data-action]');
+        if (!actEl || !screenView.contains(actEl)) return;
+        if (actEl.tagName === 'INPUT') return; // handled by change listener
+        if (actEl.disabled) return;
+        e.preventDefault();
+        runViewAction(actEl.getAttribute('data-action'), actEl.getAttribute('data-arg'), actEl);
+      });
+      screenView.addEventListener('change', function (e) {
+        const actEl = e.target.closest('input[data-action]');
+        if (!actEl) return;
+        runViewAction(actEl.getAttribute('data-action'), actEl.getAttribute('data-arg'), actEl);
       });
     }
 
@@ -2683,19 +4244,12 @@
       });
     }
 
-    // Reset all progress button
-    const resetAllBtn = document.getElementById('reset-all-progress-btn');
-    if (resetAllBtn) {
-      resetAllBtn.addEventListener('click', function () {
-        const ok = global.confirm('Reset all completed tasks, streak, activity log, and mistakes history? This cannot be undone.');
-        if (!ok) return;
-        progress = defaultProgress();
-        saveProgress();
+    // NOTE: "Reset All Progress" now lives in the Stats / Backup modal danger zone
+    // (see resetAllProgress() + initStatsModal({ onResetAll }) in init()).
+    const allCoursesLink = document.getElementById('dropdown-all-courses-link');
+    if (allCoursesLink) {
+      allCoursesLink.addEventListener('click', function () {
         closeLessonDropdown();
-        showToast('All progress has been reset.', 'amber');
-        if (flatLessons.length) {
-          openLesson(currentLessonId || flatLessons[0].id, false);
-        }
       });
     }
 
@@ -2708,6 +4262,10 @@
       const tasksWrap = document.getElementById('tasks-dropdown-wrap');
       if (tasksWrap && !tasksWrap.contains(e.target)) {
         closeTasksDropdown();
+      }
+      const moreWrap = document.getElementById('action-more-wrap');
+      if (moreWrap && !moreWrap.contains(e.target)) {
+        closeActionMoreMenu();
       }
     });
 
@@ -2735,7 +4293,7 @@
     if (dictBtn) {
       dictBtn.addEventListener('click', function () {
         closeTasksDropdown();
-        startDictationMode('all');
+        navigateTo('#dictation', { force: true });
       });
     }
 
@@ -2743,7 +4301,7 @@
     if (examBtn) {
       examBtn.addEventListener('click', function () {
         closeTasksDropdown();
-        openExamSetup();
+        navigateTo('#matrix', { force: true });
       });
     }
 
@@ -2751,7 +4309,7 @@
     if (mistakesBtn) {
       mistakesBtn.addEventListener('click', function () {
         closeTasksDropdown();
-        startMistakesReview();
+        navigateTo('#mistakes', { force: true });
       });
     }
 
@@ -2805,13 +4363,11 @@
       });
     }
 
-    // Mode exit button -> preserve exact saved task index
+    // Mode exit button -> back to the lesson (exact saved task) or the relevant overview screen
     const modeExitBtn = document.getElementById('mode-exit-btn');
     if (modeExitBtn) {
       modeExitBtn.addEventListener('click', function () {
-        if (flatLessons.length) {
-          openLesson(currentLessonId || flatLessons[0].id, 'exact');
-        }
+        exitCurrentMode();
       });
     }
 
@@ -2884,7 +4440,7 @@
 
     if (btnCheck) {
       btnCheck.addEventListener('click', function () {
-        const isExamLocked = mode === 'exam' && (sessionMeta.checked || sessionStatus[sessionIndex] !== 'pending');
+        const isExamLocked = isGradeLocked();
         if (sessionMeta.checked || isExamLocked) {
           handleNextTask();
         } else {
@@ -2896,6 +4452,24 @@
     if (btnShow) btnShow.addEventListener('click', handleShowAnswer);
     if (btnReset) btnReset.addEventListener('click', handleResetExercise);
     if (btnNext) btnNext.addEventListener('click', handleNextTask);
+
+    // Mobile "⋯" overflow menu (Show Answer / Reset / Skip)
+    const btnMore = document.getElementById('btn-more');
+    if (btnMore) {
+      btnMore.addEventListener('click', function (e) {
+        e.stopPropagation();
+        toggleActionMoreMenu();
+      });
+    }
+    [['more-show-answer', handleShowAnswer], ['more-reset', handleResetExercise], ['more-skip', handleNextTask]].forEach(function (pair) {
+      const el = document.getElementById(pair[0]);
+      if (el) {
+        el.addEventListener('click', function () {
+          closeActionMoreMenu();
+          pair[1]();
+        });
+      }
+    });
 
     // Keyboard shortcuts
     document.addEventListener('keydown', function (e) {
@@ -2932,6 +4506,7 @@
         }
         closeLessonDropdown();
         closeTasksDropdown();
+        closeActionMoreMenu();
         if (isMobileViewport()) {
           setTheoryOpen(false, false);
         }
@@ -2941,6 +4516,9 @@
       // BUG FIX 4: Ignore ALL main shortcuts whenever any modal or dropdown is open!
       if (isAnyOverlayOpen()) return;
 
+      // Trainer shortcuts (Enter / H / T / L / Alt+arrows / 1-4) never fire on Dashboard / Catalog / Course screens
+      if (currentScreen !== 'trainer') return;
+
       const activeTag = document.activeElement ? document.activeElement.tagName : '';
       const isTyping = activeTag === 'INPUT' || activeTag === 'TEXTAREA' || activeTag === 'SELECT';
 
@@ -2949,10 +4527,10 @@
         // In word-builder, let tile typing have priority if a tile starts with 't'
         const curItem = !sessionMeta.showingSummary && sessionItems[sessionIndex];
         const wEl = document.getElementById('active-widget-box');
-        if (curItem && mode !== 'dictation' && curItem.exercise.type === 'word-builder' && wEl && !sessionMeta.revealed && !(mode === 'exam' && sessionMeta.checked)) {
+        if (curItem && mode !== 'dictation' && curItem.exercise.type === 'word-builder' && wEl && !sessionMeta.revealed && !(isLockedGradingMode() && sessionMeta.checked)) {
           if (global.ExerciseEngine && typeof global.ExerciseEngine.handleWordBuilderTypePick === 'function' && global.ExerciseEngine.handleWordBuilderTypePick(wEl, curItem.exercise, e.key)) {
             e.preventDefault();
-            if (sessionMeta.checked && sessionStatus[sessionIndex] !== 'solved' && mode !== 'exam') {
+            if (sessionMeta.checked && sessionStatus[sessionIndex] !== 'solved' && !isLockedGradingMode()) {
               sessionMeta.checked = false;
               updateActionBarState();
             }
@@ -2988,7 +4566,7 @@
           return;
         }
         e.preventDefault();
-        const isExamLocked = mode === 'exam' && (sessionMeta.checked || sessionStatus[sessionIndex] !== 'pending');
+        const isExamLocked = isGradeLocked();
         if (sessionMeta.checked || isExamLocked) {
           handleNextTask();
           return;
@@ -3006,12 +4584,49 @@
         return;
       }
 
-      // 1-4 selects option in multiple-choice when not typing
-      if (!isTyping && !e.ctrlKey && !e.metaKey && !e.altKey && mode !== 'dictation' && item && item.exercise.type === 'multiple-choice' && /^[1-4]$/.test(e.key)) {
-        if (sessionMeta.revealed || (mode === 'exam' && sessionMeta.checked)) return;
-        if (widgetEl && global.ExerciseEngine.selectMcByNumber(widgetEl, item.exercise, Number(e.key))) {
+      const eng = global.ExerciseEngine;
+      const exType = item && item.exercise ? item.exercise.type : '';
+      const isNewKbType = Boolean(eng && typeof eng.isNewKeyboardType === 'function' && eng.isNewKeyboardType(exType));
+      const widgetLocked = sessionMeta.revealed || (isLockedGradingMode() && sessionMeta.checked);
+      function afterWidgetEdit() {
+        if (sessionMeta.checked && sessionStatus[sessionIndex] !== 'solved' && !isLockedGradingMode()) {
+          sessionMeta.checked = false;
+          updateActionBarState();
+        }
+      }
+
+      // Backspace undo for match-pairs / categorize
+      if (!isTyping && !e.ctrlKey && !e.metaKey && !e.altKey && mode !== 'dictation' && e.key === 'Backspace' &&
+          (exType === 'match-pairs' || exType === 'categorize') && eng && typeof eng.undoLast === 'function') {
+        if (widgetLocked) return;
+        if (widgetEl && eng.undoLast(widgetEl, item.exercise)) {
           e.preventDefault();
-          if (sessionMeta.checked && sessionStatus[sessionIndex] !== 'solved' && mode !== 'exam') {
+          afterWidgetEdit();
+        }
+        return;
+      }
+
+      // M toggles the microphone for speak exercises
+      if (!isTyping && !e.ctrlKey && !e.metaKey && !e.altKey && mode !== 'dictation' && exType === 'speak' && e.key.toLowerCase() === 'm' &&
+          eng && typeof eng.toggleMic === 'function') {
+        if (widgetLocked) return;
+        e.preventDefault();
+        if (widgetEl) eng.toggleMic(widgetEl, item.exercise);
+        return;
+      }
+
+      // Digits select options in multiple-choice and the new widget types (1-based)
+      if (!isTyping && !e.ctrlKey && !e.metaKey && !e.altKey && mode !== 'dictation' && item && /^[1-9]$/.test(e.key) &&
+          (exType === 'multiple-choice' || isNewKbType)) {
+        if (widgetLocked) return;
+        let handled = false;
+        if (widgetEl && eng) {
+          if (typeof eng.selectByNumber === 'function') handled = eng.selectByNumber(widgetEl, item.exercise, Number(e.key));
+          else if (typeof eng.selectMcByNumber === 'function' && /^[1-4]$/.test(e.key)) handled = eng.selectMcByNumber(widgetEl, item.exercise, Number(e.key));
+        }
+        if (handled) {
+          e.preventDefault();
+          if (sessionMeta.checked && sessionStatus[sessionIndex] !== 'solved' && !isLockedGradingMode()) {
             sessionMeta.checked = false;
             updateActionBarState();
           }
@@ -3022,10 +4637,10 @@
       // Word-builder Backspace & letter typing
       if (!isTyping && !e.ctrlKey && !e.metaKey && !e.altKey && mode !== 'dictation' && item && item.exercise.type === 'word-builder') {
         if (e.key === 'Backspace') {
-          if (sessionMeta.revealed || (mode === 'exam' && sessionMeta.checked)) return;
+          if (sessionMeta.revealed || (isLockedGradingMode() && sessionMeta.checked)) return;
           if (widgetEl && global.ExerciseEngine.handleWordBuilderBackspace(widgetEl, item.exercise)) {
             e.preventDefault();
-            if (sessionMeta.checked && sessionStatus[sessionIndex] !== 'solved' && mode !== 'exam') {
+            if (sessionMeta.checked && sessionStatus[sessionIndex] !== 'solved' && !isLockedGradingMode()) {
               sessionMeta.checked = false;
               updateActionBarState();
             }
@@ -3034,11 +4649,11 @@
         }
 
         if (e.key.length === 1 && /[a-zA-Z0-9']/.test(e.key)) {
-          if (!sessionMeta.revealed && !(mode === 'exam' && sessionMeta.checked)) {
+          if (!sessionMeta.revealed && !(isLockedGradingMode() && sessionMeta.checked)) {
             if (widgetEl && typeof global.ExerciseEngine.handleWordBuilderTypePick === 'function') {
               if (global.ExerciseEngine.handleWordBuilderTypePick(widgetEl, item.exercise, e.key)) {
                 e.preventDefault();
-                if (sessionMeta.checked && sessionStatus[sessionIndex] !== 'solved' && mode !== 'exam') {
+                if (sessionMeta.checked && sessionStatus[sessionIndex] !== 'solved' && !isLockedGradingMode()) {
                   sessionMeta.checked = false;
                   updateActionBarState();
                 }
@@ -3115,6 +4730,7 @@
      ======================================================================== */
 
   async function init() {
+    syncHaptics();
     syncSpeechUi();
     syncTheoryLangUi();
     applyLayoutPreferences();
@@ -3131,6 +4747,13 @@
         setDailyGoal: function (val) {
           progress.dailyGoal = val;
           saveProgress();
+          refreshAppScreen();
+        },
+        setHaptics: function (enabled) {
+          progress.haptics = Boolean(enabled);
+          saveProgress();
+          syncHaptics();
+          refreshAppScreen();
         },
         setAutoRead: function (enabled) {
           progress.autoRead = Boolean(enabled);
@@ -3143,22 +4766,32 @@
         onBackupImported: function (keys) {
           progress = loadProgress();
           pruneOrphanedMistakes();
+          syncHaptics();
           syncSpeechUi();
           syncTheoryLangUi();
           applyLayoutPreferences();
           updateGlobalStatsUI();
           renderLessonDropdown();
           if (flatLessons.length) {
-            const target = (progress.lastLessonId && getLessonMeta(progress.lastLessonId))
-              ? progress.lastLessonId
-              : flatLessons[0].id;
-            openLesson(target, 'exact');
+            if (currentScreen === 'trainer') {
+              const target = (progress.lastLessonId && getLessonMeta(progress.lastLessonId))
+                ? progress.lastLessonId
+                : flatLessons[0].id;
+              currentLessonId = target;
+              openLesson(target, 'exact');
+            } else {
+              refreshAppScreen();
+            }
           }
-          showToast('Backup restored (' + keys.length + ' settings groups)!', '');
+          showToast('Backup restored (' + (keys && keys.length ? keys.length : 0) + ' settings groups)!', '');
         }
+      }, {
+        // Engine shows the confirm() dialog and closes the modal before calling this
+        onResetAll: function () { resetAllProgress(true); }
       });
 
       global.AcademyFeatures.initCommandPalette({
+        getProgress: function () { return progress; },
         getFlatLessons: function () { return flatLessons; },
         loadRule: loadRule,
         getMistakeCounts: function () { return global.AcademyFeatures.getMistakeCounts(progress); },
@@ -3168,10 +4801,11 @@
             openTheoryToRule(lid, headingId);
           });
         },
-        openExamSetup: openExamSetup,
-        startDictation: function () { startDictationMode('all'); },
-        startMistakesReview: function () { startMistakesReview(); },
-        toggleTheory: toggleTheoryPanel
+        openExamSetup: function () { navigateTo('#matrix', { force: true }); },
+        startDictation: function () { navigateTo('#dictation', { force: true }); },
+        startMistakesReview: function () { navigateTo('#mistakes', { force: true }); },
+        toggleTheory: toggleTheoryPanel,
+        navigate: function (hash) { navigateTo(hash, { force: true }); }
       });
     }
 
@@ -3196,19 +4830,32 @@
         throw new Error('Curriculum contains no lessons.');
       }
 
-      const initialLesson = (progress.lastLessonId && getLessonMeta(progress.lastLessonId))
-        ? progress.lastLessonId
-        : flatLessons[0].id;
+      if (progress.lastLessonId && getLessonMeta(progress.lastLessonId)) {
+        currentLessonId = progress.lastLessonId;
+      }
 
-      await openLesson(initialLesson, 'exact');
+      // Initial route: URL hash > persisted lastRoute > Dashboard
+      let target = '#dashboard';
+      const fromUrl = parseRoute(global.location.hash);
+      if (global.location.hash && (isKnownRoute(fromUrl) || fromUrl.query.start)) {
+        target = global.location.hash;
+      } else if (progress.lastRoute && isKnownRoute(parseRoute(progress.lastRoute))) {
+        target = progress.lastRoute;
+      }
+      if (global.location.hash !== target) {
+        try { global.history.replaceState(null, '', target); } catch (_) { /* ignore */ }
+      }
+      handleRoute(parseRoute(target));
 
       // Lazily preload all remaining exercise files so global counts, dropdown & pruning are 100% accurate
       loadAllExerciseFiles().then(function () {
         pruneOrphanedMistakes();
+        backfillLessonReviews();
         updateGlobalStatsUI();
         renderLessonDropdown();
       });
     } catch (err) {
+      enterTrainerScreen();
       renderLoadError(err);
     }
   }

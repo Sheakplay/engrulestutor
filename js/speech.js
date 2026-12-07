@@ -4,6 +4,14 @@
  * Supports US (en-US) and UK (en-GB) accents, 1× / 0.75× speech speed toggle,
  * monotonic token protection against async cancel/onerror races,
  * and graceful fallback when window.speechSynthesis is unavailable.
+ *
+ * v9: Speech RECOGNITION (SpeechRecognition / webkitSpeechRecognition) for `speak` exercises:
+ *   SpeechManager.isRecognitionSupported() -> bool (false after the user denied the mic this session)
+ *   SpeechManager.startRecognition({ lang, onStart, onInterim(text), onFinal(alternatives[]),
+ *                                    onError(code), onEnd }) -> { stop } | null
+ *   SpeechManager.stopRecognition(), SpeechManager.isListening()
+ *   Only one recognition session runs at a time; starting a new one aborts the old one,
+ *   and callbacks of a superseded session are ignored (monotonic token).
  */
 (function (global) {
   'use strict';
@@ -177,7 +185,133 @@
     return currentRate;
   }
 
+  /* ------------------------------------------------------------------
+     SPEECH RECOGNITION
+     ------------------------------------------------------------------ */
+  let recognition = null;
+  let recogToken = 0;
+  let recognitionDenied = false;
+
+  function getRecognitionCtor() {
+    return global.SpeechRecognition || global.webkitSpeechRecognition || null;
+  }
+
+  function isRecognitionSupported() {
+    return Boolean(getRecognitionCtor()) && !recognitionDenied;
+  }
+
+  function isListening() {
+    return Boolean(recognition);
+  }
+
+  function stopRecognition() {
+    if (!recognition) return;
+    const r = recognition;
+    try {
+      r.stop();
+    } catch (_) {
+      try { r.abort(); } catch (__) { /* no-op */ }
+    }
+  }
+
+  function startRecognition(opts) {
+    const o = opts && typeof opts === 'object' ? opts : {};
+    const noop = function () {};
+    const onStart = o.onStart || noop;
+    const onInterim = o.onInterim || noop;
+    const onFinal = o.onFinal || noop;
+    const onError = o.onError || noop;
+    const onEnd = o.onEnd || noop;
+
+    const Ctor = getRecognitionCtor();
+    if (!Ctor || recognitionDenied) {
+      onError('unsupported');
+      return null;
+    }
+
+    // Abort any previous session; its callbacks become stale
+    if (recognition) {
+      try { recognition.abort(); } catch (_) { /* no-op */ }
+      recognition = null;
+    }
+    stop(); // never listen while TTS is talking
+
+    recogToken += 1;
+    const myToken = recogToken;
+    let r;
+    try {
+      r = new Ctor();
+    } catch (_) {
+      onError('unsupported');
+      return null;
+    }
+    r.lang = o.lang || 'en-US';
+    r.interimResults = true;
+    r.continuous = false;
+    r.maxAlternatives = typeof o.maxAlternatives === 'number' ? o.maxAlternatives : 4;
+
+    let finalSent = false;
+    let ended = false;
+
+    function finish() {
+      if (ended) return;
+      ended = true;
+      if (recognition === r) recognition = null;
+      if (myToken === recogToken) onEnd();
+    }
+
+    r.onstart = function () {
+      if (myToken === recogToken) onStart();
+    };
+    r.onresult = function (event) {
+      if (myToken !== recogToken) return;
+      let interim = '';
+      for (let i = event.resultIndex; i < event.results.length; i += 1) {
+        const res = event.results[i];
+        if (res.isFinal) {
+          const alts = [];
+          for (let a = 0; a < res.length; a += 1) {
+            const t = String((res[a] && res[a].transcript) || '').trim();
+            if (t && alts.indexOf(t) === -1) alts.push(t);
+          }
+          if (alts.length) {
+            finalSent = true;
+            onFinal(alts);
+          }
+        } else if (res[0]) {
+          interim += res[0].transcript;
+        }
+      }
+      if (interim && !finalSent) onInterim(interim.trim());
+    };
+    r.onerror = function (event) {
+      const code = (event && event.error) || 'error';
+      if (code === 'not-allowed' || code === 'service-not-allowed') {
+        recognitionDenied = true;
+      }
+      if (myToken === recogToken && code !== 'aborted') onError(code);
+    };
+    r.onend = finish;
+
+    recognition = r;
+    try {
+      r.start();
+    } catch (_) {
+      recognition = null;
+      if (myToken === recogToken) {
+        onError('start-failed');
+        onEnd();
+      }
+      return null;
+    }
+    return { stop: stopRecognition };
+  }
+
   global.SpeechManager = {
+    isRecognitionSupported: isRecognitionSupported,
+    startRecognition: startRecognition,
+    stopRecognition: stopRecognition,
+    isListening: isListening,
     isSupported: isSupported,
     speak: speak,
     stop: stop,

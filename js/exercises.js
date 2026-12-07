@@ -1,13 +1,33 @@
 /**
  * js/exercises.js
  * Rendering, smart validation, answer normalization, LCS word diff, near-typo detection,
- * type-to-pick word builder, and state helpers for all 6 English Grammar Academy exercise types:
- *   1. fill-blank
- *   2. multiple-choice
- *   3. word-builder
- *   4. fix-mistake
- *   5. transform
- *   6. context-cloze
+ * type-to-pick word builder, and state helpers for all English Grammar Academy exercise types:
+ *   1. fill-blank        6. context-cloze
+ *   2. multiple-choice   7. match-pairs     (v9)
+ *   3. word-builder      8. categorize      (v9)
+ *   4. fix-mistake       9. translate       (v9, RU -> EN, validated like transform)
+ *   5. transform        10. timeline-pick   (v9, MC with inline SVG timelines)
+ *                       11. speak           (v9, Web Speech recognition + typed fallback)
+ *
+ * checkAnswer() result shape:
+ *   { empty, isCorrect, nearTypo, userDisplay, correctDisplay, diffHtml,
+ *     nudge?: "apostrophe", nudgeWords?: ["doesn't", ...] }
+ *   `nudge: "apostrophe"` means the answer was ACCEPTED although the learner dropped an
+ *   apostrophe in a contraction (doesnt -> doesn't). Real-word forms (its, were, well, wed,
+ *   ill, hell, shell, wont, id, lets, hed, shed, whos) are never auto-repaired.
+ *
+ * KEYBOARD CONTRACT (the widgets themselves never bind global keys; app.js routes keys here):
+ *   - Digits 1..9  -> ExerciseEngine.selectByNumber(widgetEl, exercise, n)
+ *       multiple-choice / timeline-pick : select option n
+ *       match-pairs : 1st press picks left item n, next press links it to right item n
+ *       categorize  : drops the active (auto-selected) item into category n
+ *     Returns true when it consumed the key.
+ *   - M            -> ExerciseEngine.toggleMic(widgetEl, exercise)  (speak only)
+ *   - Backspace    -> handleWordBuilderBackspace (word-builder) / undoLast (match-pairs, categorize)
+ *   - Letters      -> handleWordBuilderTypePick (word-builder only)
+ *   ExerciseEngine.getWidgetKeys(type) lists the keys a type consumes;
+ *   ExerciseEngine.isNewKeyboardType(type) is true for match-pairs, categorize, timeline-pick, speak.
+ *   Widgets only talk to the app through return values and callbacks.onInteraction().
  */
 (function (global) {
   'use strict';
@@ -18,8 +38,47 @@
     'word-builder': 'Word Builder',
     'fix-mistake': 'Fix the Mistake',
     'transform': 'Sentence Transform',
-    'context-cloze': 'Context Cloze'
+    'context-cloze': 'Context Cloze',
+    'match-pairs': 'Match Pairs',
+    'categorize': 'Categorize',
+    'translate': 'Translate RU→EN',
+    'timeline-pick': 'Timeline',
+    'speak': 'Speak'
   };
+
+  const NEW_KEYBOARD_TYPES = ['match-pairs', 'categorize', 'timeline-pick', 'speak'];
+  const WIDGET_KEYS = {
+    'multiple-choice': ['1-9'],
+    'timeline-pick': ['1-9'],
+    'match-pairs': ['1-9', 'Backspace'],
+    'categorize': ['1-9', 'Backspace'],
+    'word-builder': ['a-z', '0-9', "'", 'Backspace'],
+    'speak': ['m']
+  };
+
+  /* ------------------------------------------------------------------------
+     MISSING-APOSTROPHE TOLERANCE
+     Apostrophe-less spelling -> contraction. Only forms that are NOT real English
+     words. NEVER add: its, were, well, wed, ill, hell, shell, wont, id, lets, hed,
+     shed, whos (they are real words / other grammar points).
+     ------------------------------------------------------------------------ */
+  const APOSTROPHE_REPAIRS = {
+    dont: "don't", doesnt: "doesn't", didnt: "didn't", isnt: "isn't", arent: "aren't",
+    wasnt: "wasn't", werent: "weren't", havent: "haven't", hasnt: "hasn't", hadnt: "hadn't",
+    wouldnt: "wouldn't", couldnt: "couldn't", shouldnt: "shouldn't", mustnt: "mustn't",
+    neednt: "needn't", mightnt: "mightn't", oughtnt: "oughtn't", shant: "shan't",
+    cant: "can't", aint: "ain't",
+    im: "i'm", ive: "i've", youre: "you're", youve: "you've", youll: "you'll", youd: "you'd",
+    theyre: "they're", theyve: "they've", theyll: "they'll", theyd: "they'd",
+    weve: "we've", hes: "he's", shes: "she's", itll: "it'll",
+    thats: "that's", whats: "what's", theres: "there's", heres: "here's", wheres: "where's",
+    thatll: "that'll", therell: "there'll",
+    wouldve: "would've", couldve: "could've", shouldve: "should've", mightve: "might've", mustve: "must've"
+  };
+  const APOSTROPHE_NEVER = new Set(['its', 'were', 'well', 'wed', 'ill', 'hell', 'shell', 'wont', 'id', 'lets', 'hed', 'shed', 'whos']);
+  Object.keys(APOSTROPHE_REPAIRS).forEach(function (k) {
+    if (APOSTROPHE_NEVER.has(k)) delete APOSTROPHE_REPAIRS[k];
+  });
 
   const ZERO_ARTICLE_TOKENS = new Set([
     '-', '—', '–', 'ø', '0', 'x', 'none', 'nothing', 'no article', 'zero article', '(no article)', '(nothing)', '(zero article)'
@@ -376,9 +435,74 @@
    */
   function compareStrings(userText, acceptedAnswers) {
     const list = Array.isArray(acceptedAnswers) ? acceptedAnswers : [acceptedAnswers];
-    const isCorrect = matchesAnyAnswer(userText, list);
-    const nearTypo = !isCorrect && isNearTypo(userText, list);
-    return { isCorrect: isCorrect, nearTypo: nearTypo };
+    const ev = evaluateText(userText, list);
+    const nearTypo = !ev.ok && isNearTypo(userText, list);
+    const out = { isCorrect: ev.ok, nearTypo: nearTypo };
+    if (ev.nudge) {
+      out.nudge = ev.nudge;
+      out.nudgeWords = ev.nudgeWords;
+    }
+    return out;
+  }
+
+  /**
+   * Restore apostrophes in contractions the learner typed without one (doesnt -> doesn't).
+   * Returns { text, words: [restored contractions] }. Real-word forms are left untouched.
+   */
+  function repairApostrophes(raw) {
+    const words = [];
+    const text = baseNormalize(raw).replace(/[a-z']+/g, function (tok) {
+      if (tok.indexOf("'") !== -1) return tok;
+      if (Object.prototype.hasOwnProperty.call(APOSTROPHE_REPAIRS, tok)) {
+        words.push(APOSTROPHE_REPAIRS[tok].replace(/^i'/, "I'"));
+        return APOSTROPHE_REPAIRS[tok];
+      }
+      return tok;
+    });
+    return { text: text, words: words };
+  }
+
+  /**
+   * Single entry point for every text-validated type.
+   * -> { ok, nudge?: 'apostrophe', nudgeWords?: [] }
+   */
+  function evaluateText(userInput, acceptedList) {
+    if (matchesAnyAnswer(userInput, acceptedList)) return { ok: true };
+    const raw = String(userInput == null ? '' : userInput).trim();
+    if (!raw) return { ok: false };
+    const repaired = repairApostrophes(raw);
+    if (repaired.words.length && matchesAnyAnswer(repaired.text, acceptedList)) {
+      const uniq = repaired.words.filter(function (w, i, arr) { return arr.indexOf(w) === i; });
+      return { ok: true, nudge: 'apostrophe', nudgeWords: uniq };
+    }
+    return { ok: false };
+  }
+
+  /** Strip ALL punctuation except apostrophes/hyphen-joins (speech transcripts have none). */
+  function stripSpeechPunctuation(str) {
+    return String(str == null ? '' : str)
+      .replace(/[\u2018\u2019\u00B4`]/g, "'")
+      .replace(/[.,!?;:"\u201C\u201D()\[\]]/g, ' ')
+      .replace(/\s+-\s+|[\u2013\u2014]/g, ' ')
+      .replace(/(\w)-(\w)/g, '$1 $2')
+      .replace(/\s+/g, ' ')
+      .trim();
+  }
+
+  /** Validate a spoken/typed answer for `speak`: punctuation-insensitive, apostrophe-tolerant. */
+  function evaluateSpeech(candidates, acceptedList) {
+    const accepted = (acceptedList || []).map(stripSpeechPunctuation);
+    const list = (Array.isArray(candidates) ? candidates : [candidates])
+      .map(function (c) { return String(c == null ? '' : c).trim(); })
+      .filter(Boolean);
+    let best = null;
+    for (let i = 0; i < list.length; i += 1) {
+      const ev = evaluateText(stripSpeechPunctuation(list[i]), accepted);
+      if (ev.ok && !ev.nudge) return { ok: true, text: list[i] };
+      if (ev.ok && !best) best = Object.assign({ text: list[i] }, ev);
+    }
+    if (best) return best;
+    return { ok: false, text: list[0] || '' };
   }
 
   /**
@@ -693,9 +817,17 @@
    * Render interactive widget HTML inside `widgetEl` for the given exercise.
    */
   function renderWidget(exercise, widgetEl, callbacks) {
+    teardownWidget(widgetEl);
     widgetEl.innerHTML = '';
     const type = exercise.type;
     const onInteraction = (callbacks && callbacks.onInteraction) || function () {};
+    widgetEl.setAttribute('data-widget-type', String(type || ''));
+
+    if (type === 'timeline-pick') { renderTimelinePick(exercise, widgetEl, onInteraction); return; }
+    if (type === 'match-pairs') { renderMatchPairs(exercise, widgetEl, onInteraction); return; }
+    if (type === 'categorize') { renderCategorize(exercise, widgetEl, onInteraction); return; }
+    if (type === 'translate') { renderTranslate(exercise, widgetEl, onInteraction); return; }
+    if (type === 'speak') { renderSpeak(exercise, widgetEl, onInteraction); return; }
 
     if (type === 'fill-blank') {
       const prompt = exercise.prompt || '___';
@@ -755,7 +887,7 @@
       (exercise.options || []).forEach(function (optText, idx) {
         const btn = document.createElement('button');
         btn.type = 'button';
-        btn.className = 'mc-option-btn';
+        btn.className = 'mc-option-btn mc-option';
         btn.setAttribute('data-option-idx', String(idx));
         btn.innerHTML =
           '<span class="mc-keycap">' + (idx + 1) + '</span>' +
@@ -1018,11 +1150,954 @@
     }
   }
 
+  /* ========================================================================
+     v9 WIDGETS: timeline-pick, match-pairs, categorize, translate, speak
+     ======================================================================== */
+
+  const TIMELINE_DESCRIPTIONS = {
+    'past-point': 'Finished action at one point in the past',
+    'past-span': 'Action in progress over a period in the past',
+    'past-before-past': 'Earlier past action before another past moment',
+    'past-habit': 'Repeated action or habit in the past',
+    'present-now': 'Action happening right now',
+    'present-habit': 'Repeated action: habit, routine or fact',
+    'present-span-from-past': 'Started in the past and continues up to now',
+    'future-point': 'Action at one point in the future',
+    'future-span': 'Action in progress over a period in the future',
+    'future-before-point': 'Action completed before a future moment'
+  };
+
+  /** Tiny inline SVG timeline (168x40 viewBox) for one of the 10 contract codes. */
+  function timelineSvg(code) {
+    const NOW = 96;
+    let marks = '';
+    switch (code) {
+      case 'past-point':
+        marks = '<circle class="tl-mark" cx="48" cy="24" r="5"/>';
+        break;
+      case 'past-span':
+        marks = '<rect class="tl-span" x="26" y="20" width="48" height="8" rx="4"/>';
+        break;
+      case 'past-before-past':
+        marks = '<circle class="tl-mark" cx="28" cy="24" r="5"/>' +
+          '<circle class="tl-ref" cx="66" cy="24" r="4.5"/>' +
+          '<path class="tl-arrow" d="M35 13 H58 M54 10 L58 13 L54 16"/>' +
+          '<text class="tl-label" x="28" y="11" text-anchor="middle">1</text>' +
+          '<text class="tl-label" x="66" y="11" text-anchor="middle">2</text>';
+        break;
+      case 'past-habit':
+        marks = [20, 36, 52, 68].map(function (x) { return '<circle class="tl-mark" cx="' + x + '" cy="24" r="3.4"/>'; }).join('');
+        break;
+      case 'present-now':
+        marks = '<path class="tl-wave" d="M82 24 q3.5 -7 7 0 t7 0 t7 0 t7 0"/>' +
+          '<circle class="tl-mark" cx="' + NOW + '" cy="24" r="4"/>';
+        break;
+      case 'present-habit':
+        marks = [18, 38, 58, 78, 114, 134, 152].map(function (x) { return '<circle class="tl-mark" cx="' + x + '" cy="24" r="3.2"/>'; }).join('');
+        break;
+      case 'present-span-from-past':
+        marks = '<rect class="tl-span" x="34" y="20" width="' + (NOW - 34) + '" height="8" rx="4"/>' +
+          '<circle class="tl-ref" cx="34" cy="24" r="4.5"/>' +
+          '<circle class="tl-mark" cx="' + NOW + '" cy="24" r="4"/>';
+        break;
+      case 'future-point':
+        marks = '<circle class="tl-mark" cx="136" cy="24" r="5"/>';
+        break;
+      case 'future-span':
+        marks = '<rect class="tl-span" x="114" y="20" width="42" height="8" rx="4"/>';
+        break;
+      case 'future-before-point':
+        marks = '<rect class="tl-span tl-span-soft" x="102" y="21" width="28" height="6" rx="3"/>' +
+          '<circle class="tl-mark" cx="130" cy="24" r="4.5"/>' +
+          '<path class="tl-ref-line" d="M148 12 V32"/>' +
+          '<text class="tl-label" x="148" y="10" text-anchor="middle">by</text>';
+        break;
+      default:
+        marks = '';
+    }
+    const desc = TIMELINE_DESCRIPTIONS[code] || 'Timeline';
+    return (
+      '<svg class="tl-svg" viewBox="0 0 168 40" width="168" height="40" role="img" aria-label="' + escapeHtml(desc) + '" focusable="false">' +
+        '<title>' + escapeHtml(desc) + '</title>' +
+        '<path class="tl-axis" d="M6 24 H160 M155 20 L161 24 L155 28"/>' +
+        '<path class="tl-now" d="M' + NOW + ' 9 V33"/>' +
+        '<text class="tl-now-label" x="' + NOW + '" y="39" text-anchor="middle">now</text>' +
+        marks +
+      '</svg>'
+    );
+  }
+
+  function renderPromptWithSlots(prompt, className) {
+    const promptEl = document.createElement('div');
+    promptEl.className = className;
+    const text = String(prompt || '');
+    if (/_{2,}/.test(text)) {
+      const parts = text.split(/_{2,}/);
+      parts.forEach(function (part, idx) {
+        promptEl.appendChild(document.createTextNode(part));
+        if (idx < parts.length - 1) {
+          const slot = document.createElement('span');
+          slot.className = 'mc-slot';
+          slot.textContent = '___';
+          promptEl.appendChild(slot);
+        }
+      });
+    } else {
+      promptEl.textContent = text;
+    }
+    return promptEl;
+  }
+
+  function blurIfPointer(evt, el) {
+    if (evt && evt.detail > 0 && el && typeof el.blur === 'function') el.blur();
+  }
+
+  function renderTimelinePick(exercise, widgetEl, onInteraction) {
+    widgetEl.appendChild(renderPromptWithSlots(exercise.prompt, 'mc-prompt'));
+    const optionsWrap = document.createElement('div');
+    optionsWrap.className = 'mc-options tl-options';
+    (exercise.options || []).forEach(function (opt, idx) {
+      const label = optionLabel(opt);
+      const code = opt && typeof opt === 'object' ? opt.timeline : '';
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'mc-option-btn mc-option tl-option';
+      btn.setAttribute('data-option-idx', String(idx));
+      btn.innerHTML =
+        '<span class="mc-keycap">' + (idx + 1) + '</span>' +
+        '<span class="tl-option-body">' +
+          '<span class="mc-option-text">' + escapeHtml(label) + '</span>' +
+          timelineSvg(code) +
+        '</span>';
+      btn.addEventListener('click', function (evt) {
+        selectMcOption(widgetEl, idx, label);
+        blurIfPointer(evt, btn);
+        onInteraction();
+      });
+      optionsWrap.appendChild(btn);
+    });
+    widgetEl.appendChild(optionsWrap);
+  }
+
+  /* ---------- match-pairs ---------- */
+
+  function shuffledIndexes(n, avoidIdentity) {
+    const arr = [];
+    for (let i = 0; i < n; i += 1) arr.push(i);
+    for (let attempt = 0; attempt < 8; attempt += 1) {
+      for (let i = arr.length - 1; i > 0; i -= 1) {
+        const j = Math.floor(Math.random() * (i + 1));
+        const t = arr[i];
+        arr[i] = arr[j];
+        arr[j] = t;
+      }
+      if (!avoidIdentity || n < 2 || arr.some(function (v, i) { return v !== i; })) break;
+    }
+    return arr;
+  }
+
+  function pairKey(str) {
+    return baseNormalize(str);
+  }
+
+  function renderMatchPairs(exercise, widgetEl, onInteraction) {
+    const pairs = Array.isArray(exercise.pairs) ? exercise.pairs : [];
+    const state = {
+      order: shuffledIndexes(pairs.length, true), // right position -> pair index
+      links: {},                                   // leftIdx -> right position
+      activeLeft: pairs.length ? 0 : null,
+      activeRight: null,
+      history: [],
+      locked: false
+    };
+    widgetEl._mpState = state;
+
+    if (exercise.prompt) {
+      const p = document.createElement('div');
+      p.className = 'mp-prompt';
+      p.textContent = exercise.prompt;
+      widgetEl.appendChild(p);
+    }
+    const hint = document.createElement('div');
+    hint.className = 'widget-help-line';
+    hint.textContent = 'Tap an item on the left, then its match on the right. Keys: number of the match.';
+    widgetEl.appendChild(hint);
+
+    const board = document.createElement('div');
+    board.className = 'mp-board';
+    const leftCol = document.createElement('div');
+    leftCol.className = 'mp-col mp-col-left';
+    leftCol.setAttribute('role', 'group');
+    leftCol.setAttribute('aria-label', 'Items to match');
+    const rightCol = document.createElement('div');
+    rightCol.className = 'mp-col mp-col-right';
+    rightCol.setAttribute('role', 'group');
+    rightCol.setAttribute('aria-label', 'Possible matches');
+
+    function makeItem(side, idx, text) {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'mp-item mp-' + side;
+      btn.setAttribute('data-side', side);
+      btn.setAttribute('data-idx', String(idx));
+      btn.innerHTML =
+        '<span class="mc-keycap">' + (idx + 1) + '</span>' +
+        '<span class="mp-text">' + escapeHtml(text) + '</span>' +
+        '<span class="mp-badge" aria-hidden="true"></span>';
+      btn.addEventListener('click', function (evt) {
+        if (side === 'left') mpClickLeft(widgetEl, idx);
+        else mpClickRight(widgetEl, idx);
+        blurIfPointer(evt, btn);
+        onInteraction();
+      });
+      return btn;
+    }
+
+    pairs.forEach(function (pair, i) {
+      leftCol.appendChild(makeItem('left', i, pair && pair.left));
+    });
+    state.order.forEach(function (pairIdx, pos) {
+      rightCol.appendChild(makeItem('right', pos, pairs[pairIdx] && pairs[pairIdx].right));
+    });
+
+    board.appendChild(leftCol);
+    board.appendChild(rightCol);
+    widgetEl.appendChild(board);
+    syncMatchPairs(widgetEl);
+  }
+
+  function mpLeftForRight(state, pos) {
+    const keys = Object.keys(state.links);
+    for (let i = 0; i < keys.length; i += 1) {
+      if (state.links[keys[i]] === pos) return Number(keys[i]);
+    }
+    return null;
+  }
+
+  function mpNextUnlinked(state, total, from) {
+    for (let k = 1; k <= total; k += 1) {
+      const i = ((from == null ? -1 : from) + k) % total;
+      if (state.links[i] === undefined) return i;
+    }
+    return null;
+  }
+
+  function mpLink(widgetEl, leftIdx, pos) {
+    const state = widgetEl._mpState;
+    const total = state.order.length;
+    const prevLeft = mpLeftForRight(state, pos);
+    if (prevLeft !== null) delete state.links[prevLeft];
+    state.links[leftIdx] = pos;
+    state.history.push(leftIdx);
+    state.activeRight = null;
+    state.activeLeft = mpNextUnlinked(state, total, leftIdx);
+    syncMatchPairs(widgetEl);
+  }
+
+  function mpClickLeft(widgetEl, idx) {
+    const state = widgetEl._mpState;
+    if (!state || state.locked) return;
+    clearMatchMarks(widgetEl);
+    if (state.activeRight !== null) {
+      mpLink(widgetEl, idx, state.activeRight);
+      return;
+    }
+    state.activeLeft = state.activeLeft === idx ? null : idx;
+    syncMatchPairs(widgetEl);
+  }
+
+  function mpClickRight(widgetEl, pos) {
+    const state = widgetEl._mpState;
+    if (!state || state.locked) return;
+    clearMatchMarks(widgetEl);
+    if (state.activeLeft !== null) {
+      mpLink(widgetEl, state.activeLeft, pos);
+      return;
+    }
+    const linkedLeft = mpLeftForRight(state, pos);
+    if (linkedLeft !== null) {
+      // Tap on a connected right item with nothing selected = disconnect it
+      delete state.links[linkedLeft];
+      state.activeLeft = linkedLeft;
+      syncMatchPairs(widgetEl);
+      return;
+    }
+    state.activeRight = state.activeRight === pos ? null : pos;
+    syncMatchPairs(widgetEl);
+  }
+
+  function clearMatchMarks(widgetEl) {
+    widgetEl.querySelectorAll('.mp-correct, .mp-wrong').forEach(function (el) {
+      el.classList.remove('mp-correct', 'mp-wrong');
+    });
+  }
+
+  function syncMatchPairs(widgetEl) {
+    const state = widgetEl._mpState;
+    if (!state) return;
+    widgetEl.querySelectorAll('.mp-left').forEach(function (btn) {
+      const i = Number(btn.getAttribute('data-idx'));
+      const linked = state.links[i] !== undefined;
+      btn.className = btn.className.replace(/\bmp-c\d\b/g, '').replace(/\s+/g, ' ').trim();
+      btn.classList.toggle('is-active', state.activeLeft === i);
+      btn.classList.toggle('is-linked', linked);
+      if (linked) btn.classList.add('mp-c' + (i % 6));
+      btn.setAttribute('aria-pressed', String(state.activeLeft === i));
+      const badge = btn.querySelector('.mp-badge');
+      if (badge) badge.textContent = linked ? '→ ' + (state.links[i] + 1) : '';
+    });
+    widgetEl.querySelectorAll('.mp-right').forEach(function (btn) {
+      const pos = Number(btn.getAttribute('data-idx'));
+      const leftIdx = mpLeftForRight(state, pos);
+      btn.className = btn.className.replace(/\bmp-c\d\b/g, '').replace(/\s+/g, ' ').trim();
+      btn.classList.toggle('is-active', state.activeRight === pos);
+      btn.classList.toggle('is-linked', leftIdx !== null);
+      btn.classList.toggle('is-awaiting', state.activeLeft !== null);
+      if (leftIdx !== null) btn.classList.add('mp-c' + (leftIdx % 6));
+      btn.setAttribute('aria-pressed', String(state.activeRight === pos));
+      const badge = btn.querySelector('.mp-badge');
+      if (badge) badge.textContent = leftIdx !== null ? '← ' + (leftIdx + 1) : '';
+    });
+  }
+
+  function checkMatchPairs(exercise, widgetEl) {
+    const pairs = exercise.pairs || [];
+    const state = widgetEl._mpState;
+    const correctDisplay = pairs.map(function (p) { return p.left + ' → ' + p.right; }).join(' · ');
+    const linkedCount = state ? Object.keys(state.links).length : 0;
+    if (!state || linkedCount < pairs.length) {
+      return {
+        empty: true,
+        incomplete: linkedCount > 0,
+        isCorrect: false,
+        nearTypo: false,
+        userDisplay: '',
+        correctDisplay: correctDisplay,
+        diffHtml: ''
+      };
+    }
+    let allOk = true;
+    const userParts = [];
+    pairs.forEach(function (pair, i) {
+      const pos = state.links[i];
+      const chosen = pairs[state.order[pos]] ? pairs[state.order[pos]].right : '';
+      const ok = pairKey(chosen) === pairKey(pair.right);
+      if (!ok) allOk = false;
+      userParts.push(pair.left + ' → ' + chosen);
+      const lBtn = widgetEl.querySelector('.mp-left[data-idx="' + i + '"]');
+      const rBtn = widgetEl.querySelector('.mp-right[data-idx="' + pos + '"]');
+      if (lBtn) lBtn.classList.add(ok ? 'mp-correct' : 'mp-wrong');
+      if (rBtn) rBtn.classList.add(ok ? 'mp-correct' : 'mp-wrong');
+    });
+    state.activeLeft = null;
+    state.activeRight = null;
+    syncMatchPairs(widgetEl);
+    return {
+      empty: false,
+      isCorrect: allOk,
+      nearTypo: false,
+      userDisplay: userParts.join(' · '),
+      correctDisplay: correctDisplay,
+      diffHtml: ''
+    };
+  }
+
+  function showMatchPairs(exercise, widgetEl) {
+    const pairs = exercise.pairs || [];
+    const state = widgetEl._mpState;
+    if (state) {
+      state.links = {};
+      const usedPos = {};
+      pairs.forEach(function (pair, i) {
+        for (let pos = 0; pos < state.order.length; pos += 1) {
+          if (!usedPos[pos] && pairKey(pairs[state.order[pos]].right) === pairKey(pair.right)) {
+            state.links[i] = pos;
+            usedPos[pos] = true;
+            break;
+          }
+        }
+      });
+      state.activeLeft = null;
+      state.activeRight = null;
+      syncMatchPairs(widgetEl);
+      widgetEl.querySelectorAll('.mp-item').forEach(function (b) { b.classList.add('mp-correct'); });
+    }
+    return pairs.map(function (p) { return p.left + ' → ' + p.right; }).join(' · ');
+  }
+
+  /* ---------- categorize ---------- */
+
+  function renderCategorize(exercise, widgetEl, onInteraction) {
+    const items = Array.isArray(exercise.items) ? exercise.items : [];
+    const categories = Array.isArray(exercise.categories) ? exercise.categories : [];
+    const state = {
+      order: shuffledIndexes(items.length, false),
+      placement: {},   // itemIdx -> categoryIdx
+      active: null,
+      history: []
+    };
+    state.active = state.order.length ? state.order[0] : null;
+    widgetEl._catState = state;
+
+    if (exercise.prompt) {
+      const p = document.createElement('div');
+      p.className = 'cat-prompt';
+      p.textContent = exercise.prompt;
+      widgetEl.appendChild(p);
+    }
+    const hint = document.createElement('div');
+    hint.className = 'widget-help-line';
+    hint.textContent = 'Tap a word, then a group (or drag it). Keys: group number.';
+    widgetEl.appendChild(hint);
+
+    const pool = document.createElement('div');
+    pool.className = 'cat-pool';
+    pool.setAttribute('aria-label', 'Items to sort');
+    widgetEl.appendChild(pool);
+
+    const buckets = document.createElement('div');
+    buckets.className = 'cat-buckets cat-cols-' + Math.min(3, Math.max(1, categories.length));
+    categories.forEach(function (name, cIdx) {
+      const bucket = document.createElement('div');
+      bucket.className = 'cat-bucket';
+      bucket.setAttribute('data-cat-idx', String(cIdx));
+      const head = document.createElement('button');
+      head.type = 'button';
+      head.className = 'cat-bucket-head';
+      head.innerHTML = '<span class="mc-keycap">' + (cIdx + 1) + '</span><span class="cat-bucket-name">' + escapeHtml(name) + '</span>';
+      head.setAttribute('aria-label', 'Put selected item into ' + name);
+      const body = document.createElement('div');
+      body.className = 'cat-bucket-body';
+      bucket.appendChild(head);
+      bucket.appendChild(body);
+      bucket.addEventListener('click', function (evt) {
+        if (evt.target.closest('.cat-chip')) return;
+        if (catPlaceActive(widgetEl, cIdx)) onInteraction();
+        blurIfPointer(evt, head);
+      });
+      bucket.addEventListener('dragover', function (evt) {
+        evt.preventDefault();
+        bucket.classList.add('is-drop-target');
+      });
+      bucket.addEventListener('dragleave', function () { bucket.classList.remove('is-drop-target'); });
+      bucket.addEventListener('drop', function (evt) {
+        evt.preventDefault();
+        bucket.classList.remove('is-drop-target');
+        const itemIdx = Number(evt.dataTransfer ? evt.dataTransfer.getData('text/plain') : NaN);
+        if (!isNaN(itemIdx) && items[itemIdx]) {
+          state.active = itemIdx;
+          if (catPlaceActive(widgetEl, cIdx)) onInteraction();
+        }
+      });
+      buckets.appendChild(bucket);
+    });
+    pool.addEventListener('dragover', function (evt) { evt.preventDefault(); });
+    pool.addEventListener('drop', function (evt) {
+      evt.preventDefault();
+      const itemIdx = Number(evt.dataTransfer ? evt.dataTransfer.getData('text/plain') : NaN);
+      if (!isNaN(itemIdx) && state.placement[itemIdx] !== undefined) {
+        delete state.placement[itemIdx];
+        state.active = itemIdx;
+        clearCatMarks(widgetEl);
+        syncCategorize(widgetEl);
+        onInteraction();
+      }
+    });
+    widgetEl.appendChild(buckets);
+
+    widgetEl._catOnInteraction = onInteraction;
+    widgetEl._catExercise = exercise;
+    syncCategorize(widgetEl);
+  }
+
+  function catNextUnplaced(state) {
+    for (let k = 0; k < state.order.length; k += 1) {
+      if (state.placement[state.order[k]] === undefined) return state.order[k];
+    }
+    return null;
+  }
+
+  function catPlaceActive(widgetEl, cIdx) {
+    const state = widgetEl._catState;
+    if (!state || state.active === null || state.active === undefined) return false;
+    clearCatMarks(widgetEl);
+    state.placement[state.active] = cIdx;
+    state.history.push(state.active);
+    state.active = catNextUnplaced(state);
+    syncCategorize(widgetEl);
+    return true;
+  }
+
+  function clearCatMarks(widgetEl) {
+    widgetEl.querySelectorAll('.cat-correct, .cat-wrong').forEach(function (el) {
+      el.classList.remove('cat-correct', 'cat-wrong');
+    });
+  }
+
+  function syncCategorize(widgetEl) {
+    const state = widgetEl._catState;
+    if (!state) return;
+    const items = (widgetEl._catExercise && widgetEl._catExercise.items) || [];
+    const pool = widgetEl.querySelector('.cat-pool');
+    const bodies = Array.from(widgetEl.querySelectorAll('.cat-bucket-body'));
+    if (!pool) return;
+    const onInteraction = widgetEl._catOnInteraction || function () {};
+
+    // Preserve validation marks across re-sync
+    const marks = {};
+    widgetEl.querySelectorAll('.cat-chip').forEach(function (chip) {
+      const i = chip.getAttribute('data-item-idx');
+      if (chip.classList.contains('cat-correct')) marks[i] = 'cat-correct';
+      else if (chip.classList.contains('cat-wrong')) marks[i] = 'cat-wrong';
+    });
+
+    pool.innerHTML = '';
+    bodies.forEach(function (b) { b.innerHTML = ''; });
+
+    state.order.forEach(function (itemIdx) {
+      const item = items[itemIdx];
+      if (!item) return;
+      const chip = document.createElement('button');
+      chip.type = 'button';
+      chip.className = 'cat-chip';
+      chip.draggable = true;
+      chip.setAttribute('data-item-idx', String(itemIdx));
+      chip.textContent = item.text;
+      if (marks[itemIdx]) chip.classList.add(marks[itemIdx]);
+      const placed = state.placement[itemIdx];
+      chip.classList.toggle('is-active', state.active === itemIdx);
+      chip.setAttribute('aria-pressed', String(state.active === itemIdx));
+      chip.addEventListener('click', function (evt) {
+        clearCatMarks(widgetEl);
+        if (state.placement[itemIdx] !== undefined) {
+          delete state.placement[itemIdx];
+          state.active = itemIdx;
+        } else {
+          state.active = state.active === itemIdx ? null : itemIdx;
+        }
+        syncCategorize(widgetEl);
+        if (evt && evt.detail > 0) {
+          const again = widgetEl.querySelector('.cat-chip[data-item-idx="' + itemIdx + '"]');
+          if (again) again.blur();
+        }
+        onInteraction();
+      });
+      chip.addEventListener('dragstart', function (evt) {
+        if (evt.dataTransfer) {
+          evt.dataTransfer.setData('text/plain', String(itemIdx));
+          evt.dataTransfer.effectAllowed = 'move';
+        }
+      });
+      if (placed !== undefined && bodies[placed]) {
+        bodies[placed].appendChild(chip);
+      } else {
+        pool.appendChild(chip);
+      }
+    });
+
+    if (!pool.children.length) {
+      const done = document.createElement('span');
+      done.className = 'cat-pool-empty';
+      done.textContent = 'All items sorted — press Check.';
+      pool.appendChild(done);
+    }
+    widgetEl.querySelectorAll('.cat-bucket').forEach(function (b) {
+      b.classList.toggle('is-awaiting', state.active !== null && state.active !== undefined);
+    });
+  }
+
+  function checkCategorize(exercise, widgetEl) {
+    const items = exercise.items || [];
+    const categories = exercise.categories || [];
+    const state = widgetEl._catState;
+    const groupText = function (getCat) {
+      return categories.map(function (name, cIdx) {
+        const members = items.filter(function (it, i) { return getCat(it, i) === cIdx; })
+          .map(function (it) { return it.text; });
+        return name + ': ' + (members.length ? members.join(', ') : '—');
+      }).join(' | ');
+    };
+    const correctDisplay = groupText(function (it) { return Number(it.category); });
+    const placedCount = state ? Object.keys(state.placement).length : 0;
+    if (!state || placedCount < items.length) {
+      return {
+        empty: true,
+        incomplete: placedCount > 0,
+        isCorrect: false,
+        nearTypo: false,
+        userDisplay: '',
+        correctDisplay: correctDisplay,
+        diffHtml: ''
+      };
+    }
+    let allOk = true;
+    items.forEach(function (it, i) {
+      const ok = state.placement[i] === Number(it.category);
+      if (!ok) allOk = false;
+      const chip = widgetEl.querySelector('.cat-chip[data-item-idx="' + i + '"]');
+      if (chip) chip.classList.add(ok ? 'cat-correct' : 'cat-wrong');
+    });
+    return {
+      empty: false,
+      isCorrect: allOk,
+      nearTypo: false,
+      userDisplay: groupText(function (it, i) { return state.placement[i]; }),
+      correctDisplay: correctDisplay,
+      diffHtml: ''
+    };
+  }
+
+  function showCategorize(exercise, widgetEl) {
+    const items = exercise.items || [];
+    const state = widgetEl._catState;
+    if (state) {
+      state.placement = {};
+      items.forEach(function (it, i) { state.placement[i] = Number(it.category); });
+      state.active = null;
+      syncCategorize(widgetEl);
+      widgetEl.querySelectorAll('.cat-chip').forEach(function (c) { c.classList.add('cat-correct'); });
+    }
+    return (exercise.categories || []).map(function (name, cIdx) {
+      return name + ': ' + items.filter(function (it) { return Number(it.category) === cIdx; })
+        .map(function (it) { return it.text; }).join(', ');
+    }).join(' | ');
+  }
+
+  /* ---------- translate ---------- */
+
+  function makeListenButton(text, title) {
+    const listenBtn = document.createElement('button');
+    listenBtn.type = 'button';
+    listenBtn.className = 'btn-audio';
+    listenBtn.title = title || 'Listen';
+    listenBtn.innerHTML =
+      '<svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">' +
+        '<path d="M2.5 6v4h2.8l3.7 3V3L5.3 6H2.5z"/>' +
+        '<path d="M11.5 5.3a3.8 3.8 0 0 1 0 5.4"/>' +
+      '</svg><span>Listen</span>';
+    listenBtn.addEventListener('click', function () {
+      if (global.SpeechManager) global.SpeechManager.speak(text, listenBtn);
+    });
+    return listenBtn;
+  }
+
+  function renderTranslate(exercise, widgetEl, onInteraction) {
+    const card = document.createElement('div');
+    card.className = 'translate-source-card';
+    const flag = document.createElement('span');
+    flag.className = 'translate-lang-pill';
+    flag.textContent = 'RU → EN';
+    const src = document.createElement('div');
+    src.className = 'translate-source-text';
+    src.lang = 'ru';
+    src.textContent = exercise.sourceRu || '';
+    card.appendChild(flag);
+    card.appendChild(src);
+
+    const label = document.createElement('label');
+    label.className = 'full-text-input-label';
+    label.textContent = 'Translate into English:';
+    const input = document.createElement('input');
+    input.type = 'text';
+    input.className = 'full-text-input translate-input';
+    input.lang = 'en';
+    input.autocomplete = 'off';
+    input.spellcheck = false;
+    input.setAttribute('autocapitalize', 'sentences');
+    input.placeholder = 'Type the English sentence…';
+    input.addEventListener('input', onInteraction);
+    const inputId = 'translate-input-' + String(exercise.id || 'x').replace(/[^a-zA-Z0-9_-]/g, '');
+    input.id = inputId;
+    label.setAttribute('for', inputId);
+
+    widgetEl.appendChild(card);
+    widgetEl.appendChild(label);
+    widgetEl.appendChild(input);
+    setTimeout(function () { if (input.isConnected) input.focus(); }, 20);
+  }
+
+  /* ---------- speak ---------- */
+
+  const MIC_SVG =
+    '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
+      '<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0"/><path d="M12 18v3"/>' +
+    '</svg>';
+
+  function speechRecognitionAvailable() {
+    return Boolean(global.SpeechManager &&
+      typeof global.SpeechManager.isRecognitionSupported === 'function' &&
+      global.SpeechManager.isRecognitionSupported());
+  }
+
+  function renderSpeak(exercise, widgetEl, onInteraction) {
+    const supported = speechRecognitionAvailable();
+    const state = { supported: supported, listening: false, alts: [], altsFor: null, fromVoice: false, onInteraction: onInteraction };
+    widgetEl._speakState = state;
+
+    const card = document.createElement('div');
+    card.className = 'speak-card';
+    const prompt = document.createElement('div');
+    prompt.className = 'speak-prompt';
+    prompt.textContent = exercise.prompt || '';
+    card.appendChild(prompt);
+    if (exercise.audioText) card.appendChild(makeListenButton(exercise.audioText, 'Listen to the model sentence'));
+    widgetEl.appendChild(card);
+
+    const controls = document.createElement('div');
+    controls.className = 'speak-controls';
+    const mic = document.createElement('button');
+    mic.type = 'button';
+    mic.className = 'speak-mic-btn';
+    mic.setAttribute('aria-pressed', 'false');
+    mic.innerHTML = MIC_SVG + '<span class="speak-mic-label">Tap to speak</span><kbd class="speak-kbd">M</kbd>';
+    mic.addEventListener('click', function (evt) {
+      toggleSpeakListening(widgetEl, onInteraction);
+      blurIfPointer(evt, mic);
+    });
+    const live = document.createElement('div');
+    live.className = 'speak-live';
+    live.setAttribute('aria-live', 'polite');
+    live.textContent = supported ? 'Press the microphone and say the sentence.' : '';
+    controls.appendChild(mic);
+    controls.appendChild(live);
+    widgetEl.appendChild(controls);
+
+    const note = document.createElement('div');
+    note.className = 'speak-note';
+    note.hidden = true;
+    widgetEl.appendChild(note);
+
+    const label = document.createElement('label');
+    label.className = 'full-text-input-label';
+    const input = document.createElement('input');
+    input.type = 'text';
+    input.className = 'full-text-input speak-input';
+    input.autocomplete = 'off';
+    input.spellcheck = false;
+    input.placeholder = supported ? 'Your words appear here — edit if needed…' : 'Type the sentence…';
+    const inputId = 'speak-input-' + String(exercise.id || 'x').replace(/[^a-zA-Z0-9_-]/g, '');
+    input.id = inputId;
+    label.setAttribute('for', inputId);
+    input.addEventListener('input', function () {
+      state.fromVoice = input.value === state.altsFor;
+      onInteraction();
+    });
+    widgetEl.appendChild(label);
+    widgetEl.appendChild(input);
+
+    applySpeakSupport(widgetEl, supported, supported ? '' :
+      'Speech recognition is not available in this browser — type the sentence instead.');
+  }
+
+  function applySpeakSupport(widgetEl, supported, noteText) {
+    const state = widgetEl._speakState;
+    if (state) state.supported = supported;
+    const controls = widgetEl.querySelector('.speak-controls');
+    const note = widgetEl.querySelector('.speak-note');
+    const label = widgetEl.querySelector('.speak-input') ? widgetEl.querySelector('label.full-text-input-label') : null;
+    if (controls) controls.hidden = !supported;
+    if (note) {
+      note.hidden = !noteText;
+      note.textContent = noteText || '';
+    }
+    if (label) label.textContent = supported ? 'Or type what you said:' : 'Type the sentence:';
+  }
+
+  function setMicUi(widgetEl, listening) {
+    const mic = widgetEl.querySelector('.speak-mic-btn');
+    if (!mic) return;
+    mic.classList.toggle('is-listening', listening);
+    mic.setAttribute('aria-pressed', String(listening));
+    const lbl = mic.querySelector('.speak-mic-label');
+    if (lbl) lbl.textContent = listening ? 'Listening… tap to stop' : 'Tap to speak';
+  }
+
+  function toggleSpeakListening(widgetEl, onInteraction) {
+    const state = widgetEl._speakState;
+    if (!state || !state.supported || !global.SpeechManager) return false;
+    onInteraction = onInteraction || state.onInteraction;
+    const live = widgetEl.querySelector('.speak-live');
+    const input = widgetEl.querySelector('.speak-input');
+    if (state.listening) {
+      global.SpeechManager.stopRecognition();
+      return true;
+    }
+    const handle = global.SpeechManager.startRecognition({
+      lang: 'en-US',
+      onStart: function () {
+        state.listening = true;
+        setMicUi(widgetEl, true);
+        if (live) live.textContent = 'Listening…';
+      },
+      onInterim: function (text) {
+        if (!widgetEl.isConnected) return;
+        if (live) live.textContent = text;
+      },
+      onFinal: function (alts) {
+        if (!widgetEl.isConnected || !alts.length) return;
+        state.alts = alts.slice();
+        state.altsFor = alts[0];
+        state.fromVoice = true;
+        if (input) {
+          input.value = alts[0];
+          input.classList.remove('input-correct', 'input-wrong');
+        }
+        if (live) live.textContent = '“' + alts[0] + '”';
+        if (onInteraction) onInteraction();
+      },
+      onError: function (code) {
+        if (!widgetEl.isConnected) return;
+        if (code === 'not-allowed' || code === 'service-not-allowed' || code === 'unsupported') {
+          applySpeakSupport(widgetEl, false, 'Microphone is blocked or unavailable — type the sentence instead.');
+          if (input) input.focus();
+        } else if (live) {
+          live.textContent = code === 'no-speech'
+            ? 'Didn’t catch that — tap the mic and try again.'
+            : 'Recognition error (' + code + ') — try again or type it.';
+        }
+      },
+      onEnd: function () {
+        state.listening = false;
+        if (widgetEl.isConnected) setMicUi(widgetEl, false);
+      }
+    });
+    return Boolean(handle);
+  }
+
+  function checkSpeak(exercise, widgetEl) {
+    const state = widgetEl._speakState || {};
+    const input = widgetEl.querySelector('.speak-input');
+    const val = input ? input.value.trim() : '';
+    const answers = exercise.answers || [];
+    const correctDisplay = answers[0] || '';
+    if (!val) {
+      return { empty: true, isCorrect: false, nearTypo: false, userDisplay: '', correctDisplay: correctDisplay, diffHtml: '' };
+    }
+    const candidates = [val];
+    if (state.fromVoice && val === state.altsFor && Array.isArray(state.alts)) {
+      state.alts.forEach(function (a) { if (candidates.indexOf(a) === -1) candidates.push(a); });
+    }
+    const ev = evaluateSpeech(candidates, answers);
+    const ok = ev.ok;
+    const strippedAnswers = answers.map(stripSpeechPunctuation);
+    const nearTypo = !ok && !state.fromVoice && isNearTypo(stripSpeechPunctuation(val), strippedAnswers);
+    if (input) input.classList.add(ok ? 'input-correct' : 'input-wrong');
+    return withNudge(ev, {
+      empty: false,
+      isCorrect: ok,
+      nearTypo: nearTypo,
+      userDisplay: ok ? ev.text : val,
+      correctDisplay: correctDisplay,
+      diffHtml: !ok ? buildDiffHtml(stripSpeechPunctuation(val), stripSpeechPunctuation(closestAnswer(val, answers))) : ''
+    });
+  }
+
+  /** Stop any active speech recognition (call on navigation). Safe to call anytime. */
+  function stopListening() {
+    if (global.SpeechManager && typeof global.SpeechManager.stopRecognition === 'function') {
+      global.SpeechManager.stopRecognition();
+    }
+  }
+
+  function teardownWidget(widgetEl) {
+    if (widgetEl._speakState && widgetEl._speakState.listening) stopListening();
+    widgetEl._speakState = null;
+    widgetEl._mpState = null;
+    widgetEl._catState = null;
+    widgetEl._catExercise = null;
+    widgetEl._catOnInteraction = null;
+    widgetEl._mcSelectedIndex = undefined;
+  }
+
+  /* ---------- public keyboard helpers ---------- */
+
+  function isNewKeyboardType(type) {
+    return NEW_KEYBOARD_TYPES.indexOf(type) !== -1;
+  }
+
+  function getWidgetKeys(type) {
+    return (WIDGET_KEYS[type] || []).slice();
+  }
+
+  /**
+   * Number-key selection for multiple-choice, timeline-pick, match-pairs, categorize.
+   * `n` is 1-based. Returns true if the key was consumed (caller should preventDefault).
+   * Does NOT call onInteraction — the caller handles its own "answer changed" state.
+   */
+  function selectByNumber(widgetEl, exercise, n) {
+    if (!widgetEl || !exercise) return false;
+    const num = Number(n);
+    if (!(num >= 1 && num <= 9)) return false;
+    const idx = num - 1;
+    const type = exercise.type;
+    if (type === 'multiple-choice' || type === 'timeline-pick') {
+      const opts = exercise.options || [];
+      if (idx >= opts.length) return false;
+      selectMcOption(widgetEl, idx, optionLabel(opts[idx]));
+      return true;
+    }
+    if (type === 'match-pairs') {
+      const state = widgetEl._mpState;
+      if (!state || idx >= state.order.length) return false;
+      if (state.activeLeft !== null) mpClickRight(widgetEl, idx);
+      else mpClickLeft(widgetEl, idx);
+      return true;
+    }
+    if (type === 'categorize') {
+      const state = widgetEl._catState;
+      if (!state || idx >= (exercise.categories || []).length) return false;
+      if (state.active === null || state.active === undefined) state.active = catNextUnplaced(state);
+      return catPlaceActive(widgetEl, idx);
+    }
+    return false;
+  }
+
+  /** Backspace: undo the last link (match-pairs) or placement (categorize). */
+  function undoLast(widgetEl, exercise) {
+    if (!widgetEl || !exercise) return false;
+    if (exercise.type === 'match-pairs' && widgetEl._mpState) {
+      const st = widgetEl._mpState;
+      while (st.history.length) {
+        const leftIdx = st.history.pop();
+        if (st.links[leftIdx] !== undefined) {
+          delete st.links[leftIdx];
+          st.activeLeft = leftIdx;
+          st.activeRight = null;
+          clearMatchMarks(widgetEl);
+          syncMatchPairs(widgetEl);
+          return true;
+        }
+      }
+      return false;
+    }
+    if (exercise.type === 'categorize' && widgetEl._catState) {
+      const st = widgetEl._catState;
+      while (st.history.length) {
+        const itemIdx = st.history.pop();
+        if (st.placement[itemIdx] !== undefined) {
+          delete st.placement[itemIdx];
+          st.active = itemIdx;
+          clearCatMarks(widgetEl);
+          syncCategorize(widgetEl);
+          return true;
+        }
+      }
+      return false;
+    }
+    return false;
+  }
+
+  /** `M` key for speak exercises. Returns true if handled. */
+  function toggleMic(widgetEl, exercise) {
+    if (!widgetEl || !exercise || exercise.type !== 'speak') return false;
+    return toggleSpeakListening(widgetEl, null);
+  }
+
   function selectMcOption(widgetEl, idx, text) {
     widgetEl.querySelectorAll('.mc-option-btn').forEach(function (btn) {
       const bIdx = Number(btn.getAttribute('data-option-idx'));
       btn.classList.toggle('selected', bIdx === idx);
-      btn.classList.remove('opt-correct', 'opt-wrong');
+      btn.classList.remove('opt-correct', 'opt-wrong', 'correct-reveal');
     });
     const slots = Array.from(widgetEl.querySelectorAll('.mc-slot'));
     if (slots.length) {
@@ -1038,13 +2113,10 @@
     widgetEl._mcSelectedIndex = idx;
   }
 
+  /** Legacy helper kept for app.js: MC + timeline-pick only. Prefer selectByNumber(). */
   function selectMcByNumber(widgetEl, exercise, num1Based) {
-    if (!exercise || exercise.type !== 'multiple-choice') return false;
-    const idx = num1Based - 1;
-    const opts = exercise.options || [];
-    if (idx < 0 || idx >= opts.length) return false;
-    selectMcOption(widgetEl, idx, opts[idx]);
-    return true;
+    if (!exercise || (exercise.type !== 'multiple-choice' && exercise.type !== 'timeline-pick')) return false;
+    return selectByNumber(widgetEl, exercise, num1Based);
   }
 
   function handleWordBuilderBackspace(widgetEl, exercise) {
@@ -1108,9 +2180,11 @@
     widgetEl.querySelectorAll('.input-correct, .input-wrong').forEach(function (el) {
       el.classList.remove('input-correct', 'input-wrong');
     });
-    widgetEl.querySelectorAll('.opt-correct, .opt-wrong').forEach(function (el) {
-      el.classList.remove('opt-correct', 'opt-wrong');
+    widgetEl.querySelectorAll('.opt-correct, .opt-wrong, .correct-reveal').forEach(function (el) {
+      el.classList.remove('opt-correct', 'opt-wrong', 'correct-reveal');
     });
+    clearMatchMarks(widgetEl);
+    clearCatMarks(widgetEl);
     widgetEl.querySelectorAll('.slot-correct, .slot-wrong').forEach(function (el) {
       el.classList.remove('slot-correct', 'slot-wrong');
     });
@@ -1121,6 +2195,39 @@
       el.hidden = true;
       el.textContent = '';
     });
+  }
+
+  function withNudge(ev, result) {
+    if (ev && ev.nudge && result.isCorrect) {
+      result.nudge = ev.nudge;
+      result.nudgeWords = ev.nudgeWords || [];
+    }
+    return result;
+  }
+
+  function optionLabel(opt) {
+    if (opt && typeof opt === 'object') return String(opt.label == null ? '' : opt.label);
+    return String(opt == null ? '' : opt);
+  }
+
+  /** Pick the accepted answer closest (by word count + LCS-ish overlap) to the user's text for diffs. */
+  function closestAnswer(userText, answers) {
+    const list = (answers || []).filter(function (a) { return a != null && String(a).trim(); });
+    if (list.length <= 1) return list[0] || '';
+    const uWords = baseNormalize(userText).split(' ');
+    let best = list[0];
+    let bestScore = -Infinity;
+    list.forEach(function (ans) {
+      const aWords = baseNormalize(ans).split(' ');
+      let common = 0;
+      aWords.forEach(function (w) { if (uWords.indexOf(w) !== -1) common += 1; });
+      const score = common * 2 - Math.abs(aWords.length - uWords.length);
+      if (score > bestScore) {
+        bestScore = score;
+        best = ans;
+      }
+    });
+    return best;
   }
 
   /**
@@ -1148,24 +2255,25 @@
           diffHtml: ''
         };
       }
-      const ok = matchesAnyAnswer(val, answers);
+      const ev = evaluateText(val, answers);
+      const ok = ev.ok;
       const nearTypo = !ok && isNearTypo(val, answers);
       inputs.forEach(function (inp) {
         inp.classList.add(ok ? 'input-correct' : 'input-wrong');
       });
-      return {
+      return withNudge(ev, {
         empty: false,
         isCorrect: ok,
         nearTypo: nearTypo,
         userDisplay: val,
         correctDisplay: correctDisplay,
         diffHtml: !ok ? buildDiffHtml(val, correctDisplay) : ''
-      };
+      });
     }
 
-    if (type === 'multiple-choice') {
+    if (type === 'multiple-choice' || type === 'timeline-pick') {
       const selIdx = widgetEl._mcSelectedIndex;
-      const opts = exercise.options || [];
+      const opts = (exercise.options || []).map(optionLabel);
       const correctIdx = Number(exercise.correctIndex);
       const correctDisplay = opts[correctIdx] || '';
       if (selIdx === undefined || selIdx === null) {
@@ -1185,6 +2293,8 @@
           btn.classList.add('opt-correct');
         } else if (bIdx === selIdx && !ok) {
           btn.classList.add('opt-wrong');
+        } else if (bIdx === correctIdx && !ok) {
+          btn.classList.add('correct-reveal');
         }
       });
       widgetEl.querySelectorAll('.mc-slot').forEach(function (slot) {
@@ -1249,7 +2359,8 @@
           diffHtml: ''
         };
       }
-      const ok = matchesAnyAnswer(val, accepted);
+      const ev = evaluateText(val, accepted);
+      const ok = ev.ok;
       const nearTypo = !ok && isNearTypo(val, accepted);
       if (input) {
         input.classList.add(ok ? 'input-correct' : 'input-wrong');
@@ -1268,17 +2379,17 @@
           diffTarget = exercise.correction;
         }
       }
-      return {
+      return withNudge(ev, {
         empty: false,
         isCorrect: ok,
         nearTypo: nearTypo,
         userDisplay: val,
         correctDisplay: display,
         diffHtml: !ok ? buildDiffHtml(val, diffTarget) : ''
-      };
+      });
     }
 
-    if (type === 'transform') {
+    if (type === 'transform' || type === 'translate') {
       const input = widgetEl.querySelector('.full-text-input');
       const val = input ? input.value.trim() : '';
       const answers = exercise.answers || [];
@@ -1293,19 +2404,20 @@
           diffHtml: ''
         };
       }
-      const ok = matchesAnyAnswer(val, answers);
+      const ev = evaluateText(val, answers);
+      const ok = ev.ok;
       const nearTypo = !ok && isNearTypo(val, answers);
       if (input) {
         input.classList.add(ok ? 'input-correct' : 'input-wrong');
       }
-      return {
+      return withNudge(ev, {
         empty: false,
         isCorrect: ok,
         nearTypo: nearTypo,
         userDisplay: val,
         correctDisplay: correctDisplay,
-        diffHtml: !ok ? buildDiffHtml(val, correctDisplay) : ''
-      };
+        diffHtml: !ok ? buildDiffHtml(val, closestAnswer(val, answers)) : ''
+      });
     }
 
     if (type === 'context-cloze') {
@@ -1332,12 +2444,17 @@
       let wrongCount = 0;
       let typoCount = 0;
       const userParts = [];
+      const nudgeWords = [];
 
       inputs.forEach(function (inp) {
         const idx = Number(inp.getAttribute('data-blank-idx'));
         const blankDef = blanks[idx] || { answers: [] };
         const blankAnswers = blankDef.answers || [];
-        const ok = matchesAnyAnswer(inp.value, blankAnswers);
+        const ev = evaluateText(inp.value, blankAnswers);
+        const ok = ev.ok || (blankAnswers.some(isZeroArticleAnswer) && isZeroArticleAnswer(inp.value));
+        if (ev.nudge) {
+          ev.nudgeWords.forEach(function (w) { if (nudgeWords.indexOf(w) === -1) nudgeWords.push(w); });
+        }
         userParts.push('(' + (idx + 1) + ') ' + inp.value.trim());
         inp.classList.add(ok ? 'input-correct' : 'input-wrong');
         const corrTag = inp.parentElement ? inp.parentElement.querySelector('.cloze-correction-tag') : null;
@@ -1354,15 +2471,19 @@
         }
       });
 
-      return {
+      return withNudge(allOk && nudgeWords.length ? { nudge: 'apostrophe', nudgeWords: nudgeWords } : {}, {
         empty: false,
         isCorrect: allOk,
         nearTypo: !allOk && wrongCount > 0 && typoCount === wrongCount,
         userDisplay: userParts.join(' · '),
         correctDisplay: correctDisplay,
         diffHtml: ''
-      };
+      });
     }
+
+    if (type === 'match-pairs') return checkMatchPairs(exercise, widgetEl);
+    if (type === 'categorize') return checkCategorize(exercise, widgetEl);
+    if (type === 'speak') return checkSpeak(exercise, widgetEl);
 
     return {
       empty: true,
@@ -1400,13 +2521,13 @@
       return ans;
     }
 
-    if (type === 'multiple-choice') {
+    if (type === 'multiple-choice' || type === 'timeline-pick') {
       const correctIdx = Number(exercise.correctIndex);
-      const opts = exercise.options || [];
+      const opts = (exercise.options || []).map(optionLabel);
       const ans = opts[correctIdx] || '';
       selectMcOption(widgetEl, correctIdx, ans);
       const correctBtn = widgetEl.querySelector('.mc-option-btn[data-option-idx="' + correctIdx + '"]');
-      if (correctBtn) correctBtn.classList.add('opt-correct');
+      if (correctBtn) correctBtn.classList.add('opt-correct', 'correct-reveal');
       widgetEl.querySelectorAll('.mc-slot').forEach(function (slot) {
         slot.classList.add('slot-correct');
       });
@@ -1441,7 +2562,11 @@
       return ans;
     }
 
-    if (type === 'transform') {
+    if (type === 'match-pairs') return showMatchPairs(exercise, widgetEl);
+    if (type === 'categorize') return showCategorize(exercise, widgetEl);
+
+    if (type === 'transform' || type === 'translate' || type === 'speak') {
+      if (type === 'speak') stopListening();
       const ans = (exercise.answers && exercise.answers[0]) || '';
       const input = widgetEl.querySelector('.full-text-input');
       if (input) {
@@ -1478,6 +2603,19 @@
     showAnswer: showAnswer,
     selectMcByNumber: selectMcByNumber,
     handleWordBuilderBackspace: handleWordBuilderBackspace,
-    handleWordBuilderTypePick: handleWordBuilderTypePick
+    handleWordBuilderTypePick: handleWordBuilderTypePick,
+
+    // v9 additions
+    evaluateText: evaluateText,
+    evaluateSpeech: evaluateSpeech,
+    repairApostrophes: repairApostrophes,
+    timelineSvg: timelineSvg,
+    TIMELINE_CODES: Object.keys(TIMELINE_DESCRIPTIONS),
+    selectByNumber: selectByNumber,
+    undoLast: undoLast,
+    toggleMic: toggleMic,
+    stopListening: stopListening,
+    isNewKeyboardType: isNewKeyboardType,
+    getWidgetKeys: getWidgetKeys
   };
 })(window);

@@ -1,18 +1,22 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="ru">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="English Grammar Academy — Interactive dark-themed English grammar trainer with live theory, 6 exercise types, customizable mixed exams, SRS mistakes review, dictation mode, irregular verbs trainer, and activity heatmap.">
+  <meta name="description" content="English Grammar Academy — Interactive dark-themed English grammar trainer with live theory, 11 exercise types, 34 lessons, level diagnostic, RU→EN translation, lesson reviews, customizable mixed exams, SRS mistakes review, dictation mode, irregular verbs trainer, and activity heatmap.">
   <title>English Grammar Academy — Interactive Grammar Trainer</title>
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%231b1b1d'/%3E%3Cpath d='M16 4L5 8.5v7.2c0 6.4 4.7 12.3 11 13.8 6.3-1.5 11-7.4 11-13.8V8.5L16 4z' fill='%2351b848'/%3E%3Cpath d='M10.5 12.2c1.9-.6 3.8-.3 5.5.8 1.7-1.1 3.6-1.4 5.5-.8v7.6c-1.8-.5-3.7-.2-5.5.9-1.8-1.1-3.7-1.4-5.5-.9v-7.6z' fill='%231b1b1d'/%3E%3C/svg%3E">
-  <link rel="stylesheet" href="./css/styles.css?v=8">
+  <meta name="theme-color" content="#18181a">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="apple-touch-icon" href="./icons/icon-192.png">
+  <link rel="stylesheet" href="./css/styles.css?v=9">
+  <link rel="stylesheet" href="./css/widgets.css?v=9">
 </head>
-<body>
+<body class="screen-app">
   <!-- TOP NAVIGATION BAR (HTML Academy Dark Style) -->
   <header class="topbar" role="banner">
     <div class="topbar-left">
-      <button type="button" class="brand" id="brand-home-btn" title="English Grammar Academy — Return to current lesson">
+      <button type="button" class="brand" id="brand-home-btn" title="Моё обучение — главная" aria-label="English Grammar Academy — Моё обучение">
         <svg class="brand-logo" viewBox="0 0 32 32" width="26" height="26" aria-hidden="true">
           <path d="M16 2.5L4.5 7.2v7.8c0 6.9 4.9 13.3 11.5 14.9 6.6-1.6 11.5-8 11.5-14.9V7.2L16 2.5z" fill="#51b848"/>
           <path d="M10.2 11.4c2-.6 4-.3 5.8.9 1.8-1.2 3.8-1.5 5.8-.9v8.1c-1.9-.6-3.9-.3-5.8.9-1.9-1.2-3.9-1.5-5.8-.9v-8.1z" fill="#1b1b1d"/>
@@ -21,7 +25,13 @@
         <span class="brand-name">English Grammar Academy</span>
       </button>
 
-      <div class="lesson-nav" aria-label="Lesson navigation">
+      <nav class="topnav app-only" id="topnav" aria-label="Основная навигация">
+        <a href="#courses" class="topnav-link" data-nav="courses">Курсы</a>
+        <a href="#matrix" class="topnav-link" data-nav="matrix">Матрица навыков</a>
+        <a href="#roadmap" class="topnav-link" data-nav="roadmap">Карта обучения</a>
+      </nav>
+
+      <div class="lesson-nav trainer-only" aria-label="Lesson navigation">
         <button type="button" class="nav-arrow-btn" id="prev-lesson-btn" title="Previous lesson" aria-label="Previous lesson">
           <svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <path d="M10 3.5L5.5 8 10 12.5"/>
@@ -44,12 +54,12 @@
             </div>
             <div class="dropdown-body" id="lesson-dropdown-list"></div>
             <div class="dropdown-footer">
-              <button type="button" class="dropdown-reset-btn" id="reset-all-progress-btn">Reset All Progress</button>
+              <a href="#courses" class="dropdown-footer-link" id="dropdown-all-courses-link">Все курсы →</a>
             </div>
           </div>
         </div>
 
-        <span class="step-pill" id="step-pill" title="Current lesson position">1 / 25</span>
+        <span class="step-pill" id="step-pill" title="Current lesson position">1 / 34</span>
 
         <button type="button" class="nav-arrow-btn" id="next-lesson-btn" title="Next lesson" aria-label="Next lesson">
           <svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -69,8 +79,16 @@
         <span class="kbd-shortcut" aria-hidden="true">⌘K</span>
       </button>
 
+      <a href="#dashboard" class="topbar-btn app-only topbar-mylearning-btn" id="my-learning-btn" title="Моё обучение">
+        <svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M2 7.2L8 2.5l6 4.7V13.5H2z"/>
+          <path d="M6.3 13.5V9.5h3.4v4"/>
+        </svg>
+        <span class="topbar-btn-label">Моё обучение</span>
+      </a>
+
       <!-- TASKS DROPDOWN -->
-      <div class="tasks-dropdown-wrap" id="tasks-dropdown-wrap">
+      <div class="tasks-dropdown-wrap trainer-only" id="tasks-dropdown-wrap">
         <button type="button" class="topbar-btn topbar-tasks-btn" id="tasks-selector-btn" aria-haspopup="true" aria-expanded="false" title="View tasks checklist for current session">
           <svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <path d="M2.5 4.2l1.4 1.4 2.4-2.6"/>
@@ -100,7 +118,7 @@
         </div>
       </div>
 
-      <button type="button" class="topbar-btn" id="dictation-btn" title="Listening &amp; Dictation Mode — type spoken sentences">
+      <button type="button" class="topbar-btn trainer-only" id="dictation-btn" title="Listening &amp; Dictation Mode — type spoken sentences">
         <svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <path d="M2.5 9.5V8a5.5 5.5 0 0 1 11 0v1.5"/>
           <rect x="2" y="9" width="2.6" height="4.5" rx="1"/>
@@ -109,7 +127,7 @@
         <span class="topbar-btn-label">Dictation</span>
       </button>
 
-      <button type="button" class="topbar-btn" id="mixed-exam-btn" title="Customize &amp; launch a Mixed Exam across modules">
+      <button type="button" class="topbar-btn trainer-only" id="mixed-exam-btn" title="Customize &amp; launch a Mixed Exam across modules">
         <svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <path d="M2 4h3l2 4 2-4h5"/>
           <path d="M12 2l2 2-2 2"/>
@@ -119,7 +137,7 @@
         <span class="topbar-btn-label">Mixed Exam</span>
       </button>
 
-      <button type="button" class="topbar-btn" id="mistakes-btn" title="Spaced-repetition Mistakes Review queue">
+      <button type="button" class="topbar-btn trainer-only" id="mistakes-btn" title="Spaced-repetition Mistakes Review queue">
         <svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <circle cx="8" cy="8" r="6"/>
           <path d="M8 5v3.5"/>
@@ -129,7 +147,7 @@
         <span class="badge-count" id="mistakes-count-badge" hidden>0</span>
       </button>
 
-      <button type="button" class="topbar-btn" id="irregular-verbs-btn" title="Irregular Verbs Reference &amp; Standalone Practice Trainer">
+      <button type="button" class="topbar-btn trainer-only" id="irregular-verbs-btn" title="Irregular Verbs Reference &amp; Standalone Practice Trainer">
         <svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <path d="M2.5 3.5h11v9h-11z"/>
           <path d="M2.5 6.5h11M6.2 6.5v6M9.8 6.5v6"/>
@@ -147,8 +165,13 @@
     </div>
   </header>
 
+  <!-- APP SCREENS: Dashboard / Courses / Course / Roadmap / Cheatsheet (rendered by js/views.js) -->
+  <main class="screen-view" id="screen-view" tabindex="-1" aria-live="polite">
+    <div class="loading-state">Загрузка…</div>
+  </main>
+
   <!-- MAIN SPLIT-SCREEN WORKSPACE (with HTML Academy-style left framing) -->
-  <main class="workspace" id="workspace">
+  <main class="workspace" id="workspace" hidden>
     <!-- LEFT VERTICAL RAIL ("Theory" tab like HTML Academy's "Теория") -->
     <aside class="theory-rail" aria-label="Theory panel toggle">
       <button type="button" class="theory-rail-btn active" id="theory-rail-btn" aria-expanded="true" title="Toggle Theory Panel (T)">
@@ -243,6 +266,16 @@
         </div>
         <div class="action-bar-right">
           <span class="shortcut-hint" id="shortcut-hint">Enter to check</span>
+          <div class="action-more-wrap" id="action-more-wrap">
+            <button type="button" class="btn btn-ghost btn-more" id="btn-more" aria-haspopup="true" aria-expanded="false" title="More actions" aria-label="More actions">
+              <svg viewBox="0 0 16 16" width="16" height="16" fill="currentColor" aria-hidden="true"><circle cx="3.5" cy="8" r="1.4"/><circle cx="8" cy="8" r="1.4"/><circle cx="12.5" cy="8" r="1.4"/></svg>
+            </button>
+            <div class="action-more-menu" id="action-more-menu" role="menu" hidden>
+              <button type="button" class="action-more-item" id="more-show-answer" role="menuitem">Show Answer</button>
+              <button type="button" class="action-more-item" id="more-reset" role="menuitem">Reset</button>
+              <button type="button" class="action-more-item" id="more-skip" role="menuitem">Skip →</button>
+            </div>
+          </div>
           <button type="button" class="btn btn-ghost btn-skip" id="btn-next" title="Skip to next task">
             <span>Skip</span>
             <svg viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -413,7 +446,7 @@
           <circle cx="7" cy="7" r="4.5"/>
           <path d="M10.5 10.5L14 14"/>
         </svg>
-        <input type="search" id="cmd-palette-input" class="cmd-palette-input" placeholder="Search 25 lessons, rule sections, 122 irregular verbs, or actions…" autocomplete="off">
+        <input type="search" id="cmd-palette-input" class="cmd-palette-input" placeholder="Search 34 lessons, rule sections, 122 irregular verbs, or actions…" autocomplete="off">
         <button type="button" class="icon-close-btn" id="cmd-palette-close" aria-label="Close search">
           <svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
             <path d="M4 4l8 8M12 4l-8 8"/>
@@ -433,11 +466,21 @@
   <div class="toast-container" id="toast-container" aria-live="polite"></div>
 
   <!-- SCRIPTS (Zero dependencies, pure vanilla JS) -->
-  <script src="./js/markdown.js?v=8"></script>
-  <script src="./js/speech.js?v=8"></script>
-  <script src="./js/irregular-verbs.js?v=8"></script>
-  <script src="./js/exercises.js?v=8"></script>
-  <script src="./js/features.js?v=8"></script>
-  <script src="./js/app.js?v=8"></script>
+  <script src="./js/markdown.js?v=9"></script>
+  <script src="./js/speech.js?v=9"></script>
+  <script src="./js/irregular-verbs.js?v=9"></script>
+  <script src="./js/exercises.js?v=9"></script>
+  <script src="./js/features.js?v=9"></script>
+  <script src="./js/views.js?v=9"></script>
+  <script src="./js/app.js?v=9"></script>
+  <script>
+    if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
+      window.addEventListener('load', function () {
+        try {
+          navigator.serviceWorker.register('./sw.js').catch(function () {});
+        } catch (_) {}
+      });
+    }
+  </script>
 </body>
 </html>

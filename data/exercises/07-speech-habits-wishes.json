@@ -1,0 +1,1490 @@
+{
+  "26-phrasal-verbs": [
+    {
+      "id": "phv-1",
+      "type": "match-pairs",
+      "taskTitle": "Phrasal Verb Meanings",
+      "instruction": "Match each phrasal verb with its meaning.",
+      "prompt": "Connect the phrasal verb to its one-word or short meaning.",
+      "pairs": [
+        {
+          "left": "put off",
+          "right": "postpone"
+        },
+        {
+          "left": "call off",
+          "right": "cancel"
+        },
+        {
+          "left": "look after",
+          "right": "take care of"
+        },
+        {
+          "left": "find out",
+          "right": "discover"
+        },
+        {
+          "left": "give up",
+          "right": "stop doing (a habit)"
+        },
+        {
+          "left": "run into",
+          "right": "meet by chance"
+        }
+      ],
+      "hint": "Think of the everyday situation each verb describes: meetings, habits, children, news.",
+      "explanation": "put off = postpone, call off = cancel, look after = take care of, find out = discover, give up = stop doing a habit, run into = meet by chance.",
+      "audioText": "They put off the meeting because the manager was ill."
+    },
+    {
+      "id": "phv-2",
+      "type": "multiple-choice",
+      "taskTitle": "Pronoun Position",
+      "instruction": "Choose the correct option to complete the sentence.",
+      "prompt": "My phone is on the floor. Can you ___?",
+      "options": [
+        "pick up it",
+        "pick it up",
+        "it pick up",
+        "up pick it"
+      ],
+      "correctIndex": 1,
+      "hint": "With a separable phrasal verb, where does a pronoun like 'it' go?",
+      "explanation": "'Pick up' is separable. A pronoun object must go between the verb and the particle: 'pick it up'. 'Pick up it' is never correct.",
+      "audioText": "My phone is on the floor. Can you pick it up?",
+      "ruTrap": "По-русски порядок свободный («подними его» / «его подними»), поэтому тянет сказать pick up it. В английском местоимение всегда стоит внутри: pick it up."
+    },
+    {
+      "id": "phv-3",
+      "type": "fill-blank",
+      "taskTitle": "Three-Part Verb",
+      "instruction": "Complete the sentence with the missing particles (two words).",
+      "prompt": "We've run ___ ___ milk, so I'll go to the shop.",
+      "answers": [
+        "out of"
+      ],
+      "hint": "The verb means 'have none left'. It has two small words after 'run'.",
+      "explanation": "'Run out of' means to have no more of something. It is a three-part verb and is never split: 'We've run out of milk.'",
+      "audioText": "We've run out of milk, so I'll go to the shop."
+    },
+    {
+      "id": "phv-4",
+      "type": "categorize",
+      "taskTitle": "Separable or Inseparable?",
+      "instruction": "Put each phrasal verb into the correct group.",
+      "prompt": "Can the object go in the middle (turn IT off)?",
+      "categories": [
+        "Separable (turn it off)",
+        "Inseparable (look after it)"
+      ],
+      "items": [
+        {
+          "text": "turn off",
+          "category": 0
+        },
+        {
+          "text": "look after",
+          "category": 1
+        },
+        {
+          "text": "give up",
+          "category": 0
+        },
+        {
+          "text": "get over",
+          "category": 1
+        },
+        {
+          "text": "fill in",
+          "category": 0
+        },
+        {
+          "text": "deal with",
+          "category": 1
+        },
+        {
+          "text": "put off",
+          "category": 0
+        },
+        {
+          "text": "come across",
+          "category": 1
+        }
+      ],
+      "hint": "Ask yourself: can I say 'verb + it + particle'? (turn it off ✔, look it after ✘)",
+      "explanation": "Separable verbs (turn off, give up, fill in, put off) allow 'verb + it + particle'. Inseparable verbs (look after, get over, deal with, come across) always keep the object after the particle.",
+      "audioText": "Please turn it off, but don't forget to look after the dog."
+    },
+    {
+      "id": "phv-5",
+      "type": "translate",
+      "taskTitle": "Switch It Off",
+      "instruction": "Translate the sentence into English using a phrasal verb.",
+      "sourceRu": "Выключи телевизор, пожалуйста.",
+      "answers": [
+        "Turn off the TV, please.",
+        "Turn off the TV.",
+        "Please turn off the TV.",
+        "Turn the TV off, please.",
+        "Turn the TV off.",
+        "Please turn the TV off.",
+        "Switch off the TV, please.",
+        "Switch off the TV.",
+        "Please switch off the TV.",
+        "Switch the TV off, please.",
+        "Switch the TV off.",
+        "Please switch the TV off."
+      ],
+      "hint": "«Выключить» = turn off / switch off. A noun object can go before or after the particle.",
+      "explanation": "'Turn off' and 'switch off' are separable, so both 'Turn off the TV' and 'Turn the TV off' are correct.",
+      "audioText": "Turn off the TV, please.",
+      "ruTrap": "Русское «вы-ключить» несёт смысл в приставке, поэтому учащиеся пишут просто Turn the TV. Без частицы off смысла «выключить» нет."
+    },
+    {
+      "id": "phv-6",
+      "type": "fix-mistake",
+      "taskTitle": "Look It Up",
+      "instruction": "Spot the grammar mistake and type the corrected phrase or full sentence.",
+      "sentence": "I don't know this word, so I'll look up it in the dictionary.",
+      "mistakePart": "look up it",
+      "correction": "look it up",
+      "answers": [
+        "look it up",
+        "I'll look it up",
+        "I will look it up",
+        "I don't know this word, so I'll look it up in the dictionary.",
+        "I do not know this word, so I will look it up in the dictionary.",
+        "I don't know this word, so I will look it up in the dictionary."
+      ],
+      "hint": "'It' is a pronoun. Where must it go with a separable phrasal verb?",
+      "explanation": "'Look up' (find information) is separable. With a pronoun, the only correct order is 'look it up'.",
+      "audioText": "I don't know this word, so I'll look it up in the dictionary.",
+      "ruTrap": "В русском «посмотрю его в словаре» — местоимение может стоять где угодно. В английском: look it up, а не look up it."
+    },
+    {
+      "id": "phv-7",
+      "type": "speak",
+      "taskTitle": "Looking Forward",
+      "instruction": "Say the sentence aloud (or type it if your mic is unavailable).",
+      "prompt": "Say: I'm looking forward to seeing you.",
+      "answers": [
+        "I'm looking forward to seeing you.",
+        "I am looking forward to seeing you."
+      ],
+      "hint": "In 'look forward to', 'to' is a preposition, so it is followed by -ing.",
+      "explanation": "'Look forward to' is followed by a noun or -ing form: 'looking forward to seeing you', never 'to see you'.",
+      "audioText": "I'm looking forward to seeing you.",
+      "ruTrap": "«Жду встречи» хочется перевести через инфинитив (to see). Но to в look forward to — предлог, поэтому нужен -ing: to seeing."
+    },
+    {
+      "id": "phv-8",
+      "type": "word-builder",
+      "taskTitle": "Who Looks After the Cat?",
+      "instruction": "Arrange the tiles to build a correct sentence.",
+      "prompt": "Say that your sister takes care of your cat when you travel.",
+      "tiles": [
+        "after",
+        "My sister",
+        "when I travel.",
+        "looks",
+        "my cat"
+      ],
+      "answers": [
+        "My sister looks after my cat when I travel."
+      ],
+      "hint": "'Look after' is inseparable: the object comes after both words.",
+      "explanation": "'Look after' (take care of) is inseparable, so 'my cat' follows 'looks after': 'My sister looks after my cat when I travel.'",
+      "audioText": "My sister looks after my cat when I travel.",
+      "ruTrap": "«Присматривать за кошкой» — предлог «за» стоит перед дополнением, и в английском так же: looks after my cat. Не разрывайте глагол: looks my cat after ❌."
+    },
+    {
+      "id": "phv-9",
+      "type": "multiple-choice",
+      "taskTitle": "Cancel the Match",
+      "instruction": "Choose the correct option to complete the sentence.",
+      "prompt": "The match was ___ because of the heavy rain.",
+      "options": [
+        "called out",
+        "called off",
+        "called up",
+        "called on"
+      ],
+      "correctIndex": 1,
+      "hint": "Which particle with 'call' means 'cancel'?",
+      "explanation": "'Call off' means cancel. 'Call up' = telephone or summon, 'call on' = visit/ask someone formally, 'call out' = shout.",
+      "audioText": "The match was called off because of the heavy rain."
+    },
+    {
+      "id": "phv-10",
+      "type": "transform",
+      "taskTitle": "Replace with a Pronoun",
+      "instruction": "Rewrite the sentence as requested.",
+      "sourceSentence": "Please fill in this form.",
+      "targetInstruction": "Replace 'this form' with a pronoun:",
+      "answers": [
+        "Please fill it in.",
+        "Fill it in, please.",
+        "Please fill it out."
+      ],
+      "hint": "Replace 'this form' with 'it' and remember the pronoun-in-the-middle rule.",
+      "explanation": "'Fill in' is separable. When the object becomes the pronoun 'it', it must go between 'fill' and 'in': 'Please fill it in.'",
+      "audioText": "Please fill it in."
+    },
+    {
+      "id": "phv-11",
+      "type": "context-cloze",
+      "taskTitle": "Max Quits Smoking",
+      "instruction": "Complete the story with the correct forms of the phrasal verbs in brackets.",
+      "text": "Last month Max finally {{0}} (give up) smoking. He {{1}} (find out) that his gym {{2}} (set up) a free programme for ex-smokers, and now he {{3}} (work out) three times a week.",
+      "blanks": [
+        {
+          "answers": [
+            "gave up"
+          ]
+        },
+        {
+          "answers": [
+            "found out"
+          ]
+        },
+        {
+          "answers": [
+            "had set up",
+            "'d set up",
+            "set up"
+          ]
+        },
+        {
+          "answers": [
+            "works out"
+          ]
+        }
+      ],
+      "hint": "Only the verb part changes tense: give → gave, find → found. The particle stays the same.",
+      "explanation": "Past events take Past Simple: 'gave up', 'found out', 'had set up' (or 'set up' — the same form in Past Simple). The present habit takes Present Simple: 'works out' (he = -s).",
+      "audioText": "Last month Max finally gave up smoking. He found out that his gym had set up a free programme for ex-smokers, and now he works out three times a week."
+    },
+    {
+      "id": "phv-12",
+      "type": "translate",
+      "taskTitle": "Postpone the Trip",
+      "instruction": "Translate the sentence into English using a phrasal verb.",
+      "sourceRu": "Мы отложили поездку до весны.",
+      "answers": [
+        "We've put off the trip until spring.",
+        "We put off the trip until spring.",
+        "We put the trip off until spring.",
+        "We put off our trip until spring.",
+        "We put our trip off until spring.",
+        "We have put off the trip until spring.",
+        "We have put the trip off until spring.",
+        "We postponed the trip until spring.",
+        "We postponed our trip until spring.",
+        "We put off the trip till spring.",
+        "We put the trip off till spring.",
+        "We put off our trip till spring.",
+        "We put our trip off till spring."
+      ],
+      "hint": "«Отложить» = put off. Past tense of 'put' is still 'put'.",
+      "explanation": "'Put off' = postpone. It is separable, so 'put off the trip' and 'put the trip off' are both correct. 'Put' is irregular: put – put – put.",
+      "audioText": "We put off the trip until spring.",
+      "ruTrap": "«От-ложить» по-русски — одно слово с приставкой; по-английски смысл даёт частица off: put off. Только put без off значит «положили»."
+    }
+  ],
+  "27-reported-speech": [
+    {
+      "id": "rs-1",
+      "type": "multiple-choice",
+      "taskTitle": "Say or Tell?",
+      "instruction": "Choose the correct option to complete the sentence.",
+      "prompt": "She ___ me that she was moving to Spain.",
+      "options": [
+        "said",
+        "told",
+        "spoke",
+        "talked"
+      ],
+      "correctIndex": 1,
+      "hint": "Which verb needs a person directly after it (no 'to')?",
+      "explanation": "'Tell' takes a person object directly: 'She told me that…'. 'Say' cannot be followed directly by a person ('said me' is wrong). 'Spoke' and 'talked' don't introduce reported statements this way.",
+      "audioText": "She told me that she was moving to Spain.",
+      "ruTrap": "«Она сказала мне» дословно превращается в said me ❌. «Сказать кому-то» = tell someone: She told me…"
+    },
+    {
+      "id": "rs-2",
+      "type": "transform",
+      "taskTitle": "Backshift: Present → Past",
+      "instruction": "Rewrite the direct speech as reported speech.",
+      "sourceSentence": "\"I am tired,\" said Anna.",
+      "targetInstruction": "Report it, starting with 'Anna said':",
+      "answers": [
+        "Anna said she was tired.",
+        "Anna said that she was tired."
+      ],
+      "hint": "After 'said', move the present tense one step back and change 'I' to 'she'.",
+      "explanation": "'Am' (Present Simple) becomes 'was' after a past reporting verb, and 'I' becomes 'she'. 'That' is optional.",
+      "audioText": "Anna said that she was tired."
+    },
+    {
+      "id": "rs-3",
+      "type": "match-pairs",
+      "taskTitle": "Time Words Shift",
+      "instruction": "Match each direct-speech word with its reported-speech equivalent.",
+      "prompt": "Connect the original word to the word used in reported speech.",
+      "pairs": [
+        {
+          "left": "tomorrow",
+          "right": "the next day"
+        },
+        {
+          "left": "yesterday",
+          "right": "the day before"
+        },
+        {
+          "left": "now",
+          "right": "then"
+        },
+        {
+          "left": "here",
+          "right": "there"
+        },
+        {
+          "left": "next week",
+          "right": "the following week"
+        },
+        {
+          "left": "ago",
+          "right": "before"
+        }
+      ],
+      "hint": "Reported speech looks at the original moment from a later point in time.",
+      "explanation": "tomorrow → the next day, yesterday → the day before, now → then, here → there, next week → the following week, ago → before.",
+      "audioText": "He said he would come back the next day."
+    },
+    {
+      "id": "rs-4",
+      "type": "fill-blank",
+      "taskTitle": "Reported Wh- Question",
+      "instruction": "Complete the reported question with one word.",
+      "prompt": "\"Where do you live?\" → He asked me where I ___.",
+      "answers": [
+        "lived"
+      ],
+      "hint": "Reported questions use statement word order and no 'do/did'. Backshift the verb.",
+      "explanation": "'Where do you live?' becomes 'where I lived': no auxiliary 'do', statement order (subject + verb), and Present Simple shifts to Past Simple.",
+      "audioText": "He asked me where I lived.",
+      "ruTrap": "Русскоговорящие часто оставляют вопросительный порядок: where did I live ❌. В косвенном вопросе порядок как в утверждении: where I lived."
+    },
+    {
+      "id": "rs-5",
+      "type": "translate",
+      "taskTitle": "Reported Yes/No Question",
+      "instruction": "Translate the sentence into English.",
+      "sourceRu": "Он спросил, нравится ли мне джаз.",
+      "answers": [
+        "He asked if I liked jazz.",
+        "He asked whether I liked jazz.",
+        "He asked me if I liked jazz.",
+        "He asked me whether I liked jazz."
+      ],
+      "hint": "«Ли» = if / whether. Use statement word order and backshift the verb.",
+      "explanation": "A reported yes/no question uses 'if' or 'whether' + statement order, with the tense shifted back: 'He asked (me) if I liked jazz.'",
+      "audioText": "He asked me if I liked jazz.",
+      "ruTrap": "По-русски время не меняется («нравится ли мне»), а в английском после asked нужен сдвиг: if I liked. Частица «ли» передаётся через if/whether."
+    },
+    {
+      "id": "rs-6",
+      "type": "fix-mistake",
+      "taskTitle": "Question Word Order",
+      "instruction": "Spot the grammar mistake and type the corrected phrase or full sentence.",
+      "sentence": "She asked me where did I buy my bike.",
+      "mistakePart": "where did I buy",
+      "correction": "where I had bought",
+      "answers": [
+        "where I had bought",
+        "where I'd bought",
+        "where I bought",
+        "She asked me where I had bought my bike.",
+        "She asked me where I'd bought my bike.",
+        "She asked me where I bought my bike."
+      ],
+      "hint": "A reported question is not a real question: no 'did', and the subject comes before the verb.",
+      "explanation": "Reported questions use statement order without 'did': 'where I had bought' (Past Simple → Past Perfect) or, informally, 'where I bought'.",
+      "audioText": "She asked me where I had bought my bike."
+    },
+    {
+      "id": "rs-7",
+      "type": "categorize",
+      "taskTitle": "Say or Tell?",
+      "instruction": "Put each phrase into the correct group.",
+      "prompt": "Which verb fills the gap: say or tell?",
+      "categories": [
+        "say",
+        "tell"
+      ],
+      "items": [
+        {
+          "text": "___ me the news",
+          "category": 1
+        },
+        {
+          "text": "___ hello",
+          "category": 0
+        },
+        {
+          "text": "___ a story",
+          "category": 1
+        },
+        {
+          "text": "___ that it was late",
+          "category": 0
+        },
+        {
+          "text": "___ us to wait",
+          "category": 1
+        },
+        {
+          "text": "___ goodbye to her",
+          "category": 0
+        },
+        {
+          "text": "___ the truth",
+          "category": 1
+        },
+        {
+          "text": "___ something to him",
+          "category": 0
+        }
+      ],
+      "hint": "'Tell' needs a person or fixed objects (the truth, a story, a lie). 'Say' takes words or a 'that'-clause.",
+      "explanation": "Tell + person (tell me, tell us) and fixed phrases: tell the truth, tell a story. Say + words/clause: say hello, say goodbye to her, say that…, say something to him.",
+      "audioText": "She told us to wait and said goodbye to her friends."
+    },
+    {
+      "id": "rs-8",
+      "type": "word-builder",
+      "taskTitle": "Reported Command",
+      "instruction": "Arrange the tiles to report the command.",
+      "prompt": "\"Don't be late,\" the teacher said to us.",
+      "tiles": [
+        "not",
+        "The teacher",
+        "late.",
+        "told",
+        "to be",
+        "us"
+      ],
+      "answers": [
+        "The teacher told us not to be late."
+      ],
+      "hint": "Negative commands: told + person + not + to + verb.",
+      "explanation": "Imperatives are reported with 'tell + object + (not) to + V1': 'The teacher told us not to be late.'",
+      "audioText": "The teacher told us not to be late.",
+      "ruTrap": "«Учитель сказал, чтобы мы не опаздывали» — в русском придаточное с «чтобы», а в английском инфинитив: told us not to be late."
+    },
+    {
+      "id": "rs-9",
+      "type": "speak",
+      "taskTitle": "Will → Would",
+      "instruction": "Say the sentence aloud (or type it if your mic is unavailable).",
+      "prompt": "Say: She said she would call me the next day.",
+      "answers": [
+        "She said she would call me the next day.",
+        "She said she'd call me the next day.",
+        "She said that she would call me the next day.",
+        "She said that she'd call me the next day."
+      ],
+      "hint": "'Will' becomes 'would', and 'tomorrow' becomes 'the next day'.",
+      "explanation": "In reported speech after 'said', 'will' shifts to 'would' and 'tomorrow' becomes 'the next day'.",
+      "audioText": "She said she would call me the next day."
+    },
+    {
+      "id": "rs-10",
+      "type": "context-cloze",
+      "taskTitle": "Tom's Lost Passport",
+      "instruction": "Report what Tom said. Fill in each gap.",
+      "text": "\"I have lost my passport.\" → Tom said he {{0}} his passport. \"Can you help me?\" → He asked if I {{1}} him. \"I will call the embassy tomorrow.\" → He said he {{2}} the embassy {{3}}.",
+      "blanks": [
+        {
+          "answers": [
+            "had lost",
+            "'d lost"
+          ]
+        },
+        {
+          "answers": [
+            "could help"
+          ]
+        },
+        {
+          "answers": [
+            "would call",
+            "'d call"
+          ]
+        },
+        {
+          "answers": [
+            "the next day",
+            "the following day",
+            "the day after"
+          ]
+        }
+      ],
+      "hint": "Shift each tense one step back and change 'tomorrow'.",
+      "explanation": "'have lost' → 'had lost' (Present Perfect → Past Perfect); 'can' → 'could'; 'will' → 'would'; 'tomorrow' → 'the next day / the following day'.",
+      "audioText": "Tom said he had lost his passport. He asked if I could help him. He said he would call the embassy the next day."
+    },
+    {
+      "id": "rs-11",
+      "type": "multiple-choice",
+      "taskTitle": "Reported Request",
+      "instruction": "Choose the correct option to complete the sentence.",
+      "prompt": "\"Please open the window,\" she said. → She asked me ___ the window.",
+      "options": [
+        "open",
+        "to open",
+        "opening",
+        "opened"
+      ],
+      "correctIndex": 1,
+      "hint": "Requests are reported with ask + person + to + verb.",
+      "explanation": "'Ask + object + to + V1' reports a request: 'She asked me to open the window.'",
+      "audioText": "She asked me to open the window."
+    },
+    {
+      "id": "rs-12",
+      "type": "translate",
+      "taskTitle": "No Backshift in Russian",
+      "instruction": "Translate the sentence into English using reported speech.",
+      "sourceRu": "Она сказала, что не видела этот фильм.",
+      "answers": [
+        "She said she hadn't seen that film.",
+        "She said she hadn't seen the film.",
+        "She said she hadn't seen this film.",
+        "She said she hadn't seen that movie.",
+        "She said she hadn't seen the movie.",
+        "She said she hadn't seen this movie.",
+        "She said she had not seen that film.",
+        "She said she had not seen the film.",
+        "She said she had not seen this film.",
+        "She said she had not seen that movie.",
+        "She said she had not seen the movie.",
+        "She said she had not seen this movie.",
+        "She said that she hadn't seen that film.",
+        "She said that she hadn't seen the film.",
+        "She said that she hadn't seen this film.",
+        "She said that she hadn't seen that movie.",
+        "She said that she hadn't seen the movie.",
+        "She said that she hadn't seen this movie.",
+        "She said that she had not seen that film.",
+        "She said that she had not seen the film.",
+        "She said that she had not seen this film.",
+        "She said that she had not seen that movie.",
+        "She said that she had not seen the movie.",
+        "She said that she had not seen this movie."
+      ],
+      "hint": "«не видела» refers to a time before she spoke → Past Perfect.",
+      "explanation": "The original words were \"I haven't seen this film\", so after 'said' the Present Perfect shifts to Past Perfect: 'She said (that) she hadn't seen that film.'",
+      "audioText": "She said she hadn't seen that film.",
+      "ruTrap": "В русском время в придаточном не меняется («сказала, что не видела»). В английском после said действует согласование времён: hadn't seen."
+    }
+  ],
+  "28-used-to-would": [
+    {
+      "id": "ut-1",
+      "type": "timeline-pick",
+      "taskTitle": "Childhood Home",
+      "instruction": "Choose the option that fits the time reference.",
+      "prompt": "When I was a child, I ___ in a small village near Tver.",
+      "options": [
+        {
+          "label": "will live",
+          "timeline": "future-point"
+        },
+        {
+          "label": "am used to living",
+          "timeline": "present-habit"
+        },
+        {
+          "label": "have lived",
+          "timeline": "present-span-from-past"
+        },
+        {
+          "label": "used to live",
+          "timeline": "past-habit"
+        }
+      ],
+      "correctIndex": 3,
+      "hint": "The time is 'when I was a child' — a past state that is no longer true.",
+      "explanation": "'Used to + V1' describes a past state or habit that has finished: 'I used to live in a small village.' 'Am used to living' = I'm accustomed now; 'have lived' connects to the present; 'will live' is future.",
+      "audioText": "When I was a child, I used to live in a small village near Tver."
+    },
+    {
+      "id": "ut-2",
+      "type": "fill-blank",
+      "taskTitle": "Negative of used to",
+      "instruction": "Complete the sentence with the negative form of 'used to'.",
+      "prompt": "I ___ (not / used to) like vegetables, but now I love them.",
+      "answers": [
+        "didn't use to",
+        "did not use to",
+        "never used to"
+      ],
+      "hint": "After 'didn't', 'used' loses its -d.",
+      "explanation": "The negative is 'didn't use to' (or 'did not use to'): after the auxiliary 'did', the verb returns to its base form 'use'.",
+      "audioText": "I didn't use to like vegetables, but now I love them."
+    },
+    {
+      "id": "ut-3",
+      "type": "match-pairs",
+      "taskTitle": "Which Form Means What?",
+      "instruction": "Match each form with its meaning.",
+      "prompt": "Connect each English form to its Russian meaning.",
+      "pairs": [
+        {
+          "left": "used to + V1",
+          "right": "раньше делал (теперь нет)"
+        },
+        {
+          "left": "be used to + -ing",
+          "right": "привык (сейчас)"
+        },
+        {
+          "left": "get used to + -ing",
+          "right": "привыкать / привыкнуть"
+        },
+        {
+          "left": "would + V1 (in a story)",
+          "right": "бывало, делал"
+        },
+        {
+          "left": "Past Simple",
+          "right": "однократное событие в прошлом"
+        },
+        {
+          "left": "usually + Present Simple",
+          "right": "обычно делаю (сейчас)"
+        }
+      ],
+      "hint": "Two forms are about the past, two are about getting accustomed, two are general tenses.",
+      "explanation": "used to + V1 = finished past habit/state; be used to + -ing = accustomed now; get used to + -ing = become accustomed; would + V1 = repeated past actions in a story; Past Simple = one finished event; Present Simple = present habit.",
+      "audioText": "I used to smoke, but now I'm used to living a healthy life.",
+      "ruTrap": "«Раньше делал» = used to, «привык» = be used to, «привыкнуть» = get used to. В русском это разные слова, а в английском похожие формы — не путайте."
+    },
+    {
+      "id": "ut-4",
+      "type": "multiple-choice",
+      "taskTitle": "Accustomed to Night Shifts",
+      "instruction": "Choose the correct option to complete the sentence.",
+      "prompt": "She's a nurse, so she ___ night shifts.",
+      "options": [
+        "used to work",
+        "use to work",
+        "is used to work",
+        "is used to working"
+      ],
+      "correctIndex": 3,
+      "hint": "She works nights now and finds it normal. Which form means 'accustomed'? What follows 'to'?",
+      "explanation": "'Be used to + -ing' means 'accustomed to': 'She is used to working night shifts.' 'Used to work' = she worked nights in the past but no longer does; 'is used to work' wrongly uses the base verb after the preposition 'to'.",
+      "audioText": "She's a nurse, so she is used to working night shifts.",
+      "ruTrap": "«Она привыкла работать» — в русском инфинитив, поэтому пишут is used to work ❌. В be used to частица to — предлог, после неё -ing: working."
+    },
+    {
+      "id": "ut-5",
+      "type": "translate",
+      "taskTitle": "Раньше я жил…",
+      "instruction": "Translate the sentence into English.",
+      "sourceRu": "Раньше я жил в Омске.",
+      "answers": [
+        "I used to live in Omsk.",
+        "I used to live in Omsk before."
+      ],
+      "hint": "«Раньше» + past habit/state that is over → used to + V1.",
+      "explanation": "'Used to + V1' is the natural way to say that something was true in the past but is no longer true: 'I used to live in Omsk.'",
+      "audioText": "I used to live in Omsk.",
+      "ruTrap": "«Раньше» хочется перевести как before: Before I lived in Omsk ❌ (звучит как «до того, как я жил»). Естественно: I used to live in Omsk."
+    },
+    {
+      "id": "ut-6",
+      "type": "categorize",
+      "taskTitle": "used to or would?",
+      "instruction": "Decide whether 'would' can replace 'used to' in each phrase.",
+      "prompt": "Can you say both 'used to …' and 'would …'?",
+      "categories": [
+        "Both: used to / would (action)",
+        "Only used to (state)"
+      ],
+      "items": [
+        {
+          "text": "___ have a beard",
+          "category": 1
+        },
+        {
+          "text": "___ walk to school every day",
+          "category": 0
+        },
+        {
+          "text": "___ live in Paris",
+          "category": 1
+        },
+        {
+          "text": "___ go swimming on Sundays",
+          "category": 0
+        },
+        {
+          "text": "___ be very shy",
+          "category": 1
+        },
+        {
+          "text": "___ tell us bedtime stories",
+          "category": 0
+        },
+        {
+          "text": "___ own a motorbike",
+          "category": 1
+        },
+        {
+          "text": "___ play football after school",
+          "category": 0
+        }
+      ],
+      "hint": "'Would' works only for repeated ACTIONS, never for STATES like have, be, live, own.",
+      "explanation": "Both forms work for repeated past actions (walk to school, go swimming, tell stories, play football). Only 'used to' works for states (have a beard, live in Paris, be shy, own a motorbike).",
+      "audioText": "I used to be very shy, and I would sit alone at lunch."
+    },
+    {
+      "id": "ut-7",
+      "type": "fix-mistake",
+      "taskTitle": "didn't use to",
+      "instruction": "Spot the grammar mistake and type the corrected phrase or full sentence.",
+      "sentence": "I didn't used to like fish.",
+      "mistakePart": "didn't used to",
+      "correction": "didn't use to",
+      "answers": [
+        "didn't use to",
+        "did not use to",
+        "use to",
+        "I didn't use to like fish.",
+        "I did not use to like fish."
+      ],
+      "hint": "After 'did/didn't', verbs go back to their base form.",
+      "explanation": "With the auxiliary 'didn't', the verb is in the base form: 'didn't use to', not 'didn't used to'.",
+      "audioText": "I didn't use to like fish."
+    },
+    {
+      "id": "ut-8",
+      "type": "timeline-pick",
+      "taskTitle": "Get Used to the Noise",
+      "instruction": "Choose the option that fits the time reference.",
+      "prompt": "Don't worry about the noise — you ___ it soon.",
+      "options": [
+        {
+          "label": "are used to",
+          "timeline": "present-habit"
+        },
+        {
+          "label": "used to",
+          "timeline": "past-habit"
+        },
+        {
+          "label": "will get used to",
+          "timeline": "future-point"
+        },
+        {
+          "label": "got used to",
+          "timeline": "past-point"
+        }
+      ],
+      "correctIndex": 2,
+      "hint": "'Soon' points to the future, and the meaning is 'become accustomed'.",
+      "explanation": "'Will get used to' describes the future process of becoming accustomed. 'Used to' = finished past habit; 'are used to' = already accustomed now; 'got used to' = became accustomed in the past.",
+      "audioText": "Don't worry about the noise — you will get used to it soon."
+    },
+    {
+      "id": "ut-9",
+      "type": "context-cloze",
+      "taskTitle": "Summers at Grandma's",
+      "instruction": "Complete the memory with the forms in brackets.",
+      "text": "When I was little, my grandmother {{0}} (used to / live) in a village. Every summer I {{1}} (would / stay) with her. We {{2}} (would / get up) at dawn and pick berries. Now I live in a big city, and I {{3}} (be used to) the noise.",
+      "blanks": [
+        {
+          "answers": [
+            "used to live"
+          ]
+        },
+        {
+          "answers": [
+            "would stay",
+            "'d stay",
+            "used to stay"
+          ]
+        },
+        {
+          "answers": [
+            "would get up",
+            "'d get up",
+            "used to get up"
+          ]
+        },
+        {
+          "answers": [
+            "am used to",
+            "'m used to"
+          ]
+        }
+      ],
+      "hint": "Start with 'used to' for a state, continue with 'would' for repeated actions, and use 'be used to' for the present.",
+      "explanation": "'Used to live' (past state); 'would stay' and 'would get up' (repeated past actions in a story; 'used to' is also possible); 'am used to' (accustomed now).",
+      "audioText": "When I was little, my grandmother used to live in a village. Every summer I would stay with her. We would get up at dawn and pick berries. Now I live in a big city, and I am used to the noise."
+    },
+    {
+      "id": "ut-10",
+      "type": "speak",
+      "taskTitle": "Not Used to Early Mornings",
+      "instruction": "Say the sentence aloud (or type it if your mic is unavailable).",
+      "prompt": "Say: I'm not used to getting up so early.",
+      "answers": [
+        "I'm not used to getting up so early.",
+        "I am not used to getting up so early."
+      ],
+      "hint": "be used to + -ing: 'used to getting up'.",
+      "explanation": "'Be used to' is followed by -ing: 'I'm not used to getting up so early.'",
+      "audioText": "I'm not used to getting up so early.",
+      "ruTrap": "«Я не привык вставать» — в русском инфинитив, но в английском после be used to нужен -ing: getting up."
+    },
+    {
+      "id": "ut-11",
+      "type": "transform",
+      "taskTitle": "Rewrite with be used to",
+      "instruction": "Rewrite the sentence as requested.",
+      "sourceSentence": "Living alone isn't strange for me any more.",
+      "targetInstruction": "Rewrite using 'be used to', starting with 'I':",
+      "answers": [
+        "I'm used to living alone.",
+        "I'm used to living alone now.",
+        "I am used to living alone.",
+        "I am used to living alone now."
+      ],
+      "hint": "If something isn't strange any more, you are ___ it. Use -ing after 'to'.",
+      "explanation": "'Be used to + -ing' expresses that something feels normal: 'I'm used to living alone.'",
+      "audioText": "I'm used to living alone."
+    },
+    {
+      "id": "ut-12",
+      "type": "translate",
+      "taskTitle": "Ты привыкнешь",
+      "instruction": "Translate the sentence into English.",
+      "sourceRu": "Ты быстро привыкнешь к новой работе.",
+      "answers": [
+        "You'll quickly get used to the new job.",
+        "You'll quickly get used to your new job.",
+        "You'll soon get used to the new job.",
+        "You'll soon get used to your new job.",
+        "You'll get used to the new job quickly.",
+        "You'll get used to your new job quickly.",
+        "You will quickly get used to the new job.",
+        "You will quickly get used to your new job.",
+        "You will soon get used to the new job.",
+        "You will soon get used to your new job.",
+        "You will get used to the new job quickly.",
+        "You will get used to your new job quickly."
+      ],
+      "hint": "«Привыкнуть» (process, future) = will get used to.",
+      "explanation": "'Get used to' describes the process of becoming accustomed; with 'will' it refers to the future: 'You'll quickly get used to the new job.'",
+      "audioText": "You'll quickly get used to the new job.",
+      "ruTrap": "«Привыкнешь» — это процесс, поэтому нужен get used to, а не be used to и тем более не used to (раньше)."
+    }
+  ],
+  "29-wish-if-only": [
+    {
+      "id": "wi-1",
+      "type": "multiple-choice",
+      "taskTitle": "Wish About Now",
+      "instruction": "Choose the correct option to complete the sentence.",
+      "prompt": "I wish I ___ the answer, but I have no idea.",
+      "options": [
+        "know",
+        "would know",
+        "had known",
+        "knew"
+      ],
+      "correctIndex": 3,
+      "hint": "The wish is about the present. Move the verb one step back in time.",
+      "explanation": "A wish about the present uses the Past Simple: 'I wish I knew the answer.' 'Had known' would be about the past; 'would know' is not used about your own states.",
+      "audioText": "I wish I knew the answer, but I have no idea.",
+      "ruTrap": "По-русски: «Жаль, что я не знаю» — с отрицанием и в настоящем. В английском wish называет противоположное реальности и сдвигает время: I wish I knew."
+    },
+    {
+      "id": "wi-2",
+      "type": "timeline-pick",
+      "taskTitle": "Regret About Last Term",
+      "instruction": "Choose the option that matches the time of the regret.",
+      "prompt": "I failed the exam. I wish I ___ harder last term.",
+      "options": [
+        {
+          "label": "had studied",
+          "timeline": "past-point"
+        },
+        {
+          "label": "studied",
+          "timeline": "present-now"
+        },
+        {
+          "label": "would study",
+          "timeline": "future-point"
+        }
+      ],
+      "correctIndex": 0,
+      "hint": "'Last term' is in the past, and it is too late to change it.",
+      "explanation": "A regret about the past takes the Past Perfect after 'wish': 'I wish I had studied harder last term.'",
+      "audioText": "I failed the exam. I wish I had studied harder last term."
+    },
+    {
+      "id": "wi-3",
+      "type": "translate",
+      "taskTitle": "Жаль, что нет машины",
+      "instruction": "Translate the sentence into English using 'wish' or 'if only'.",
+      "sourceRu": "Жаль, что у меня нет машины.",
+      "answers": [
+        "I wish I had a car.",
+        "If only I had a car.",
+        "I wish I had a car!",
+        "If only I had a car!"
+      ],
+      "hint": "Russian «нет» → English wish uses the positive opposite: I wish I had…",
+      "explanation": "'Wish + Past Simple' expresses a present wish: 'I wish I had a car.' (= I don't have one, and I'm sorry about that.)",
+      "audioText": "I wish I had a car.",
+      "ruTrap": "«Жаль, что у меня нет» дословно даёт I wish I don't have ❌. После wish ставим противоположное реальности и сдвигаем время: I wish I had a car."
+    },
+    {
+      "id": "wi-4",
+      "type": "match-pairs",
+      "taskTitle": "Reality → Wish",
+      "instruction": "Match each real situation with the correct wish.",
+      "prompt": "Connect each real situation to the wish that describes it.",
+      "pairs": [
+        {
+          "left": "I can't swim.",
+          "right": "I wish I could swim."
+        },
+        {
+          "left": "I didn't go to the party.",
+          "right": "I wish I had gone to the party."
+        },
+        {
+          "left": "I'm not very tall.",
+          "right": "I wish I were taller."
+        },
+        {
+          "left": "He always interrupts me.",
+          "right": "I wish he would stop interrupting me."
+        },
+        {
+          "left": "I don't live near the sea.",
+          "right": "I wish I lived near the sea."
+        }
+      ],
+      "hint": "Present facts → Past Simple / could / were. Past facts → Past Perfect. Annoying habits → would.",
+      "explanation": "can't swim → could swim; didn't go → had gone; I'm not tall → were taller; he interrupts → would stop interrupting; don't live → lived.",
+      "audioText": "I can't swim. I wish I could swim."
+    },
+    {
+      "id": "wi-5",
+      "type": "fill-blank",
+      "taskTitle": "If Only I Hadn't…",
+      "instruction": "Complete the sentence with the correct form of the verb in brackets.",
+      "prompt": "If only I ___ (not / say) that to her yesterday!",
+      "answers": [
+        "hadn't said",
+        "had not said"
+      ],
+      "hint": "'Yesterday' = past regret → Past Perfect (negative).",
+      "explanation": "A regret about the past takes the Past Perfect: 'If only I hadn't said that to her yesterday!'",
+      "audioText": "If only I hadn't said that to her yesterday!"
+    },
+    {
+      "id": "wi-6",
+      "type": "fix-mistake",
+      "taskTitle": "Wish or Hope?",
+      "instruction": "Spot the grammar mistake and type the corrected phrase or full sentence.",
+      "sentence": "I wish you will get the job.",
+      "mistakePart": "wish you will get",
+      "correction": "hope you get",
+      "answers": [
+        "hope you get",
+        "hope you'll get",
+        "hope you will get",
+        "I hope you get the job.",
+        "I hope you'll get the job.",
+        "I hope you will get the job."
+      ],
+      "hint": "Getting the job is a real future possibility. Which verb do we use for that?",
+      "explanation": "For real, possible future events we use 'hope', not 'wish': 'I hope you get the job.' 'Wish' is for unreal or impossible situations.",
+      "audioText": "I hope you get the job.",
+      "ruTrap": "«Желаю тебе получить работу» тянет к wish, но для реальных будущих событий нужен hope: I hope you get the job. Wish + существительное — только в формулах вроде I wish you luck."
+    },
+    {
+      "id": "wi-7",
+      "type": "timeline-pick",
+      "taskTitle": "Stop Raining!",
+      "instruction": "Choose the option that expresses a wish for change.",
+      "prompt": "It's been raining for days. I wish it ___ raining!",
+      "options": [
+        {
+          "label": "stops",
+          "timeline": "present-habit"
+        },
+        {
+          "label": "had stopped",
+          "timeline": "past-before-past"
+        },
+        {
+          "label": "would stop",
+          "timeline": "future-point"
+        }
+      ],
+      "correctIndex": 2,
+      "hint": "You want the situation to change soon — a wish for the future with 'would'.",
+      "explanation": "'Wish + would + V1' expresses a desire for something (or someone else) to change: 'I wish it would stop raining!'",
+      "audioText": "It's been raining for days. I wish it would stop raining!"
+    },
+    {
+      "id": "wi-8",
+      "type": "categorize",
+      "taskTitle": "Which Kind of Wish?",
+      "instruction": "Put each sentence into the correct group.",
+      "prompt": "What does each wish refer to?",
+      "categories": [
+        "Wish about now",
+        "Regret about the past",
+        "Wanted change (would)"
+      ],
+      "items": [
+        {
+          "text": "I wish I had more free time.",
+          "category": 0
+        },
+        {
+          "text": "I wish I hadn't eaten so much.",
+          "category": 1
+        },
+        {
+          "text": "I wish you would listen to me.",
+          "category": 2
+        },
+        {
+          "text": "If only I were rich.",
+          "category": 0
+        },
+        {
+          "text": "If only we had left earlier.",
+          "category": 1
+        },
+        {
+          "text": "I wish the neighbours would be quieter.",
+          "category": 2
+        },
+        {
+          "text": "I wish I could drive.",
+          "category": 0
+        },
+        {
+          "text": "I wish I had taken that job.",
+          "category": 1
+        }
+      ],
+      "hint": "Look at the verb after 'wish / if only': Past Simple/could/were, had + V3, or would + V1?",
+      "explanation": "Past Simple, 'could' and 'were' = wishes about now; Past Perfect = regrets about the past; 'would + V1' = wanting someone or something else to change.",
+      "audioText": "I wish I had more free time, and I wish you would listen to me."
+    },
+    {
+      "id": "wi-9",
+      "type": "speak",
+      "taskTitle": "Holiday Daydream",
+      "instruction": "Say the sentence aloud (or type it if your mic is unavailable).",
+      "prompt": "Say: I wish I were on holiday right now.",
+      "answers": [
+        "I wish I were on holiday right now.",
+        "I wish I was on holiday right now."
+      ],
+      "hint": "Use 'were' for all persons in a present wish.",
+      "explanation": "A present wish with 'be' uses 'were' for all persons: 'I wish I were on holiday right now.' ('was' is common in informal speech.)",
+      "audioText": "I wish I were on holiday right now."
+    },
+    {
+      "id": "wi-10",
+      "type": "transform",
+      "taskTitle": "From Regret to Wish",
+      "instruction": "Rewrite the sentence as requested.",
+      "sourceSentence": "I regret not listening to my parents.",
+      "targetInstruction": "Rewrite starting with 'I wish':",
+      "answers": [
+        "I wish I had listened to my parents.",
+        "I wish I'd listened to my parents."
+      ],
+      "hint": "A regret about the past → wish + had + V3.",
+      "explanation": "'I regret not listening' refers to the past, so 'wish' takes the Past Perfect: 'I wish I had listened to my parents.'",
+      "audioText": "I wish I had listened to my parents.",
+      "ruTrap": "«Жаль, что я не послушал родителей» — в русском отрицание, но после wish ставится противоположное: I wish I had listened (без not)."
+    },
+    {
+      "id": "wi-11",
+      "type": "context-cloze",
+      "taskTitle": "Olga's Wishes",
+      "instruction": "Complete the text with the correct forms after 'wish'.",
+      "text": "Olga's flat is tiny. She wishes she {{0}} (have) a bigger one. Last year she didn't buy a house, and now she wishes she {{1}} (buy) it. Her neighbour plays the drums every night — she wishes he {{2}} (stop)! She also wishes she {{3}} (can) afford to move.",
+      "blanks": [
+        {
+          "answers": [
+            "had"
+          ]
+        },
+        {
+          "answers": [
+            "had bought",
+            "'d bought"
+          ]
+        },
+        {
+          "answers": [
+            "would stop",
+            "'d stop"
+          ]
+        },
+        {
+          "answers": [
+            "could"
+          ]
+        }
+      ],
+      "hint": "Present → Past Simple / could; past → Past Perfect; someone else's annoying habit → would + V1.",
+      "explanation": "'had' (present wish), 'had bought' (past regret), 'would stop' (annoyance about the neighbour), 'could' (present ability).",
+      "audioText": "Olga's flat is tiny. She wishes she had a bigger one. Last year she didn't buy a house, and now she wishes she had bought it. Her neighbour plays the drums every night — she wishes he would stop! She also wishes she could afford to move."
+    },
+    {
+      "id": "wi-12",
+      "type": "translate",
+      "taskTitle": "Если бы я только знал!",
+      "instruction": "Translate the sentence into English.",
+      "sourceRu": "Если бы я только знал об этом раньше!",
+      "answers": [
+        "If only I had known about it earlier!",
+        "If only I had known about it before!",
+        "If only I had known about it sooner!",
+        "If only I had known about this earlier!",
+        "If only I had known about this before!",
+        "If only I had known about this sooner!",
+        "If only I had known about that earlier!",
+        "If only I had known about that before!",
+        "If only I had known about that sooner!",
+        "If only I'd known about it earlier!",
+        "If only I'd known about it before!",
+        "If only I'd known about it sooner!",
+        "If only I'd known about this earlier!",
+        "If only I'd known about this before!",
+        "If only I'd known about this sooner!",
+        "If only I'd known about that earlier!",
+        "If only I'd known about that before!",
+        "If only I'd known about that sooner!",
+        "I wish I had known about it earlier!",
+        "I wish I had known about it before!",
+        "I wish I had known about it sooner!",
+        "I wish I had known about this earlier!",
+        "I wish I had known about this before!",
+        "I wish I had known about this sooner!",
+        "I wish I had known about that earlier!",
+        "I wish I had known about that before!",
+        "I wish I had known about that sooner!",
+        "I wish I'd known about it earlier!",
+        "I wish I'd known about it before!",
+        "I wish I'd known about it sooner!",
+        "I wish I'd known about this earlier!",
+        "I wish I'd known about this before!",
+        "I wish I'd known about this sooner!",
+        "I wish I'd known about that earlier!",
+        "I wish I'd known about that before!",
+        "I wish I'd known about that sooner!"
+      ],
+      "hint": "The knowing (or not knowing) happened in the past → if only + had + V3.",
+      "explanation": "A past regret uses the Past Perfect: 'If only I had known about it earlier!'",
+      "audioText": "If only I had known about it earlier!",
+      "ruTrap": "Русское «если бы я знал» одинаково для настоящего и прошлого. Здесь речь о прошлом («раньше»), поэтому нужен Past Perfect: had known, а не knew."
+    }
+  ],
+  "30-question-tags": [
+    {
+      "id": "qt-1",
+      "type": "fill-blank",
+      "taskTitle": "Present Simple Tag",
+      "instruction": "Complete the question tag with one word.",
+      "prompt": "You like jazz, ___ you?",
+      "answers": [
+        "don't"
+      ],
+      "hint": "The statement has no auxiliary. Which auxiliary does Present Simple use with 'you'?",
+      "explanation": "'You like jazz' is Present Simple with no auxiliary, so the tag uses 'do' in the negative: 'don't you?'",
+      "audioText": "You like jazz, don't you?",
+      "ruTrap": "В русском один хвостик на всё («да?», «не так ли?»), поэтому пишут isn't it ❌. В английском хвостик повторяет вспомогательный глагол: like → don't you?"
+    },
+    {
+      "id": "qt-2",
+      "type": "match-pairs",
+      "taskTitle": "Special Tags",
+      "instruction": "Match each statement with its correct tag.",
+      "prompt": "Connect the statement to its tag.",
+      "pairs": [
+        {
+          "left": "I'm late,",
+          "right": "aren't I?"
+        },
+        {
+          "left": "Let's go,",
+          "right": "shall we?"
+        },
+        {
+          "left": "Nobody called,",
+          "right": "did they?"
+        },
+        {
+          "left": "Close the door,",
+          "right": "will you?"
+        },
+        {
+          "left": "There's a problem,",
+          "right": "isn't there?"
+        },
+        {
+          "left": "She can swim,",
+          "right": "can't she?"
+        }
+      ],
+      "hint": "I am → aren't I; Let's → shall we; nobody → they (positive); imperative → will you; there is → isn't there; can → can't.",
+      "explanation": "I'm late, aren't I? / Let's go, shall we? / Nobody called, did they? / Close the door, will you? / There's a problem, isn't there? / She can swim, can't she?",
+      "audioText": "Let's go, shall we?"
+    },
+    {
+      "id": "qt-3",
+      "type": "multiple-choice",
+      "taskTitle": "Never → Positive Tag",
+      "instruction": "Choose the correct tag.",
+      "prompt": "He never calls his mother, ___?",
+      "options": [
+        "doesn't he",
+        "does he",
+        "isn't he",
+        "is he"
+      ],
+      "correctIndex": 1,
+      "hint": "'Never' already makes the sentence negative.",
+      "explanation": "'He never calls' is a negative statement (because of 'never'), so the tag is positive: 'does he?'",
+      "audioText": "He never calls his mother, does he?",
+      "ruTrap": "В русском «никогда не звонит» — два отрицания, и кажется, что предложение утвердительное. В английском never = отрицание, поэтому хвостик положительный: does he?"
+    },
+    {
+      "id": "qt-4",
+      "type": "translate",
+      "taskTitle": "Ты ведь живёшь в Казани?",
+      "instruction": "Translate the sentence into English with a question tag.",
+      "sourceRu": "Ты ведь живёшь в Казани, да?",
+      "answers": [
+        "You live in Kazan, don't you?",
+        "You live in Kazan, do you not?",
+        "You do live in Kazan, don't you?"
+      ],
+      "hint": "«…, да? / ведь» → a question tag. Present Simple with 'you' → don't you?",
+      "explanation": "A positive Present Simple statement gets a negative tag with 'do': 'You live in Kazan, don't you?'",
+      "audioText": "You live in Kazan, don't you?",
+      "ruTrap": "«Ведь» и «да?» не переводятся словом — их передаёт хвостик. Не используйте универсальное isn't it: You live in Kazan, don't you?"
+    },
+    {
+      "id": "qt-5",
+      "type": "categorize",
+      "taskTitle": "Positive or Negative Tag?",
+      "instruction": "Decide which kind of tag each statement needs.",
+      "prompt": "Which tag does each statement take?",
+      "categories": [
+        "Positive tag (do you? / is it?)",
+        "Negative tag (don't you? / isn't it?)"
+      ],
+      "items": [
+        {
+          "text": "You never eat meat",
+          "category": 0
+        },
+        {
+          "text": "She works here",
+          "category": 1
+        },
+        {
+          "text": "Nobody knows",
+          "category": 0
+        },
+        {
+          "text": "They were at home",
+          "category": 1
+        },
+        {
+          "text": "You can't swim",
+          "category": 0
+        },
+        {
+          "text": "We hardly know him",
+          "category": 0
+        },
+        {
+          "text": "Your sister is a nurse",
+          "category": 1
+        },
+        {
+          "text": "He has finished",
+          "category": 1
+        }
+      ],
+      "hint": "Positive statement → negative tag. Negative statement (including never, hardly, nobody) → positive tag.",
+      "explanation": "Statements with never, nobody, hardly or n't are negative → positive tag. 'She works here', 'They were at home', 'Your sister is a nurse', 'He has finished' are positive → negative tag.",
+      "audioText": "You never eat meat, do you?"
+    },
+    {
+      "id": "qt-6",
+      "type": "fix-mistake",
+      "taskTitle": "Wrong Auxiliary",
+      "instruction": "Spot the grammar mistake and type the corrected tag or full sentence.",
+      "sentence": "She works in a bank, isn't she?",
+      "mistakePart": "isn't she",
+      "correction": "doesn't she",
+      "answers": [
+        "doesn't she",
+        "doesn't she?",
+        "She works in a bank, doesn't she?"
+      ],
+      "hint": "'Works' is Present Simple with no auxiliary 'be'.",
+      "explanation": "The tag repeats the auxiliary of the statement. 'She works' needs 'does': 'She works in a bank, doesn't she?'",
+      "audioText": "She works in a bank, doesn't she?",
+      "ruTrap": "Русскоязычные часто ставят isn't she по аналогии с «не так ли?». Но в предложении нет is — глагол works требует does: doesn't she?"
+    },
+    {
+      "id": "qt-7",
+      "type": "speak",
+      "taskTitle": "Lovely Day",
+      "instruction": "Say the sentence aloud with falling intonation (or type it).",
+      "prompt": "Say: It's a lovely day, isn't it?",
+      "answers": [
+        "It's a lovely day, isn't it?",
+        "It is a lovely day, isn't it?"
+      ],
+      "hint": "It's = It is, so the tag is 'isn't it?'.",
+      "explanation": "'It's' (= it is) is positive, so the tag is 'isn't it?'. With falling intonation it simply asks for agreement.",
+      "audioText": "It's a lovely day, isn't it?"
+    },
+    {
+      "id": "qt-8",
+      "type": "word-builder",
+      "taskTitle": "We've Met Before",
+      "instruction": "Arrange the tiles to build a sentence with a tag.",
+      "prompt": "Check with a colleague that you have met before.",
+      "tiles": [
+        "haven't",
+        "before,",
+        "We've",
+        "we?",
+        "met"
+      ],
+      "answers": [
+        "We've met before, haven't we?"
+      ],
+      "hint": "Present Perfect statement → tag with have.",
+      "explanation": "'We've met' = 'We have met', so the tag uses 'have' in the negative: 'haven't we?'",
+      "audioText": "We've met before, haven't we?"
+    },
+    {
+      "id": "qt-9",
+      "type": "multiple-choice",
+      "taskTitle": "I Am → Aren't I",
+      "instruction": "Choose the correct tag.",
+      "prompt": "I'm right about this, ___?",
+      "options": [
+        "am not I",
+        "aren't I",
+        "isn't I",
+        "don't I"
+      ],
+      "correctIndex": 1,
+      "hint": "The negative tag for 'I am' is irregular.",
+      "explanation": "The negative tag for 'I am' is 'aren't I?' ('am not I' and 'amn't I' are not used in standard English).",
+      "audioText": "I'm right about this, aren't I?",
+      "ruTrap": "Логика подсказывает am not I, но в английском для I am используется особый хвостик aren't I? — его нужно просто запомнить."
+    },
+    {
+      "id": "qt-10",
+      "type": "context-cloze",
+      "taskTitle": "Lost Keys",
+      "instruction": "Complete the dialogue with the correct tags.",
+      "text": "A: You haven't seen my keys, {{0}}? B: No. You left them in the car, {{1}}? A: Oh no! Let's go and check, {{2}}? B: Sure. Don't forget your phone this time, {{3}}?",
+      "blanks": [
+        {
+          "answers": [
+            "have you"
+          ]
+        },
+        {
+          "answers": [
+            "didn't you"
+          ]
+        },
+        {
+          "answers": [
+            "shall we"
+          ]
+        },
+        {
+          "answers": [
+            "will you"
+          ]
+        }
+      ],
+      "hint": "Negative statement → positive tag; Past Simple → did; Let's → shall we; imperative → will you.",
+      "explanation": "'You haven't seen' → 'have you?'; 'You left' (Past Simple) → 'didn't you?'; 'Let's go' → 'shall we?'; imperative 'Don't forget' → 'will you?'.",
+      "audioText": "You haven't seen my keys, have you? You left them in the car, didn't you? Let's go and check, shall we? Don't forget your phone this time, will you?"
+    },
+    {
+      "id": "qt-11",
+      "type": "transform",
+      "taskTitle": "There Aren't Any Left",
+      "instruction": "Add a question tag to the sentence.",
+      "sourceSentence": "There aren't any tickets left.",
+      "targetInstruction": "Add a question tag:",
+      "answers": [
+        "There aren't any tickets left, are there?",
+        "There are not any tickets left, are there?"
+      ],
+      "hint": "'There aren't' is negative → positive tag with 'there'.",
+      "explanation": "With 'there is/are', the tag repeats 'there'. The statement is negative, so the tag is positive: 'are there?'",
+      "audioText": "There aren't any tickets left, are there?"
+    },
+    {
+      "id": "qt-12",
+      "type": "translate",
+      "taskTitle": "Никто не звонил?",
+      "instruction": "Translate the sentence into English with a question tag.",
+      "sourceRu": "Никто ведь не звонил, правда?",
+      "answers": [
+        "Nobody called, did they?",
+        "Nobody has called, have they?",
+        "Nobody phoned, did they?",
+        "Nobody has phoned, have they?",
+        "No one called, did they?",
+        "No one has called, have they?",
+        "No one phoned, did they?",
+        "No one has phoned, have they?",
+        "No-one called, did they?",
+        "No-one has called, have they?",
+        "No-one phoned, did they?",
+        "No-one has phoned, have they?"
+      ],
+      "hint": "'Nobody' is negative and takes 'they' in the tag.",
+      "explanation": "'Nobody' makes the statement negative, so the tag is positive, and it uses 'they': 'Nobody called, did they?' (Present Perfect: 'Nobody has called, have they?').",
+      "audioText": "Nobody called, did they?",
+      "ruTrap": "В русском «никто не звонил» — двойное отрицание, а в английском одно: nobody. Ещё одно not не нужно, и хвостик положительный: did they?"
+    }
+  ]
+}

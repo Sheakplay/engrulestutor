@@ -8,14 +8,15 @@
       "prompt": "My brother ___ like spicy food.",
       "options": [
         "don't",
-        "doesn't",
+        "doesn't likes",
         "isn't",
-        "doesn't likes"
+        "doesn't"
       ],
-      "correctIndex": 1,
+      "correctIndex": 3,
       "hint": "Use the third-person singular negative auxiliary for 'my brother' (he), followed by the base verb.",
       "explanation": "'My brother' is third-person singular (he), so Present Simple negative requires 'doesn't' + base verb ('like'). 'Don't' is for I/you/we/they, 'isn't' is for 'be', and 'doesn't likes' wrongly adds '-s' twice.",
-      "audioText": "My brother doesn't like spicy food."
+      "audioText": "My brother doesn't like spicy food.",
+      "ruTrap": "По-русски отрицание — просто «не» перед глаголом («брат не любит»), поэтому тянет сказать «My brother not like». В английском нужен вспомогательный глагол: My brother doesn't like."
     },
     {
       "id": "ps-2",
@@ -24,12 +25,12 @@
       "instruction": "Choose the grammatically correct sentence.",
       "prompt": "Which sentence has the correct word order and verb form?",
       "options": [
-        "The ferry always leaves at 7:15 a.m.",
+        "The ferry always leave at 7:15 a.m.",
         "The ferry leaves always at 7:15 a.m.",
         "The ferry is always leave at 7:15 a.m.",
-        "The ferry always leave at 7:15 a.m."
+        "The ferry always leaves at 7:15 a.m."
       ],
-      "correctIndex": 0,
+      "correctIndex": 3,
       "hint": "Adverbs of frequency go before the main verb, and singular subjects take '-s'.",
       "explanation": "In Present Simple, adverbs of frequency like 'always' come before main verbs ('always leaves'). 'The ferry' (it) requires '-s' on 'leaves', and 'is always leave' wrongly mixes 'be' with a base verb.",
       "audioText": "The ferry always leaves at 7:15 a.m."
@@ -92,7 +93,8 @@
       ],
       "hint": "With the verb 'to be' (am/is/are), the frequency adverb goes AFTER the verb.",
       "explanation": "Unlike action verbs, the verb 'to be' comes BEFORE adverbs of frequency: 'Our manager is always on time for meetings.'",
-      "audioText": "Our manager is always on time for meetings."
+      "audioText": "Our manager is always on time for meetings.",
+      "ruTrap": "В русском связка «быть» в настоящем опускается («менеджер всегда вовремя»), но в английском is обязателен: Our manager is always on time."
     },
     {
       "id": "ps-7",
@@ -113,7 +115,8 @@
       ],
       "hint": "Follow the pattern: Question phrase + does + subject + base verb + rest.",
       "explanation": "Present Simple Wh- questions place 'does' before the subject ('it') and use the base verb ('take'): 'How long does it take to get to work?'",
-      "audioText": "How long does it take to get to work?"
+      "audioText": "How long does it take to get to work?",
+      "ruTrap": "Русский вопрос строится интонацией без изменения порядка слов («Сколько времени занимает дорога?»). В английском нужен does перед подлежащим: How long does it take…?"
     },
     {
       "id": "ps-8",
@@ -129,7 +132,8 @@
       ],
       "hint": "Check whether the subject 'your parents' is singular or plural.",
       "explanation": "'Your parents' is plural (they), so the question auxiliary must be 'Do', not 'Does'. 'Does' is only used with singular third-person subjects (he/she/it).",
-      "audioText": "Do your parents live near the coast?"
+      "audioText": "Do your parents live near the coast?",
+      "ruTrap": "«Твои родители живут у моря?» — в русском порядок слов как в утверждении. По-английски вопрос обязательно начинается со вспомогательного Do: Do your parents live…?"
     },
     {
       "id": "ps-9",
@@ -220,14 +224,15 @@
       "prompt": "Please lower your voice—the baby ___ right now.",
       "options": [
         "sleeps",
-        "is sleeping",
         "sleeping",
+        "is sleeping",
         "are sleeping"
       ],
-      "correctIndex": 1,
+      "correctIndex": 2,
       "hint": "'Right now' signals an action in progress at this exact moment.",
       "explanation": "Use Present Continuous ('is sleeping') for an action in progress right now. 'Sleeps' describes a habit, 'sleeping' misses the auxiliary 'is', and 'are sleeping' does not agree with singular 'the baby'.",
-      "audioText": "Please lower your voice—the baby is sleeping right now."
+      "audioText": "Please lower your voice—the baby is sleeping right now.",
+      "ruTrap": "В русском одно настоящее время и для «обычно», и для «прямо сейчас» («ребёнок спит»). Для действия в момент речи английский требует is sleeping, а не sleeps."
     },
     {
       "id": "pc-2",
@@ -236,12 +241,12 @@
       "instruction": "Choose the correct option to complete the sentence.",
       "prompt": "I ___ about applying for a master's program abroad next fall.",
       "options": [
-        "think",
-        "am knowing",
         "am thinking",
+        "am knowing",
+        "think",
         "thinking"
       ],
-      "correctIndex": 2,
+      "correctIndex": 0,
       "hint": "When 'think' means 'considering a plan' (mental activity), it can be used in the continuous.",
       "explanation": "'Think about' meaning 'consider' is an active mental process, so Present Continuous ('am thinking') is natural here. 'Know' is purely stative and never takes '-ing', and 'thinking' alone lacks 'am'.",
       "audioText": "I am thinking about applying for a master's program abroad next fall."
@@ -273,7 +278,8 @@
       ],
       "hint": "Use 'aren't' / 'are not' + 'staying'. Keep the 'y' before '-ing'.",
       "explanation": "For a temporary current arrangement with 'we', use 'aren't staying' (or 'are not staying'). Never change final '-y' before '-ing' ('stay' → 'staying').",
-      "audioText": "We aren't staying at a hotel this week; we're house-sitting for a friend."
+      "audioText": "We aren't staying at a hotel this week; we're house-sitting for a friend.",
+      "ruTrap": "«На этой неделе мы не живём в отеле» — по-русски обычное настоящее, но для временной ситуации в английском нужен Continuous: we aren't staying."
     },
     {
       "id": "pc-5",
@@ -306,7 +312,8 @@
       ],
       "hint": "Follow Subject + are + V-ing + object + future time phrase.",
       "explanation": "Present Continuous is the standard tense for fixed personal arrangements with a specific time: 'We are meeting the architect tomorrow afternoon.'",
-      "audioText": "We are meeting the architect tomorrow afternoon."
+      "audioText": "We are meeting the architect tomorrow afternoon.",
+      "ruTrap": "«Завтра мы встречаемся с архитектором» — русские часто переводят через will, но для уже договорённой встречи естественнее Present Continuous: We are meeting."
     },
     {
       "id": "pc-7",
@@ -343,7 +350,8 @@
       ],
       "hint": "'Want' expresses a desire/state, not a temporary physical action.",
       "explanation": "'Want' is a stative verb and is not used in the Present Continuous. Use Present Simple instead: 'She wants to move closer to the city center.'",
-      "audioText": "She wants to move closer to the city center."
+      "audioText": "She wants to move closer to the city center.",
+      "ruTrap": "По-русски «она хочет» спокойно описывает и «сейчас», и «вообще», но want — глагол состояния и в Continuous не ставится: she wants, а не she is wanting."
     },
     {
       "id": "pc-9",
@@ -437,15 +445,16 @@
       "instruction": "Choose the correct option to complete the sentence.",
       "prompt": "My parents have lived in that stone house ___ 2004.",
       "options": [
-        "for",
         "since",
+        "for",
         "during",
         "ago"
       ],
-      "correctIndex": 1,
+      "correctIndex": 0,
       "hint": "Is '2004' a starting point in time or a length of time?",
       "explanation": "Use 'since' with a specific starting point ('since 2004', 'since Monday'). Use 'for' with a duration ('for twenty years'), and never use 'ago' with Present Perfect.",
-      "audioText": "My parents have lived in that stone house since 2004."
+      "audioText": "My parents have lived in that stone house since 2004.",
+      "ruTrap": "По-русски «родители живут в этом доме с 2004 года» — настоящее время, но в английском для периода «с тех пор и до сих пор» нужен Present Perfect: have lived since 2004."
     },
     {
       "id": "pp-2",
@@ -455,11 +464,11 @@
       "prompt": "Claire isn't at her desk right now—she ___ to the post office.",
       "options": [
         "has been",
-        "has gone",
         "went already",
+        "has gone",
         "have gone"
       ],
-      "correctIndex": 1,
+      "correctIndex": 2,
       "hint": "She is still away and has not returned yet.",
       "explanation": "Use 'has gone to' when someone went somewhere and is still there (or on the way). 'Has been to' implies she visited and already came back.",
       "audioText": "Claire isn't at her desk right now—she has gone to the post office."
@@ -490,7 +499,8 @@
       ],
       "hint": "'Reply' ends in consonant + 'y', so change 'y' to 'ied' for the past participle.",
       "explanation": "'Yet' at the end of a negative sentence pairs with Present Perfect. With singular 'David', use 'hasn't replied' (or 'has not replied').",
-      "audioText": "David hasn't replied to my invitation yet."
+      "audioText": "David hasn't replied to my invitation yet.",
+      "ruTrap": "«Он ещё не ответил» — в русском прошедшее время, но с yet и связью с настоящим в английском нужен Present Perfect: hasn't replied yet."
     },
     {
       "id": "pp-5",
@@ -504,7 +514,8 @@
       ],
       "hint": "'Someone' is grammatically singular (takes 'has'), and 'break' is irregular (break – broke – broken).",
       "explanation": "A recent past action with a clear present result uses Present Perfect. Indefinite pronouns like 'someone' take singular 'has' + V3 'broken'.",
-      "audioText": "Oh no! Someone has broken the glass door at the entrance."
+      "audioText": "Oh no! Someone has broken the glass door at the entrance.",
+      "ruTrap": "«Кто-то разбил дверь!» — русский совершенный вид прошедшего, но результат виден сейчас и времени нет, поэтому has broken, а не broke."
     },
     {
       "id": "pp-6",
@@ -561,7 +572,8 @@
       ],
       "hint": "'Eight years' is a length of time, not a starting date.",
       "explanation": "Use 'for' with a period/duration of time ('for eight years') and 'since' only with a starting point ('since 2018').",
-      "audioText": "We have known each other for eight years."
+      "audioText": "We have known each other for eight years.",
+      "ruTrap": "«Мы знаем друг друга восемь лет» — по-русски настоящее, а в английском have known … for eight years (не «we know each other for eight years»)."
     },
     {
       "id": "pp-9",
@@ -606,7 +618,8 @@
       ],
       "hint": "Start with 'How long have they...' and remove 'for five years'.",
       "explanation": "To ask about duration in Present Perfect, use 'How long + have/has + subject + V3?': 'How long have they owned that sailboat?'",
-      "audioText": "How long have they owned that sailboat?"
+      "audioText": "How long have they owned that sailboat?",
+      "ruTrap": "«Сколько у них эта яхта?» / «Как давно они ей владеют?» — в русском настоящее время, но How long требует Present Perfect: How long have they owned…?"
     },
     {
       "id": "pp-12",
@@ -654,12 +667,12 @@
       "instruction": "Choose the correct option to complete the sentence.",
       "prompt": "Your shoes are covered in mud! ___ in the forest?",
       "options": [
-        "Have you been hiking",
-        "Did you hiked",
         "Are you hiking",
+        "Did you hiked",
+        "Have you been hiking",
         "Have you hiking"
       ],
-      "correctIndex": 0,
+      "correctIndex": 2,
       "hint": "Use Present Perfect Continuous to ask about a recently stopped activity that left visible evidence.",
       "explanation": "Present Perfect Continuous ('Have you been hiking') explains visible present evidence (muddy shoes) from a recent continuous activity. 'Have you hiking' misses 'been', and 'Are you hiking' means right now.",
       "audioText": "Your shoes are covered in mud! Have you been hiking in the forest?"
@@ -671,15 +684,16 @@
       "instruction": "Choose the grammatically correct sentence.",
       "prompt": "Which sentence correctly expresses duration up to the present?",
       "options": [
-        "She has been practicing the cello since 9 a.m.",
-        "She is practicing the cello since 9 a.m.",
         "She has been knowing the conductor since 2019.",
+        "She is practicing the cello since 9 a.m.",
+        "She has been practicing the cello since 9 a.m.",
         "She have been practicing the cello since 9 a.m."
       ],
-      "correctIndex": 0,
+      "correctIndex": 2,
       "hint": "Action verbs + 'since' take Present Perfect Continuous ('has been + V-ing'); stative verbs do not.",
       "explanation": "'Has been practicing' properly pairs third-person 'she' with 'has been + V-ing' and 'since 9 a.m.'. Present Continuous ('is practicing') cannot take 'since', 'know' is stative, and 'she have' has wrong agreement.",
-      "audioText": "She has been practicing the cello since 9 a.m."
+      "audioText": "She has been practicing the cello since 9 a.m.",
+      "ruTrap": "«Она занимается на виолончели с 9 утра» — по-русски настоящее время, но процесс, начавшийся в прошлом и идущий до сих пор, требует has been practicing."
     },
     {
       "id": "ppc-3",
@@ -693,7 +707,8 @@
       ],
       "hint": "Use 'has been + V-ing' for singular 'It'.",
       "explanation": "'Since early this morning' plus 'nonstop' emphasizes continuous duration up to now, requiring 'has been raining'.",
-      "audioText": "It has been raining nonstop since early this morning."
+      "audioText": "It has been raining nonstop since early this morning.",
+      "ruTrap": "«Дождь идёт с самого утра» — в русском настоящее, а в английском с since для длящегося процесса: It has been raining since…"
     },
     {
       "id": "ppc-4",
@@ -742,7 +757,8 @@
       ],
       "hint": "Pattern: How long + have + subject + been + V-ing + object?",
       "explanation": "Invert 'have' and 'you' right after 'How long', followed by 'been + V-ing': 'How long have you been learning Japanese?'",
-      "audioText": "How long have you been learning Japanese?"
+      "audioText": "How long have you been learning Japanese?",
+      "ruTrap": "«Как долго ты учишь японский?» — тянет сказать How long are you learning / do you learn, но нужен Present Perfect Continuous: How long have you been learning…?"
     },
     {
       "id": "ppc-7",
@@ -781,7 +797,8 @@
       ],
       "hint": "Don't use Present Continuous with 'for forty minutes' to express duration from past to present.",
       "explanation": "Whenever you state how long an ongoing action has lasted up to now ('for forty minutes'), you must use Present Perfect Continuous ('have been waiting'), not Present Continuous.",
-      "audioText": "I have been waiting for the shuttle bus for forty minutes."
+      "audioText": "I have been waiting for the shuttle bus for forty minutes.",
+      "ruTrap": "«Я жду автобус уже сорок минут» — по-русски настоящее, но с указанием длительности нужен have been waiting, а не am waiting."
     },
     {
       "id": "ppc-9",
@@ -797,7 +814,8 @@
       ],
       "hint": "'Own' is a stative possession verb—switch to Present Perfect Simple.",
       "explanation": "Stative verbs like 'own', 'know', and 'belong' are not used in continuous tenses. Use Present Perfect Simple instead: 'Liam has owned that espresso machine for ten years.'",
-      "audioText": "Liam has owned that espresso machine for ten years."
+      "audioText": "Liam has owned that espresso machine for ten years.",
+      "ruTrap": "«Эта кофемашина у Лиама уже десять лет» — own является глаголом состояния, поэтому has owned, а не has been owning (и не просто has)."
     },
     {
       "id": "ppc-10",

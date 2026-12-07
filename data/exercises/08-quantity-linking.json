@@ -1,0 +1,1203 @@
+{
+  "31-countable-uncountable": [
+    {
+      "id": "cu-1",
+      "type": "categorize",
+      "taskTitle": "Countable or Uncountable?",
+      "instruction": "Put each noun into the correct group.",
+      "prompt": "Sort the nouns: can you count them with a/an and numbers?",
+      "categories": [
+        "Countable",
+        "Uncountable"
+      ],
+      "items": [
+        {
+          "text": "advice",
+          "category": 1
+        },
+        {
+          "text": "chair",
+          "category": 0
+        },
+        {
+          "text": "information",
+          "category": 1
+        },
+        {
+          "text": "suitcase",
+          "category": 0
+        },
+        {
+          "text": "luggage",
+          "category": 1
+        },
+        {
+          "text": "job",
+          "category": 0
+        },
+        {
+          "text": "money",
+          "category": 1
+        },
+        {
+          "text": "coin",
+          "category": 0
+        }
+      ],
+      "hint": "Can you put 'a/an' or a number directly in front of the word? 'Two advices'? 'Two chairs'?",
+      "explanation": "Countable: chair, suitcase, job, coin. Uncountable: advice, information, luggage, money. Uncountable nouns have no plural and never take 'a/an' — use 'a piece of advice', 'a suitcase' (not 'a luggage'), 'a coin' (not 'a money').",
+      "ruTrap": "«Советы, информация, деньги» по-русски легко считаются или стоят во множественном числе, но advice, information, money в английском неисчисляемые: some advice, a lot of money.",
+      "audioText": "She gave me some useful advice and a lot of information about the job."
+    },
+    {
+      "id": "cu-2",
+      "type": "multiple-choice",
+      "taskTitle": "much or many?",
+      "instruction": "Choose the correct quantifier.",
+      "prompt": "How ___ luggage are you taking on the flight?",
+      "options": [
+        "much",
+        "many",
+        "few",
+        "a lot"
+      ],
+      "correctIndex": 0,
+      "hint": "Is 'luggage' countable or uncountable?",
+      "explanation": "'Luggage' is uncountable, so the question uses 'How much…?'. 'How many' is only for plural countable nouns (How many bags…?).",
+      "audioText": "How much luggage are you taking on the flight?"
+    },
+    {
+      "id": "cu-3",
+      "type": "translate",
+      "taskTitle": "Information About the Course",
+      "instruction": "Translate the sentence into English.",
+      "sourceRu": "Мне нужна информация о курсе.",
+      "answers": [
+        "I need some information about the course.",
+        "I need some information on the course.",
+        "I need information about the course.",
+        "I need information on the course.",
+        "I need some information about this course.",
+        "I need some information on this course.",
+        "I need information about this course.",
+        "I need information on this course."
+      ],
+      "hint": "'Информация' is uncountable in English: no 'an', no '-s'.",
+      "explanation": "'Information' is uncountable, so you say 'some information' or just 'information' — never 'an information' or 'informations'. 'About' is the usual preposition (information about / on).",
+      "ruTrap": "«Информация» — неисчисляемое: нельзя сказать an information или informations. Используйте some information или a piece of information.",
+      "audioText": "I need some information about the course."
+    },
+    {
+      "id": "cu-4",
+      "type": "fill-blank",
+      "taskTitle": "News Is Singular",
+      "instruction": "Fill in the blank with the correct form of 'be' (present).",
+      "prompt": "The news ___ really good today: our team won the cup!",
+      "answers": [
+        "is"
+      ],
+      "hint": "'News' ends in -s, but is it plural?",
+      "explanation": "'News' is an uncountable noun that looks plural. It always takes a singular verb: 'The news is good.'",
+      "ruTrap": "По-русски «новости хорошие» — множественное число, а news в английском — неисчисляемое единственного числа: The news is good.",
+      "audioText": "The news is really good today: our team won the cup!"
+    },
+    {
+      "id": "cu-5",
+      "type": "match-pairs",
+      "taskTitle": "a few or few? a little or little?",
+      "instruction": "Match each phrase with its meaning.",
+      "prompt": "Match the English phrase with the Russian meaning.",
+      "pairs": [
+        {
+          "left": "a few friends",
+          "right": "несколько друзей (хватает)"
+        },
+        {
+          "left": "few friends",
+          "right": "мало друзей (почти нет)"
+        },
+        {
+          "left": "a little money",
+          "right": "немного денег (есть)"
+        },
+        {
+          "left": "little money",
+          "right": "мало денег (почти нет)"
+        },
+        {
+          "left": "a lot of advice",
+          "right": "много советов"
+        }
+      ],
+      "hint": "The small word 'a' makes the meaning positive (enough); without 'a' the meaning is negative (almost none).",
+      "explanation": "'A few / a little' = some, enough (positive). 'Few / little' = almost none, not enough (negative). 'Few' and 'a few' go with countable nouns (friends); 'little' and 'a little' with uncountable nouns (money).",
+      "audioText": "I have a few friends here, but very little money."
+    },
+    {
+      "id": "cu-6",
+      "type": "fix-mistake",
+      "taskTitle": "Furniture Has No Plural",
+      "instruction": "Spot the grammar mistake and type the corrected word/phrase or full sentence.",
+      "sentence": "We bought some new furnitures for the living room.",
+      "mistakePart": "furnitures",
+      "correction": "furniture",
+      "answers": [
+        "furniture",
+        "pieces of furniture",
+        "We bought some new furniture for the living room.",
+        "We bought some new pieces of furniture for the living room."
+      ],
+      "hint": "Can 'furniture' take a plural -s?",
+      "explanation": "'Furniture' is uncountable — it has no plural form. Say 'some new furniture' or 'some new pieces of furniture'.",
+      "ruTrap": "«Мебель» по-русски тоже неисчисляемая, но в переводе «предметы мебели» тянет добавить -s: furnitures — ошибка. Говорите furniture или pieces of furniture.",
+      "audioText": "We bought some new furniture for the living room."
+    },
+    {
+      "id": "cu-7",
+      "type": "multiple-choice",
+      "taskTitle": "Just Enough Milk",
+      "instruction": "Choose the correct quantifier.",
+      "prompt": "There's ___ milk left — just enough for one cup of coffee.",
+      "options": [
+        "few",
+        "a little",
+        "little",
+        "a few"
+      ],
+      "correctIndex": 1,
+      "hint": "'Milk' is uncountable, and 'just enough' shows a positive meaning.",
+      "explanation": "'Milk' is uncountable, so we need 'little' or 'a little'. 'Just enough for one cup' is a positive idea (there is some), so 'a little' is correct. 'Little' alone would mean 'almost none'.",
+      "audioText": "There's a little milk left — just enough for one cup of coffee."
+    },
+    {
+      "id": "cu-8",
+      "type": "speak",
+      "taskTitle": "Ask About Homework",
+      "instruction": "Say the sentence aloud (or type it if your microphone is unavailable).",
+      "prompt": "Say: How much homework do you have tonight?",
+      "answers": [
+        "How much homework do you have tonight?"
+      ],
+      "hint": "'Homework' is uncountable — so 'How much', not 'How many'.",
+      "explanation": "'Homework' is uncountable in English, so the question is 'How much homework…?'. For one task, say 'an assignment' or 'a homework task'.",
+      "audioText": "How much homework do you have tonight?"
+    },
+    {
+      "id": "cu-9",
+      "type": "context-cloze",
+      "taskTitle": "Moving to a New Flat",
+      "instruction": "Complete the text with the correct options.",
+      "text": "We didn't have {{0}} (much / many) luggage, but there were so {{1}} (much / many) boxes! My neighbour gave me {{2}} (an / some) advice: the furniture {{3}} (was / were) heavy, so we hired a van. In the end we even had {{4}} (little / a little) time to relax.",
+      "blanks": [
+        {
+          "answers": [
+            "much"
+          ]
+        },
+        {
+          "answers": [
+            "many"
+          ]
+        },
+        {
+          "answers": [
+            "some"
+          ]
+        },
+        {
+          "answers": [
+            "was"
+          ]
+        },
+        {
+          "answers": [
+            "a little"
+          ]
+        }
+      ],
+      "hint": "Decide for each noun: countable or uncountable? Positive (a few / a little) or negative (few / little)?",
+      "explanation": "'Luggage' is uncountable → 'much'. 'Boxes' is countable → 'many'. 'Advice' is uncountable → 'some' (not 'an'). 'Furniture' takes a singular verb → 'was'. 'Time' is uncountable, and 'even had … to relax' is a positive idea (we had some time), so 'a little' fits, not 'little' (= almost none).",
+      "audioText": "We didn't have much luggage, but there were so many boxes! My neighbour gave me some advice: the furniture was heavy, so we hired a van. In the end we even had a little time to relax."
+    },
+    {
+      "id": "cu-10",
+      "type": "transform",
+      "taskTitle": "not much = little",
+      "instruction": "Rewrite the sentence as requested.",
+      "sourceSentence": "I have very little free time.",
+      "targetInstruction": "Rewrite with a negative verb and 'much' (start with 'I don't').",
+      "answers": [
+        "I don't have much free time.",
+        "I do not have much free time.",
+        "I haven't got much free time."
+      ],
+      "hint": "'Time' is uncountable, so use 'much' in the negative.",
+      "explanation": "In everyday English, 'not much' is more natural than 'very little': 'I don't have much free time.' 'Much' goes with uncountable nouns like 'time'.",
+      "audioText": "I don't have much free time."
+    },
+    {
+      "id": "cu-11",
+      "type": "word-builder",
+      "taskTitle": "A Piece of Advice",
+      "instruction": "Arrange the tiles in the correct order to form a natural English sentence.",
+      "prompt": "Build a sentence about one useful tip.",
+      "tiles": [
+        "of",
+        "gave",
+        "a",
+        "She",
+        "advice.",
+        "useful",
+        "me",
+        "piece"
+      ],
+      "answers": [
+        "She gave me a useful piece of advice."
+      ],
+      "hint": "Use a unit word to count the uncountable noun 'advice'.",
+      "explanation": "'Advice' is uncountable, so to talk about one item we say 'a piece of advice'. The adjective goes before 'piece': 'a useful piece of advice'.",
+      "audioText": "She gave me a useful piece of advice."
+    },
+    {
+      "id": "cu-12",
+      "type": "translate",
+      "taskTitle": "Very Little Time",
+      "instruction": "Translate the sentence into English.",
+      "sourceRu": "У нас очень мало времени.",
+      "answers": [
+        "We have very little time.",
+        "We have little time.",
+        "We don't have much time.",
+        "We do not have much time.",
+        "We haven't got much time.",
+        "We've got very little time."
+      ],
+      "hint": "'Время' is uncountable. 'Мало' (almost none) = little, or 'not much'.",
+      "explanation": "'Time' is uncountable, so 'мало времени' is 'little time' / 'not much time'. 'Few' is only for countable nouns, and 'a little' would sound positive (some time, enough).",
+      "ruTrap": "«Мало» ≠ «немного»: мало (почти нет) — little / few, немного (хватает) — a little / a few. Здесь нужен little, а не a little и не few.",
+      "audioText": "We have very little time."
+    }
+  ],
+  "32-so-such-too-enough": [
+    {
+      "id": "ss-1",
+      "type": "multiple-choice",
+      "taskTitle": "so or such?",
+      "instruction": "Choose the correct option.",
+      "prompt": "It was ___ beautiful day that we had a picnic in the park.",
+      "options": [
+        "so",
+        "so a",
+        "such a",
+        "a such"
+      ],
+      "correctIndex": 2,
+      "hint": "What comes next: an adjective alone, or 'a' + adjective + noun?",
+      "explanation": "Before 'a/an + adjective + noun' we use 'such': 'such a beautiful day'. 'So' is used with an adjective alone ('so beautiful'). 'Such' always comes before 'a', never after it.",
+      "ruTrap": "Русское «такой» переводится двумя словами: so перед прилагательным без существительного, such (a) — если есть существительное. «So a beautiful day» — ошибка.",
+      "audioText": "It was such a beautiful day that we had a picnic in the park."
+    },
+    {
+      "id": "ss-2",
+      "type": "word-builder",
+      "taskTitle": "Old Enough?",
+      "instruction": "Arrange the tiles in the correct order to form a natural English sentence.",
+      "prompt": "Ask whether someone is the right age to drive.",
+      "tiles": [
+        "enough",
+        "Is",
+        "drive",
+        "old",
+        "he",
+        "a",
+        "to",
+        "car?"
+      ],
+      "answers": [
+        "Is he old enough to drive a car?"
+      ],
+      "hint": "In a question with 'is', the verb comes first. 'Enough' goes after the adjective.",
+      "explanation": "'Enough' follows an adjective: 'old enough'. Then add 'to + infinitive' for the purpose: 'old enough to drive'.",
+      "audioText": "Is he old enough to drive a car?"
+    },
+    {
+      "id": "ss-3",
+      "type": "translate",
+      "taskTitle": "Not Old Enough",
+      "instruction": "Translate the sentence into English.",
+      "sourceRu": "Он недостаточно взрослый, чтобы голосовать.",
+      "answers": [
+        "He isn't old enough to vote.",
+        "He is not old enough to vote.",
+        "He's not old enough to vote."
+      ],
+      "hint": "Russian «достаточно» comes first, but English 'enough' goes after the adjective.",
+      "explanation": "With adjectives, 'enough' comes after: 'old enough'. Negative: 'isn't old enough to vote'. 'Not enough old' is wrong.",
+      "ruTrap": "«Недостаточно взрослый» — по-русски наречие стоит впереди, а в английском enough идёт ПОСЛЕ прилагательного: old enough, а не enough old.",
+      "audioText": "He isn't old enough to vote."
+    },
+    {
+      "id": "ss-4",
+      "type": "match-pairs",
+      "taskTitle": "Finish the Sentence",
+      "instruction": "Match each beginning with the correct ending.",
+      "prompt": "Connect each beginning with its logical ending.",
+      "pairs": [
+        {
+          "left": "The coffee was too hot",
+          "right": "to drink."
+        },
+        {
+          "left": "She's such a kind person",
+          "right": "that everyone loves her."
+        },
+        {
+          "left": "We didn't have enough money",
+          "right": "to buy the tickets."
+        },
+        {
+          "left": "He spoke so quietly",
+          "right": "that nobody heard him."
+        },
+        {
+          "left": "The box was too heavy for me",
+          "right": "to lift."
+        }
+      ],
+      "hint": "Look at the grammar after each linker: 'too … to', 'such … that', 'enough … to', 'so … that'.",
+      "explanation": "'Too hot to drink' and 'too heavy for me to lift' use 'too + adjective + to'. 'Such a kind person that…' and 'so quietly that…' show a result. 'Enough money to buy' shows sufficiency.",
+      "audioText": "The coffee was too hot to drink."
+    },
+    {
+      "id": "ss-5",
+      "type": "fix-mistake",
+      "taskTitle": "Where Does enough Go?",
+      "instruction": "Spot the grammar mistake and type the corrected word/phrase or full sentence.",
+      "sentence": "He isn't enough tall to play basketball.",
+      "mistakePart": "enough tall",
+      "correction": "tall enough",
+      "answers": [
+        "tall enough",
+        "He isn't tall enough to play basketball.",
+        "He is not tall enough to play basketball.",
+        "He's not tall enough to play basketball."
+      ],
+      "hint": "Does 'enough' go before or after an adjective?",
+      "explanation": "'Enough' goes AFTER adjectives and adverbs: 'tall enough', 'fast enough'. It goes BEFORE nouns: 'enough players'.",
+      "ruTrap": "По-русски «достаточно высокий», поэтому хочется сказать enough tall. В английском наоборот: tall enough.",
+      "audioText": "He isn't tall enough to play basketball."
+    },
+    {
+      "id": "ss-6",
+      "type": "categorize",
+      "taskTitle": "so or such?",
+      "instruction": "Decide which word fits before each phrase.",
+      "prompt": "Which intensifier goes before each phrase: so or such?",
+      "categories": [
+        "so",
+        "such"
+      ],
+      "items": [
+        {
+          "text": "___ tired",
+          "category": 0
+        },
+        {
+          "text": "___ a nice day",
+          "category": 1
+        },
+        {
+          "text": "___ quickly",
+          "category": 0
+        },
+        {
+          "text": "___ good friends",
+          "category": 1
+        },
+        {
+          "text": "___ many people",
+          "category": 0
+        },
+        {
+          "text": "___ awful weather",
+          "category": 1
+        },
+        {
+          "text": "___ expensive",
+          "category": 0
+        },
+        {
+          "text": "___ a good idea",
+          "category": 1
+        }
+      ],
+      "hint": "If the phrase contains a noun (day, friends, weather, idea), use 'such'. Adjectives, adverbs and 'many/much' take 'so'.",
+      "explanation": "'So' + adjective/adverb/many/much: so tired, so quickly, so many people, so expensive. 'Such' + (a/an) + (adjective) + noun: such a nice day, such good friends, such awful weather, such a good idea.",
+      "audioText": "It was such a nice day, and we were so tired."
+    },
+    {
+      "id": "ss-7",
+      "type": "fill-blank",
+      "taskTitle": "So Many People",
+      "instruction": "Fill in the blank with one word.",
+      "prompt": "There were ___ many people that we couldn't get into the club.",
+      "answers": [
+        "so"
+      ],
+      "hint": "'Many people' — which intensifier goes before 'many'?",
+      "explanation": "Before 'many / much / few / little' we use 'so', not 'such': 'so many people', 'so much work'. The 'that' clause shows the result.",
+      "audioText": "There were so many people that we couldn't get into the club."
+    },
+    {
+      "id": "ss-8",
+      "type": "multiple-choice",
+      "taskTitle": "A Compliment, Not a Complaint",
+      "instruction": "Choose the correct word.",
+      "prompt": "Thanks for dinner — the soup was ___ delicious!",
+      "options": [
+        "too",
+        "such",
+        "enough",
+        "so"
+      ],
+      "correctIndex": 3,
+      "hint": "Is the speaker complaining or praising?",
+      "explanation": "The speaker is praising the soup, so we need 'so' (= very). 'Too delicious' would mean 'more delicious than is good', which makes no sense as a compliment. 'Such' needs a noun, and 'enough' goes after the adjective.",
+      "ruTrap": "«Слишком вкусно!» по-русски — комплимент, но too в английском всегда означает проблему (больше, чем нужно). Для похвалы — so, really, very.",
+      "audioText": "Thanks for dinner — the soup was so delicious!"
+    },
+    {
+      "id": "ss-9",
+      "type": "transform",
+      "taskTitle": "too cold → not warm enough",
+      "instruction": "Rewrite the sentence as requested.",
+      "sourceSentence": "The room is too cold.",
+      "targetInstruction": "Rewrite using 'warm' and 'enough' with the same meaning.",
+      "answers": [
+        "The room isn't warm enough.",
+        "The room is not warm enough.",
+        "The room's not warm enough."
+      ],
+      "hint": "'Too cold' means the same as 'not warm enough'. Remember the position of 'enough'.",
+      "explanation": "'Too + adjective' can be rephrased with the opposite adjective + 'not … enough': 'too cold' = 'not warm enough'.",
+      "audioText": "The room isn't warm enough."
+    },
+    {
+      "id": "ss-10",
+      "type": "speak",
+      "taskTitle": "Such a Long Day",
+      "instruction": "Say the sentence aloud (or type it if your microphone is unavailable).",
+      "prompt": "Say: It was such a long day that I fell asleep on the sofa.",
+      "answers": [
+        "It was such a long day that I fell asleep on the sofa."
+      ],
+      "hint": "'Such a' + adjective + noun, followed by 'that' + result.",
+      "explanation": "'Such a long day' — 'such' comes before 'a', followed by adjective + noun. 'That I fell asleep' describes the result.",
+      "audioText": "It was such a long day that I fell asleep on the sofa."
+    },
+    {
+      "id": "ss-11",
+      "type": "context-cloze",
+      "taskTitle": "A Weekend Trip",
+      "instruction": "Complete the text with the correct options.",
+      "text": "We stayed in {{0}} (so a / such a) lovely hotel. The beds were {{1}} (so / such) comfortable! The beach was {{2}} (too / enough) far to walk to, and we didn't have {{3}} (enough time / time enough) to visit the castle. Our taxi driver didn't drive {{4}} (enough fast / fast enough), and we nearly missed our train.",
+      "blanks": [
+        {
+          "answers": [
+            "such a"
+          ]
+        },
+        {
+          "answers": [
+            "so"
+          ]
+        },
+        {
+          "answers": [
+            "too"
+          ]
+        },
+        {
+          "answers": [
+            "enough time"
+          ]
+        },
+        {
+          "answers": [
+            "fast enough"
+          ]
+        }
+      ],
+      "hint": "Check what follows each gap: an adjective alone, a noun phrase, or a quantity word.",
+      "explanation": "'Such a lovely hotel' (a + adjective + noun). 'So comfortable' (adjective alone). 'Too far to walk' (excess → problem). 'Enough time' (enough before a noun). 'Fast enough' (enough after an adverb).",
+      "audioText": "We stayed in such a lovely hotel. The beds were so comfortable! The beach was too far to walk to, and we didn't have enough time to visit the castle. Our taxi driver didn't drive fast enough, and we nearly missed our train."
+    },
+    {
+      "id": "ss-12",
+      "type": "translate",
+      "taskTitle": "Too Many Cars",
+      "instruction": "Translate the sentence into English.",
+      "sourceRu": "Здесь слишком много машин.",
+      "answers": [
+        "There are too many cars here."
+      ],
+      "hint": "'Машины' are countable. Which word goes with plural countable nouns: 'much' or 'many'?",
+      "explanation": "'Cars' is a plural countable noun, so 'слишком много' = 'too many'. 'Too much' is only for uncountable nouns (too much traffic).",
+      "ruTrap": "«Слишком много» — одно выражение в русском, но в английском два: too many + исчисляемые (cars), too much + неисчисляемые (traffic).",
+      "audioText": "There are too many cars here."
+    }
+  ],
+  "33-make-do-say-tell": [
+    {
+      "id": "md-1",
+      "type": "categorize",
+      "taskTitle": "make or do?",
+      "instruction": "Put each phrase into the correct group.",
+      "prompt": "Which verb goes with each noun: make or do?",
+      "categories": [
+        "make",
+        "do"
+      ],
+      "items": [
+        {
+          "text": "a mistake",
+          "category": 0
+        },
+        {
+          "text": "homework",
+          "category": 1
+        },
+        {
+          "text": "a decision",
+          "category": 0
+        },
+        {
+          "text": "the shopping",
+          "category": 1
+        },
+        {
+          "text": "money",
+          "category": 0
+        },
+        {
+          "text": "a favour",
+          "category": 1
+        },
+        {
+          "text": "a noise",
+          "category": 0
+        },
+        {
+          "text": "your best",
+          "category": 1
+        }
+      ],
+      "hint": "'Make' = create or cause something; 'do' = activities, tasks and work. Many are fixed collocations.",
+      "explanation": "MAKE: a mistake, a decision, money, a noise. DO: homework, the shopping, a favour, your best. These are fixed collocations — learn the noun together with its verb.",
+      "ruTrap": "По-русски всё это «делать», но английский различает: make a mistake (сделать ошибку), do homework (делать домашку). Учите существительное вместе с глаголом.",
+      "audioText": "I made a mistake, but I did my best."
+    },
+    {
+      "id": "md-2",
+      "type": "fill-blank",
+      "taskTitle": "say or tell? (+ person)",
+      "instruction": "Fill in the blank with the past form of 'say' or 'tell'.",
+      "prompt": "She ___ me that she was moving to Canada.",
+      "answers": [
+        "told"
+      ],
+      "hint": "There is a person ('me') right after the gap.",
+      "explanation": "When the listener comes directly after the verb, use 'tell': 'She told me that…'. 'Say' can't take a person object directly ('said me' is wrong); you would need 'said to me'.",
+      "ruTrap": "«Она сказала мне» хочется перевести said me, но с человеком сразу после глагола нужен told: She told me. Вариант с say требует to: She said to me.",
+      "audioText": "She told me that she was moving to Canada."
+    },
+    {
+      "id": "md-3",
+      "type": "multiple-choice",
+      "taskTitle": "Do Me a Favour",
+      "instruction": "Choose the correct verb.",
+      "prompt": "Could you ___ me a favour and close the window?",
+      "options": [
+        "do",
+        "make",
+        "take",
+        "give"
+      ],
+      "correctIndex": 0,
+      "hint": "This is a fixed collocation for asking for help.",
+      "explanation": "The fixed phrase is 'do someone a favour'. 'Make a favour' is a very common mistake.",
+      "audioText": "Could you do me a favour and close the window?"
+    },
+    {
+      "id": "md-4",
+      "type": "match-pairs",
+      "taskTitle": "Collocations: Russian → English",
+      "instruction": "Match each Russian phrase with its English equivalent.",
+      "prompt": "Match the Russian phrase with the English collocation.",
+      "pairs": [
+        {
+          "left": "принять решение",
+          "right": "make a decision"
+        },
+        {
+          "left": "мыть посуду",
+          "right": "do the washing-up"
+        },
+        {
+          "left": "заводить друзей",
+          "right": "make friends"
+        },
+        {
+          "left": "говорить правду",
+          "right": "tell the truth"
+        },
+        {
+          "left": "поздороваться",
+          "right": "say hello"
+        }
+      ],
+      "hint": "Think about which verb (make, do, say, tell) each English collocation uses.",
+      "explanation": "принять решение = make a decision; мыть посуду = do the washing-up; заводить друзей = make friends; говорить правду = tell the truth; поздороваться = say hello.",
+      "audioText": "Always tell the truth and make friends easily."
+    },
+    {
+      "id": "md-5",
+      "type": "translate",
+      "taskTitle": "Tell Me the Truth",
+      "instruction": "Translate the sentence into English.",
+      "sourceRu": "Скажи мне правду.",
+      "answers": [
+        "Tell me the truth.",
+        "Tell me the truth, please.",
+        "Please tell me the truth.",
+        "Just tell me the truth."
+      ],
+      "hint": "'Сказать мне' + 'правду' — which verb takes a person and 'the truth'?",
+      "explanation": "We say 'tell me' (person after the verb) and 'tell the truth' (fixed collocation). 'Say me the truth' is wrong twice.",
+      "ruTrap": "«Скажи мне» — это tell me, а не say me; «говорить правду» — tell the truth, а не say the truth.",
+      "audioText": "Tell me the truth."
+    },
+    {
+      "id": "md-6",
+      "type": "fix-mistake",
+      "taskTitle": "make a mistake",
+      "instruction": "Spot the grammar mistake and type the corrected word/phrase or full sentence.",
+      "sentence": "I did a lot of mistakes in my last test.",
+      "mistakePart": "did",
+      "correction": "made",
+      "answers": [
+        "made",
+        "made a lot of mistakes",
+        "I made a lot of mistakes in my last test."
+      ],
+      "hint": "Which verb goes with 'mistake'?",
+      "explanation": "'Mistake' collocates with 'make': make a mistake, make mistakes, made a lot of mistakes. 'Do a mistake' is never correct.",
+      "ruTrap": "«Делать ошибки» — по-русски глагол «делать», но в английском только make mistakes. Do a mistake — одна из самых частых ошибок русскоговорящих.",
+      "audioText": "I made a lot of mistakes in my last test."
+    },
+    {
+      "id": "md-7",
+      "type": "speak",
+      "taskTitle": "Mistake vs. Best",
+      "instruction": "Say the sentence aloud (or type it if your microphone is unavailable).",
+      "prompt": "Say: I made a mistake, but I did my best.",
+      "answers": [
+        "I made a mistake, but I did my best."
+      ],
+      "hint": "make a mistake / do your best.",
+      "explanation": "'Make a mistake' and 'do your best' are fixed collocations. This sentence uses both in the past: made, did.",
+      "audioText": "I made a mistake, but I did my best."
+    },
+    {
+      "id": "md-8",
+      "type": "context-cloze",
+      "taskTitle": "A Busy Saturday",
+      "instruction": "Complete the text with the correct options.",
+      "text": "On Saturday I {{0}} (did / made) the shopping and {{1}} (did / made) lunch for my parents. My uncle came, {{2}} (said / told) hello and {{3}} (said / told) me a funny story. It {{4}} (did / made) us all laugh.",
+      "blanks": [
+        {
+          "answers": [
+            "did"
+          ]
+        },
+        {
+          "answers": [
+            "made"
+          ]
+        },
+        {
+          "answers": [
+            "said"
+          ]
+        },
+        {
+          "answers": [
+            "told"
+          ]
+        },
+        {
+          "answers": [
+            "made"
+          ]
+        }
+      ],
+      "hint": "Activities and chores → do; creating something → make; words → say; telling a person → tell.",
+      "explanation": "'Did the shopping' (chore), 'made lunch' (create food), 'said hello' (fixed phrase with say), 'told me a funny story' (tell + person + story), 'made us laugh' (cause).",
+      "audioText": "On Saturday I did the shopping and made lunch for my parents. My uncle came, said hello and told me a funny story. It made us all laugh."
+    },
+    {
+      "id": "md-9",
+      "type": "transform",
+      "taskTitle": "Report It with tell",
+      "instruction": "Rewrite the sentence as requested.",
+      "sourceSentence": "\"I'm tired,\" Anna said to me.",
+      "targetInstruction": "Report the sentence using 'told' (start with 'Anna told me').",
+      "answers": [
+        "Anna told me that she was tired.",
+        "Anna told me she was tired."
+      ],
+      "hint": "'Tell' needs a person: 'told me'. Shift 'am' back to 'was'.",
+      "explanation": "In reported speech, 'said to me' becomes 'told me' (tell + person). The present 'am' shifts back to 'was', and 'I' becomes 'she'. 'That' is optional.",
+      "audioText": "Anna told me that she was tired."
+    },
+    {
+      "id": "md-10",
+      "type": "multiple-choice",
+      "taskTitle": "said or told?",
+      "instruction": "Choose the correct option.",
+      "prompt": "He ___ that he would be late.",
+      "options": [
+        "told",
+        "said",
+        "told to",
+        "say"
+      ],
+      "correctIndex": 1,
+      "hint": "There is no person after the gap — just 'that' + clause.",
+      "explanation": "Without a listener, use 'say': 'He said that he would be late.' 'Told' would need a person ('He told me that…').",
+      "audioText": "He said that he would be late."
+    },
+    {
+      "id": "md-11",
+      "type": "word-builder",
+      "taskTitle": "Instructions with tell",
+      "instruction": "Arrange the tiles in the correct order to form a natural English sentence.",
+      "prompt": "Report a negative instruction from the teacher.",
+      "tiles": [
+        "use",
+        "told",
+        "phones.",
+        "The",
+        "to",
+        "our",
+        "teacher",
+        "not",
+        "us"
+      ],
+      "answers": [
+        "The teacher told us not to use our phones."
+      ],
+      "hint": "Pattern: tell + person + not + to + infinitive.",
+      "explanation": "For instructions, use 'tell + someone + (not) to + infinitive': 'The teacher told us not to use our phones.' 'Not' goes before 'to'.",
+      "audioText": "The teacher told us not to use our phones."
+    },
+    {
+      "id": "md-12",
+      "type": "translate",
+      "taskTitle": "The Film Made Me Cry",
+      "instruction": "Translate the sentence into English.",
+      "sourceRu": "Этот фильм заставил меня плакать.",
+      "answers": [
+        "This film made me cry.",
+        "This movie made me cry.",
+        "That film made me cry.",
+        "That movie made me cry."
+      ],
+      "hint": "'Заставить' = make + person + infinitive WITHOUT 'to'.",
+      "explanation": "Causative 'make' is followed by an object and a bare infinitive: 'made me cry' (not 'made me to cry').",
+      "ruTrap": "«Заставил меня плакать» тянет перевести made me to cry, но после make в значении «заставить» инфинитив без to: made me cry.",
+      "audioText": "This film made me cry."
+    }
+  ],
+  "34-linking-words": [
+    {
+      "id": "lw-1",
+      "type": "multiple-choice",
+      "taskTitle": "despite + noun",
+      "instruction": "Choose the correct linking word.",
+      "prompt": "___ the heavy traffic, we arrived on time.",
+      "options": [
+        "Although",
+        "Despite",
+        "Despite of",
+        "However"
+      ],
+      "correctIndex": 1,
+      "hint": "After the gap comes a noun phrase ('the heavy traffic'), not a clause.",
+      "explanation": "'Despite' is followed by a noun or -ing: 'Despite the heavy traffic…'. 'Although' needs a clause (subject + verb), 'despite of' does not exist, and 'However' starts a new sentence.",
+      "ruTrap": "«Несмотря на» содержит предлог «на», поэтому так и хочется сказать despite of. Правильно: despite или in spite of.",
+      "audioText": "Despite the heavy traffic, we arrived on time."
+    },
+    {
+      "id": "lw-2",
+      "type": "transform",
+      "taskTitle": "although → despite",
+      "instruction": "Rewrite the sentence as requested.",
+      "sourceSentence": "Although it was raining, we went for a walk.",
+      "targetInstruction": "Rewrite starting with 'Despite'.",
+      "answers": [
+        "Despite the rain, we went for a walk.",
+        "Despite the fact that it was raining, we went for a walk.",
+        "Despite it raining, we went for a walk.",
+        "Despite the rainy weather, we went for a walk."
+      ],
+      "hint": "After 'despite', use a noun (the rain) or -ing, or 'the fact that' + clause.",
+      "explanation": "'Although' + clause becomes 'Despite' + noun: 'Although it was raining' → 'Despite the rain'. You can also say 'Despite the fact that it was raining'.",
+      "audioText": "Despite the rain, we went for a walk."
+    },
+    {
+      "id": "lw-3",
+      "type": "match-pairs",
+      "taskTitle": "Linkers and Their Meanings",
+      "instruction": "Match each English linker with its Russian equivalent.",
+      "prompt": "Match the linker with its meaning.",
+      "pairs": [
+        {
+          "left": "although",
+          "right": "хотя"
+        },
+        {
+          "left": "despite",
+          "right": "несмотря на"
+        },
+        {
+          "left": "however",
+          "right": "однако"
+        },
+        {
+          "left": "because of",
+          "right": "из-за"
+        },
+        {
+          "left": "therefore",
+          "right": "следовательно"
+        },
+        {
+          "left": "whereas",
+          "right": "тогда как"
+        }
+      ],
+      "hint": "Think about contrast (хотя, однако, несмотря на), reason (из-за) and result (следовательно).",
+      "explanation": "although = хотя; despite = несмотря на; however = однако; because of = из-за; therefore = следовательно; whereas = тогда как.",
+      "audioText": "Although it was late, we kept talking."
+    },
+    {
+      "id": "lw-4",
+      "type": "fix-mistake",
+      "taskTitle": "No 'of' After despite",
+      "instruction": "Spot the grammar mistake and type the corrected word/phrase or full sentence.",
+      "sentence": "Despite of the cold weather, they went swimming.",
+      "mistakePart": "Despite of",
+      "correction": "Despite",
+      "answers": [
+        "Despite",
+        "In spite of",
+        "Despite the cold weather, they went swimming.",
+        "In spite of the cold weather, they went swimming."
+      ],
+      "hint": "'Despite' and 'in spite of' — which one has 'of'?",
+      "explanation": "'Despite' is never followed by 'of'. Use either 'Despite the cold weather' or 'In spite of the cold weather'.",
+      "ruTrap": "Калька с «несмотря НА» даёт despite of — такого сочетания нет. Либо despite, либо in spite of.",
+      "audioText": "Despite the cold weather, they went swimming."
+    },
+    {
+      "id": "lw-5",
+      "type": "categorize",
+      "taskTitle": "Clause or Noun?",
+      "instruction": "Put each linker into the correct group.",
+      "prompt": "What comes after each linker?",
+      "categories": [
+        "+ clause (subject + verb)",
+        "+ noun / -ing"
+      ],
+      "items": [
+        {
+          "text": "although",
+          "category": 0
+        },
+        {
+          "text": "despite",
+          "category": 1
+        },
+        {
+          "text": "because",
+          "category": 0
+        },
+        {
+          "text": "because of",
+          "category": 1
+        },
+        {
+          "text": "even though",
+          "category": 0
+        },
+        {
+          "text": "in spite of",
+          "category": 1
+        },
+        {
+          "text": "whereas",
+          "category": 0
+        },
+        {
+          "text": "due to",
+          "category": 1
+        }
+      ],
+      "hint": "Can you put 'it was raining' after it, or only 'the rain'?",
+      "explanation": "Followed by a clause: although, because, even though, whereas. Followed by a noun or -ing: despite, because of, in spite of, due to.",
+      "audioText": "Although it was raining, we went out despite the cold."
+    },
+    {
+      "id": "lw-6",
+      "type": "fill-blank",
+      "taskTitle": "Because of the Fog",
+      "instruction": "Fill in the blank with a reason linker (one or two words).",
+      "prompt": "The flight was delayed ___ the fog.",
+      "answers": [
+        "because of",
+        "due to",
+        "owing to",
+        "on account of"
+      ],
+      "hint": "After the gap comes a noun ('the fog'), not a clause.",
+      "explanation": "Before a noun, use 'because of' or 'due to'. 'Because' alone needs a clause: 'because it was foggy'.",
+      "ruTrap": "«Из-за тумана» — это because of the fog. Просто because ставится только перед придаточным: because it was foggy.",
+      "audioText": "The flight was delayed because of the fog."
+    },
+    {
+      "id": "lw-7",
+      "type": "translate",
+      "taskTitle": "Although It Was Late",
+      "instruction": "Translate the sentence into English.",
+      "sourceRu": "Хотя было поздно, мы продолжали разговаривать.",
+      "answers": [
+        "Although it was late, we kept talking.",
+        "Although it was late, we continued talking.",
+        "Although it was late, we continued to talk.",
+        "Although it was late, we kept on talking.",
+        "Although it was late, we went on talking.",
+        "Even though it was late, we kept talking.",
+        "Even though it was late, we continued talking.",
+        "Even though it was late, we continued to talk.",
+        "Even though it was late, we kept on talking.",
+        "Even though it was late, we went on talking.",
+        "Though it was late, we kept talking.",
+        "Though it was late, we continued talking.",
+        "Though it was late, we continued to talk.",
+        "Though it was late, we kept on talking.",
+        "Though it was late, we went on talking."
+      ],
+      "hint": "In English you can't use 'although' and 'but' together.",
+      "explanation": "'Хотя…' = 'Although / Even though / Though' + clause. Don't add 'but' to the main clause. 'Продолжали разговаривать' = 'kept talking' / 'continued talking' / 'continued to talk'.",
+      "ruTrap": "По-русски можно сказать «Хотя было поздно, но мы…», а в английском although и but в одном предложении не сочетаются.",
+      "audioText": "Although it was late, we kept talking."
+    },
+    {
+      "id": "lw-8",
+      "type": "speak",
+      "taskTitle": "Polite Refusal with However",
+      "instruction": "Say the sentences aloud (or type them if your microphone is unavailable).",
+      "prompt": "Say: I'd love to come. However, I have to work that evening.",
+      "answers": [
+        "I'd love to come. However, I have to work that evening.",
+        "I would love to come. However, I have to work that evening."
+      ],
+      "hint": "'However' starts a new sentence and is followed by a comma.",
+      "explanation": "'However' links two separate sentences that contrast. It's more formal than 'but' and usually comes at the start of the second sentence, followed by a comma.",
+      "audioText": "I'd love to come. However, I have to work that evening."
+    },
+    {
+      "id": "lw-9",
+      "type": "context-cloze",
+      "taskTitle": "An Email to a Friend",
+      "instruction": "Complete the email with the correct linking words.",
+      "text": "{{0}} (Although / Despite) the course was hard, I really enjoyed it. I passed {{1}} (although / despite) having a full-time job. {{2}} (However / Although), I'm very tired now. I didn't sleep much {{3}} (because / because of) the exam, {{4}} (so / therefore) I'm taking a week off.",
+      "blanks": [
+        {
+          "answers": [
+            "Although",
+            "although"
+          ]
+        },
+        {
+          "answers": [
+            "despite"
+          ]
+        },
+        {
+          "answers": [
+            "However",
+            "however"
+          ]
+        },
+        {
+          "answers": [
+            "because of"
+          ]
+        },
+        {
+          "answers": [
+            "so"
+          ]
+        }
+      ],
+      "hint": "Check what follows each gap: clause, noun, or a new sentence?",
+      "explanation": "'Although' + clause (the course was hard). 'Despite' + -ing (having a full-time job). 'However,' starts a new sentence. 'Because of' + noun (the exam). 'So' joins a result clause.",
+      "audioText": "Although the course was hard, I really enjoyed it. I passed despite having a full-time job. However, I'm very tired now. I didn't sleep much because of the exam, so I'm taking a week off."
+    },
+    {
+      "id": "lw-10",
+      "type": "multiple-choice",
+      "taskTitle": "Comparing Two Facts",
+      "instruction": "Choose the correct linking word.",
+      "prompt": "I like tea, ___ my husband prefers coffee.",
+      "options": [
+        "despite",
+        "whereas",
+        "because of",
+        "therefore"
+      ],
+      "correctIndex": 1,
+      "hint": "The sentence compares two people's preferences.",
+      "explanation": "'Whereas' compares two contrasting facts in one sentence: 'I like tea, whereas my husband prefers coffee.' 'Despite' and 'because of' need a noun, and 'therefore' shows a result.",
+      "audioText": "I like tea, whereas my husband prefers coffee."
+    },
+    {
+      "id": "lw-11",
+      "type": "word-builder",
+      "taskTitle": "In Spite of + -ing",
+      "instruction": "Arrange the tiles in the correct order to form a natural English sentence.",
+      "prompt": "Build a sentence about getting a job without much experience.",
+      "tiles": [
+        "of",
+        "She",
+        "little",
+        "the",
+        "spite",
+        "having",
+        "got",
+        "experience.",
+        "in",
+        "job"
+      ],
+      "answers": [
+        "She got the job in spite of having little experience."
+      ],
+      "hint": "'In spite of' is followed by an -ing form.",
+      "explanation": "'In spite of' (= despite) is followed by a noun or -ing: 'in spite of having little experience'.",
+      "audioText": "She got the job in spite of having little experience."
+    },
+    {
+      "id": "lw-12",
+      "type": "translate",
+      "taskTitle": "Rich but Unhappy",
+      "instruction": "Translate the sentence into English.",
+      "sourceRu": "Несмотря на то что он богат, он несчастлив.",
+      "answers": [
+        "Although he is rich, he is unhappy.",
+        "Although he is rich, he is not happy.",
+        "Although he is rich, he's unhappy.",
+        "Although he is rich, he's not happy.",
+        "Although he's rich, he is unhappy.",
+        "Although he's rich, he is not happy.",
+        "Although he's rich, he's unhappy.",
+        "Although he's rich, he's not happy.",
+        "Even though he is rich, he is unhappy.",
+        "Even though he is rich, he is not happy.",
+        "Even though he is rich, he's unhappy.",
+        "Even though he is rich, he's not happy.",
+        "Even though he's rich, he is unhappy.",
+        "Even though he's rich, he is not happy.",
+        "Even though he's rich, he's unhappy.",
+        "Even though he's rich, he's not happy.",
+        "Though he is rich, he is unhappy.",
+        "Though he is rich, he is not happy.",
+        "Though he is rich, he's unhappy.",
+        "Though he is rich, he's not happy.",
+        "Though he's rich, he is unhappy.",
+        "Though he's rich, he is not happy.",
+        "Though he's rich, he's unhappy.",
+        "Though he's rich, he's not happy.",
+        "Despite the fact that he is rich, he is unhappy.",
+        "Despite the fact that he is rich, he is not happy.",
+        "Despite the fact that he is rich, he's unhappy.",
+        "Despite the fact that he is rich, he's not happy.",
+        "Despite the fact that he's rich, he is unhappy.",
+        "Despite the fact that he's rich, he is not happy.",
+        "Despite the fact that he's rich, he's unhappy.",
+        "Despite the fact that he's rich, he's not happy.",
+        "In spite of the fact that he is rich, he is unhappy.",
+        "In spite of the fact that he is rich, he is not happy.",
+        "In spite of the fact that he is rich, he's unhappy.",
+        "In spite of the fact that he is rich, he's not happy.",
+        "In spite of the fact that he's rich, he is unhappy.",
+        "In spite of the fact that he's rich, he is not happy.",
+        "In spite of the fact that he's rich, he's unhappy.",
+        "In spite of the fact that he's rich, he's not happy.",
+        "Despite being rich, he is unhappy.",
+        "Despite being rich, he is not happy.",
+        "Despite being rich, he's unhappy.",
+        "Despite being rich, he's not happy.",
+        "In spite of being rich, he is unhappy.",
+        "In spite of being rich, he is not happy.",
+        "In spite of being rich, he's unhappy.",
+        "In spite of being rich, he's not happy.",
+        "He is unhappy although he is rich.",
+        "He is unhappy although he's rich.",
+        "He is unhappy even though he is rich.",
+        "He is unhappy even though he's rich.",
+        "He is unhappy though he is rich.",
+        "He is unhappy though he's rich.",
+        "He is unhappy despite the fact that he is rich.",
+        "He is unhappy despite the fact that he's rich.",
+        "He is not happy although he is rich.",
+        "He is not happy although he's rich.",
+        "He is not happy even though he is rich.",
+        "He is not happy even though he's rich.",
+        "He is not happy though he is rich.",
+        "He is not happy though he's rich.",
+        "He is not happy despite the fact that he is rich.",
+        "He is not happy despite the fact that he's rich.",
+        "He's unhappy although he is rich.",
+        "He's unhappy although he's rich.",
+        "He's unhappy even though he is rich.",
+        "He's unhappy even though he's rich.",
+        "He's unhappy though he is rich.",
+        "He's unhappy though he's rich.",
+        "He's unhappy despite the fact that he is rich.",
+        "He's unhappy despite the fact that he's rich.",
+        "He's not happy although he is rich.",
+        "He's not happy although he's rich.",
+        "He's not happy even though he is rich.",
+        "He's not happy even though he's rich.",
+        "He's not happy though he is rich.",
+        "He's not happy though he's rich.",
+        "He's not happy despite the fact that he is rich.",
+        "He's not happy despite the fact that he's rich.",
+        "He is unhappy despite being rich.",
+        "He is unhappy in spite of being rich.",
+        "He is not happy despite being rich.",
+        "He is not happy in spite of being rich.",
+        "He's unhappy despite being rich.",
+        "He's unhappy in spite of being rich.",
+        "He's not happy despite being rich.",
+        "He's not happy in spite of being rich."
+      ],
+      "hint": "«Несмотря на то что» + clause → 'although', 'even though' or 'despite the fact that'.",
+      "explanation": "A clause after «несмотря на то что» needs 'although / even though' or 'despite the fact that'. 'Despite he is rich' is wrong — 'despite' takes a noun or -ing ('Despite being rich…').",
+      "ruTrap": "«Несмотря на то что он богат» — это although he is rich или despite the fact that he is rich. Нельзя despite he is rich: после despite не ставится придаточное.",
+      "audioText": "Although he is rich, he is unhappy."
+    }
+  ]
+}

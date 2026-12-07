@@ -8,14 +8,15 @@
       "prompt": "Please submit your expense receipts ___ Friday afternoon so accounting can process them.",
       "options": [
         "until",
-        "by",
+        "for",
         "during",
-        "for"
+        "by"
       ],
-      "correctIndex": 1,
+      "correctIndex": 3,
       "hint": "Does submitting receipts happen continuously up to Friday, or is Friday afternoon a deadline ('not later than')?",
       "explanation": "Use 'by' for a deadline meaning 'at or before / not later than'. Submitting receipts is a single completion event that must happen on or before Friday afternoon, not a continuous activity ('until').",
-      "audioText": "Please submit your expense receipts by Friday afternoon so accounting can process them."
+      "audioText": "Please submit your expense receipts by Friday afternoon so accounting can process them.",
+      "ruTrap": "Русское «до пятницы» может значить и «не позже» (by), и «вплоть до» (until). Сдать к сроку → by Friday."
     },
     {
       "id": "pt-2",
@@ -46,7 +47,8 @@
       ],
       "hint": "Does the library remain open continuously up to 11 p.m., or does it open once before 11 p.m.?",
       "explanation": "Use 'until' (or informal 'till') to show that a state or activity continues up to a specific point in time and then stops. Staying open is continuous up to 11 p.m.",
-      "audioText": "The campus library stays open until 11 p.m. during exam week."
+      "audioText": "The campus library stays open until 11 p.m. during exam week.",
+      "ruTrap": "«Библиотека открыта до 11» — состояние длится вплоть до момента, поэтому until 11 p.m., а не by."
     },
     {
       "id": "pt-4",
@@ -72,7 +74,8 @@
       ],
       "hint": "'Six years' answers the question 'How long?'",
       "explanation": "Use 'for' with a measured length of time ('for six years', 'for ten minutes'). Never use 'during' before a counted duration.",
-      "audioText": "My aunt worked as a marine biologist in Norway for six years."
+      "audioText": "My aunt worked as a marine biologist in Norway for six years.",
+      "ruTrap": "«Проработала шесть лет» — по-русски без предлога, а в английском длительность вводится for: for six years (не during)."
     },
     {
       "id": "pt-6",
@@ -119,7 +122,8 @@
       ],
       "hint": "Use 'on' before a specific day + part of day ('on Saturday morning') and 'at' before the clock time.",
       "explanation": "Specific days and day parts take 'on' ('on Saturday morning'), while exact clock times take 'at' ('at eight').",
-      "audioText": "The ferry departs on Saturday morning at eight."
+      "audioText": "The ferry departs on Saturday morning at eight.",
+      "ruTrap": "Русское «в» и для дня, и для времени, а в английском on Saturday morning, но at eight."
     },
     {
       "id": "pt-8",
@@ -136,7 +140,8 @@
       ],
       "hint": "Sending slides is a single action that must happen at or before 5 p.m.",
       "explanation": "Use 'by 5 p.m.' (= not later than 5 p.m.) for a deadline. 'Until 5 p.m.' would wrongly imply continuously sending slides up to 5 p.m.",
-      "audioText": "Could you send me the revised slides by 5 p.m.?"
+      "audioText": "Could you send me the revised slides by 5 p.m.?",
+      "ruTrap": "«Пришлите слайды до пяти» — это срок, а не продолжительность, поэтому by 5 p.m., а не until."
     },
     {
       "id": "pt-9",
@@ -153,7 +158,8 @@
       ],
       "hint": "'Two weeks' is a measured length of time, not a named event.",
       "explanation": "Use 'for' before a duration of time ('for two weeks'). Use 'during' only before a named period or event (e.g., 'during the summer').",
-      "audioText": "We stayed at my grandparents' cottage for two weeks last August."
+      "audioText": "We stayed at my grandparents' cottage for two weeks last August.",
+      "ruTrap": "«На две недели» / «в течение двух недель» — с количеством времени for, а не during: for two weeks."
     },
     {
       "id": "pt-10",
@@ -226,14 +232,15 @@
       "prompt": "The paramedic ___ arrived first on the scene remained remarkably calm.",
       "options": [
         "which",
-        "who",
         "whose",
+        "who",
         "where"
       ],
-      "correctIndex": 1,
+      "correctIndex": 2,
       "hint": "'The paramedic' is a person acting as the subject of 'arrived'.",
       "explanation": "Use 'who' (or 'that' in defining clauses) to refer to people. Never use 'which' for people; 'whose' shows possession, and 'where' refers to places.",
-      "audioText": "The paramedic who arrived first on the scene remained remarkably calm."
+      "audioText": "The paramedic who arrived first on the scene remained remarkably calm.",
+      "ruTrap": "Русское «который» подходит и для людей, и для вещей, а в английском для людей who: the paramedic who…"
     },
     {
       "id": "rc-2",
@@ -263,7 +270,8 @@
       ],
       "hint": "Which relative pronoun replaces 'his/her' before the noun 'drawings'?",
       "explanation": "Use 'whose' to show possession ('the illustrator's drawings'). Never confuse possessive 'whose' with 'who's' (= who is / who has).",
-      "audioText": "I work with an illustrator whose drawings appear in international magazines."
+      "audioText": "I work with an illustrator whose drawings appear in international magazines.",
+      "ruTrap": "«Иллюстратор, чьи рисунки…» — «чей/чьи» переводится whose: an illustrator whose drawings…"
     },
     {
       "id": "rc-4",
@@ -356,7 +364,8 @@
       ],
       "hint": "Is 'the technician' a person or an object?",
       "explanation": "'Which' is used only for things and animals, never for people. Use 'who' (or 'that' in defining clauses) for people.",
-      "audioText": "The technician who repaired our heating system was very thorough."
+      "audioText": "The technician who repaired our heating system was very thorough.",
+      "ruTrap": "«Техник, который починил отопление» — «который» о человеке переводится who, а не which."
     },
     {
       "id": "rc-9",
@@ -372,7 +381,8 @@
       ],
       "hint": "Check the commas: this is a non-defining relative clause giving extra info about Vienna.",
       "explanation": "In non-defining relative clauses (between commas), you must use 'which' for places/things (when acting as the subject) and NEVER 'that'.",
-      "audioText": "Vienna, which is famous for its classical music, is a wonderful city to explore."
+      "audioText": "Vienna, which is famous for its classical music, is a wonderful city to explore.",
+      "ruTrap": "В русском запятая перед «который» ставится всегда, а в английском после запятой (non-defining) нельзя использовать that — только which/who."
     },
     {
       "id": "rc-10",
@@ -400,7 +410,8 @@
       ],
       "hint": "Because 'I' is the subject of 'listened to', 'that' is the object pronoun and can simply be dropped.",
       "explanation": "In defining relative clauses, when the relative pronoun is followed by another subject ('I'), it is the object of the clause and is commonly omitted in natural English.",
-      "audioText": "The podcast I listened to on the train was really inspiring."
+      "audioText": "The podcast I listened to on the train was really inspiring.",
+      "ruTrap": "В русском «который» опустить нельзя, а в английском объектное местоимение часто опускают: The podcast I listened to…"
     },
     {
       "id": "rc-12",
@@ -443,15 +454,16 @@
       "instruction": "Choose the correct comparative phrase to complete the sentence.",
       "prompt": "Taking the high-speed train is much ___ flying when you include airport security.",
       "options": [
-        "convenienter than",
         "more convenient than",
+        "convenienter than",
         "most convenient than",
         "more convenient then"
       ],
-      "correctIndex": 1,
+      "correctIndex": 0,
       "hint": "'Convenient' has three syllables, and check the spelling of the comparison word 'than'.",
       "explanation": "Multi-syllable adjectives take 'more + adjective + than' ('more convenient than'). Never add '-er' to a three-syllable word, and always spell the connector 'than' (not 'then').",
-      "audioText": "Taking the high-speed train is much more convenient than flying when you include airport security."
+      "audioText": "Taking the high-speed train is much more convenient than flying when you include airport security.",
+      "ruTrap": "«Удобнее, чем…» — «чем» переводится than (не then и не that): more convenient than."
     },
     {
       "id": "cs-2",
@@ -461,11 +473,11 @@
       "prompt": "Traffic on the ring road was even ___ yesterday because of the heavy fog.",
       "options": [
         "badder than",
-        "more bad than",
         "worse than",
+        "more bad than",
         "worst than"
       ],
-      "correctIndex": 2,
+      "correctIndex": 1,
       "hint": "'Bad' is irregular — it does not take '-er' or 'more'.",
       "explanation": "The irregular forms of 'bad' are 'worse' (comparative) and 'the worst' (superlative). Since we are comparing today's traffic with yesterday's, use 'worse than'.",
       "audioText": "Traffic on the ring road was even worse than yesterday because of the heavy fog."
@@ -572,7 +584,8 @@
       ],
       "hint": "Can you combine 'more' and '-er' on the same word?",
       "explanation": "Never double-mark a comparative by combining 'more' with '-er'. Use 'faster' alone, or add a modifier like 'much faster' for emphasis.",
-      "audioText": "The upgraded laptop boots up faster than my old desktop."
+      "audioText": "The upgraded laptop boots up faster than my old desktop.",
+      "ruTrap": "По-русски «быстрее» — одно слово, и иногда добавляют «более»; в английском двойное сравнение недопустимо: faster, а не more faster."
     },
     {
       "id": "cs-9",
@@ -592,7 +605,8 @@
       ],
       "hint": "'Very' works with base adjectives ('very tall'), NOT comparatives. What modifier intensifies comparatives?",
       "explanation": "Never put 'very' directly before a comparative. Use 'much', 'far', or 'a lot' instead ('much taller than', 'far taller than').",
-      "audioText": "The new apartment tower is much taller than every building around it."
+      "audioText": "The new apartment tower is much taller than every building around it.",
+      "ruTrap": "«Намного выше» — very со сравнительной степенью не сочетается: much taller, а не very taller."
     },
     {
       "id": "cs-10",
@@ -607,7 +621,8 @@
       ],
       "hint": "Use the base adjective 'crowded' between 'not as' and 'as'.",
       "explanation": "When expressing the reverse comparison with 'not as ... as', always use the base form of the adjective ('not as crowded as'), never the comparative.",
-      "audioText": "The morning session was not as crowded as the afternoon workshop."
+      "audioText": "The morning session was not as crowded as the afternoon workshop.",
+      "ruTrap": "«Не такой многолюдный, как…» → not as crowded as (а не not so crowded like)."
     },
     {
       "id": "cs-11",
@@ -621,7 +636,8 @@
       ],
       "hint": "Use 'the + adjective-est' + 'mountain in Japan'.",
       "explanation": "Use 'the highest' for the top extreme in a group, and use 'in' before a singular place ('in Japan').",
-      "audioText": "Mount Fuji is the highest mountain in Japan."
+      "audioText": "Mount Fuji is the highest mountain in Japan.",
+      "ruTrap": "«Самая высокая гора в Японии» — с местом используется in, а не of: the highest mountain in Japan."
     },
     {
       "id": "cs-12",
@@ -665,14 +681,15 @@
       "prompt": "We didn't hire a catering company; we cooked the entire dinner ___.",
       "options": [
         "ourself",
-        "ourselves",
         "us",
+        "ourselves",
         "by us"
       ],
-      "correctIndex": 1,
+      "correctIndex": 2,
       "hint": "The subject is plural ('we') — remember that plural reflexive pronouns always end in '-selves'.",
       "explanation": "Use 'ourselves' for emphasis with 'we' to stress that we personally cooked the meal. 'Ourself' is not a standard English form.",
-      "audioText": "We didn't hire a catering company; we cooked the entire dinner ourselves."
+      "audioText": "We didn't hire a catering company; we cooked the entire dinner ourselves.",
+      "ruTrap": "«Мы сами всё приготовили» — «сами» в значении «без помощи» переводится возвратным местоимением в конце: cooked … ourselves."
     },
     {
       "id": "rp-2",
@@ -681,12 +698,12 @@
       "instruction": "Choose the correct pronoun to emphasize who welcomed the students.",
       "prompt": "The museum director ___ welcomed our student group at the entrance.",
       "options": [
-        "hisself",
-        "him",
         "himself",
+        "him",
+        "hisself",
         "themselves"
       ],
-      "correctIndex": 2,
+      "correctIndex": 0,
       "hint": "Which standard singular reflexive form matches a male subject ('he')?",
       "explanation": "Placing 'himself' directly after 'the museum director' emphasizes that the director personally came out to greet the group. 'Hisself' is never correct in standard English.",
       "audioText": "The museum director himself welcomed our student group at the entrance."
@@ -728,7 +745,8 @@
       ],
       "hint": "'By' + reflexive pronoun matching 'Elena' means 'alone'.",
       "explanation": "'By herself' means 'alone / without anyone else'. Always match the reflexive pronoun to the subject ('Elena' -> 'herself').",
-      "audioText": "Since her roommates moved out, Elena has been living by herself in a bright loft."
+      "audioText": "Since her roommates moved out, Elena has been living by herself in a bright loft.",
+      "ruTrap": "«Живёт одна» — естественный английский вариант by herself (или alone), а не «lives one»."
     },
     {
       "id": "rp-6",
@@ -791,7 +809,8 @@
       ],
       "hint": "'We' is plural — check the ending of the reflexive pronoun.",
       "explanation": "Plural reflexive pronouns ALWAYS end in '-selves' ('ourselves', 'yourselves', 'themselves'). 'Ourself' is incorrect.",
-      "audioText": "We packed all the moving boxes ourselves before the truck arrived."
+      "audioText": "We packed all the moving boxes ourselves before the truck arrived.",
+      "ruTrap": "Русское «себя/сами» одно для всех лиц, а в английском форма меняется: myself, ourselves, themselves. Для we — ourselves, не ourself."
     },
     {
       "id": "rp-9",
@@ -807,7 +826,8 @@
       ],
       "hint": "Like 'himself', the 'they' reflexive form uses the object pronoun ('them'), NOT the possessive ('their').",
       "explanation": "Always use 'themselves' (and 'himself'), never 'theirselves' or 'hisself'. 'By themselves' means independently, without outside help.",
-      "audioText": "The volunteers built the community garden entirely by themselves."
+      "audioText": "The volunteers built the community garden entirely by themselves.",
+      "ruTrap": "«Сами» для they — themselves; форма theirselves встречается в речи, но считается ошибкой."
     },
     {
       "id": "rp-10",
@@ -887,7 +907,8 @@
       "correctIndex": 2,
       "hint": "'Without' is a preposition — what verb form MUST follow every preposition in English?",
       "explanation": "After ANY preposition ('without', 'before', 'after', 'by', 'instead of'), a verb must take the gerund ('-ing') form: 'without looking'.",
-      "audioText": "He drove all the way across the city without looking at the GPS once."
+      "audioText": "He drove all the way across the city without looking at the GPS once.",
+      "ruTrap": "Русское деепричастие «не глядя» переводится without + -ing: without looking (не without look / without to look)."
     },
     {
       "id": "gi-2",
@@ -897,14 +918,15 @@
       "prompt": "After driving for four hours, we stopped ___ some coffee and stretch our legs.",
       "options": [
         "buying",
-        "to buy",
         "buy",
+        "to buy",
         "bought"
       ],
-      "correctIndex": 1,
+      "correctIndex": 2,
       "hint": "Did they quit buying coffee forever, or did they pause driving IN ORDER TO buy coffee?",
       "explanation": "Use 'stop + to V1' when you pause one activity (driving) in order to do another ('to buy some coffee'). 'Stop buying' would mean quitting the habit of buying coffee.",
-      "audioText": "After driving for four hours, we stopped to buy some coffee and stretch our legs."
+      "audioText": "After driving for four hours, we stopped to buy some coffee and stretch our legs.",
+      "ruTrap": "«Остановились, чтобы купить кофе» → stopped to buy; «перестали покупать» → stopped buying. Русский разводит это разными глаголами, английский — формой."
     },
     {
       "id": "gi-3",
@@ -930,7 +952,8 @@
       ],
       "hint": "In 'look forward to', is 'to' an infinitive marker or a preposition?",
       "explanation": "In 'look forward to', the word 'to' is a preposition (you can say 'look forward to the trip'), so any verb after it MUST be a gerund: 'looking forward to meeting'.",
-      "audioText": "We are really looking forward to meeting the design team in Zurich next month."
+      "audioText": "We are really looking forward to meeting the design team in Zurich next month.",
+      "ruTrap": "«С нетерпением жду встречи» — to в look forward to является предлогом, поэтому дальше -ing: looking forward to meeting."
     },
     {
       "id": "gi-5",
@@ -968,7 +991,8 @@
       ],
       "hint": "Start with 'You can improve your pronunciation' and explain the method with 'by listening...'.",
       "explanation": "'By + V-ing' ('by listening') explains the method or way of achieving a result, following the Preposition + Gerund rule.",
-      "audioText": "You can improve your pronunciation by listening to native podcasts."
+      "audioText": "You can improve your pronunciation by listening to native podcasts.",
+      "ruTrap": "Деепричастие «слушая подкасты» в значении способа переводится by + -ing: by listening to podcasts."
     },
     {
       "id": "gi-7",
@@ -1025,7 +1049,8 @@
       ],
       "hint": "Does 'enjoy' take a gerund (-ing) or a to-infinitive?",
       "explanation": "'Enjoy' is strictly a gerund verb — it must always be followed by 'V-ing' ('enjoys baking'), never 'to + V1'.",
-      "audioText": "My brother really enjoys baking sourdough bread on Sunday mornings."
+      "audioText": "My brother really enjoys baking sourdough bread on Sunday mornings.",
+      "ruTrap": "«Любит печь» — по-русски инфинитив, но после enjoy в английском только -ing: enjoys baking."
     },
     {
       "id": "gi-10",
@@ -1053,7 +1078,8 @@
       ],
       "hint": "'Suggest' takes a gerund directly ('suggested + V-ing'), never 'suggested us to...'.",
       "explanation": "'Suggest' is followed directly by a gerund ('suggested taking') or a 'that'-clause — never 'object + to-infinitive'.",
-      "audioText": "Nora suggested taking the coastal road instead of the highway."
+      "audioText": "Nora suggested taking the coastal road instead of the highway.",
+      "ruTrap": "«Предложила поехать» — по-русски инфинитив, но suggest требует -ing (или that-клаузы): suggested taking."
     },
     {
       "id": "gi-12",
@@ -1097,14 +1123,15 @@
       "prompt": "Mr Sultonov ___ no idea about the schedule change.",
       "options": [
         "have",
-        "has",
+        "is have",
         "having",
-        "is have"
+        "has"
       ],
-      "correctIndex": 1,
+      "correctIndex": 3,
       "hint": "'Mr Sultonov' is a 3rd-person singular subject (he).",
       "explanation": "Use 'has' with 3rd-person singular subjects (he, she, it, or a single person's name): 'Mr Sultonov has no idea about it.'",
-      "audioText": "Mr Sultonov has no idea about the schedule change."
+      "audioText": "Mr Sultonov has no idea about the schedule change.",
+      "ruTrap": "«Он понятия не имеет» — в русском двойное отрицание нормально, а в английском одно: He has no idea (не doesn't have no idea)."
     },
     {
       "id": "hn-2",
@@ -1115,13 +1142,14 @@
       "options": [
         "doesn't have no clue",
         "has no any clue",
-        "has no clue",
-        "don't have any clue"
+        "don't have any clue",
+        "has no clue"
       ],
-      "correctIndex": 2,
+      "correctIndex": 3,
       "hint": "Use EITHER an affirmative verb + 'no' OR a negative verb + 'any' — never combine both negatives.",
       "explanation": "'Has no clue' uses one clear negative ('no') with the 3rd-person singular verb 'has'. Combining 'doesn't' and 'no' creates an incorrect double negative.",
-      "audioText": "The new intern has no clue about how the database works."
+      "audioText": "The new intern has no clue about how the database works.",
+      "ruTrap": "«У него нет никакого понятия» — русское «не … никакого» превращается в одно отрицание: has no clue."
     },
     {
       "id": "hn-3",
@@ -1147,7 +1175,8 @@
       ],
       "hint": "'Everyone' refers to all people, but grammatically it is singular!",
       "explanation": "Indefinite pronouns like 'everyone', 'someone', and 'nobody' always take singular verbs, so use 'has'.",
-      "audioText": "Everyone in the office has access to the shared calendar."
+      "audioText": "Everyone in the office has access to the shared calendar.",
+      "ruTrap": "«У всех есть доступ» — по-русски «все» множественное, но everyone грамматически единственное число: Everyone has access."
     },
     {
       "id": "hn-5",
@@ -1200,7 +1229,8 @@
       ],
       "hint": "Follow the pattern: Subject + has trouble + V-ing.",
       "explanation": "'Have/has trouble' is followed directly by a gerund (V-ing): 'She has trouble remembering...'.",
-      "audioText": "She has trouble remembering people's names."
+      "audioText": "She has trouble remembering people's names.",
+      "ruTrap": "«Ей трудно запоминать имена» — по-русски инфинитив, а в английском have trouble + -ing: has trouble remembering."
     },
     {
       "id": "hn-8",
@@ -1234,7 +1264,8 @@
       ],
       "hint": "Replace the double negative with either 'has no' or 'doesn't have any'.",
       "explanation": "Standard English uses only one negative per clause: 'He has no doubt' or 'He doesn't have any doubt'.",
-      "audioText": "He has no doubt that the project will succeed."
+      "audioText": "He has no doubt that the project will succeed.",
+      "ruTrap": "«Он нисколько не сомневается» — снова двойное отрицание в русском; в английском достаточно no: He has no doubt."
     },
     {
       "id": "hn-10",
@@ -1306,14 +1337,15 @@
       "prompt": "Do you know ___ else we could ask to help with the event?",
       "options": [
         "what",
-        "who",
         "which",
+        "who",
         "where"
       ],
-      "correctIndex": 1,
+      "correctIndex": 2,
       "hint": "You are asking about another PERSON to ask for help.",
       "explanation": "Use 'who else' when referring to an additional person, and 'what else' for things or ideas.",
-      "audioText": "Do you know who else we could ask to help with the event?"
+      "audioText": "Do you know who else we could ask to help with the event?",
+      "ruTrap": "«Кто ещё» — «ещё» здесь переводится else, а не more, still или yet: who else."
     },
     {
       "id": "eq-2",
@@ -1323,14 +1355,15 @@
       "prompt": "Could you tell me ___ before we submit the order?",
       "options": [
         "what else do we need",
-        "what else we need",
         "which else we need",
+        "what else we need",
         "else what we need"
       ],
-      "correctIndex": 1,
+      "correctIndex": 2,
       "hint": "After 'Could you tell me', keep normal statement order (subject + verb) without 'do'.",
       "explanation": "Embedded questions after 'Could you tell me' do NOT invert or use auxiliary 'do': 'what else we need'.",
-      "audioText": "Could you tell me what else we need before we submit the order?"
+      "audioText": "Could you tell me what else we need before we submit the order?",
+      "ruTrap": "«Скажите, что ещё нам нужно» — в русском порядок как в прямом вопросе, а в косвенном вопросе английского прямой порядок без do: what else we need."
     },
     {
       "id": "eq-3",
@@ -1370,7 +1403,8 @@
       ],
       "hint": "Attach the possessive 's to 'else', not to 'someone'.",
       "explanation": "The possessive apostrophe-s always goes on 'else': 'someone else's chair' (never 'someone's else').",
-      "audioText": "Please don't leave your coat on someone else's chair."
+      "audioText": "Please don't leave your coat on someone else's chair.",
+      "ruTrap": "«Чужой стул» — в английском «чужой» = someone else's, и 's ставится после else."
     },
     {
       "id": "eq-6",
@@ -1408,7 +1442,8 @@
       ],
       "hint": "'else' always goes immediately after 'nothing'.",
       "explanation": "'else' follows indefinite pronouns like 'nothing': 'There is nothing else to add...'.",
-      "audioText": "There is nothing else to add to the report."
+      "audioText": "There is nothing else to add to the report.",
+      "ruTrap": "«Больше нечего добавить» — в русском отрицание дважды, а в английском одно: There is nothing else to add."
     },
     {
       "id": "eq-8",
@@ -1424,7 +1459,8 @@
       ],
       "hint": "After 'Do you know', use statement order instead of question inversion.",
       "explanation": "Indirect questions keep subject + verb order: 'Do you know who else we could invite...' (not 'could we').",
-      "audioText": "Do you know who else we could invite to the workshop?"
+      "audioText": "Do you know who else we could invite to the workshop?",
+      "ruTrap": "«Ты не знаешь, кого ещё можно пригласить?» — в косвенном вопросе нет инверсии: who else we could invite, а не who else could we invite."
     },
     {
       "id": "eq-9",
@@ -1441,7 +1477,8 @@
       ],
       "hint": "Where does the possessive 's go in 'somebody else'?",
       "explanation": "With 'else', the possessive ending always attaches to 'else' ('somebody else's'), never to 'somebody'.",
-      "audioText": "I grabbed somebody else's charger by accident."
+      "audioText": "I grabbed somebody else's charger by accident.",
+      "ruTrap": "«Чужая зарядка» — 's присоединяется к else: somebody else's charger, а не somebody's else charger."
     },
     {
       "id": "eq-10",

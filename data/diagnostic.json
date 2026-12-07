@@ -1,0 +1,498 @@
+{
+  "version": 1,
+  "questions": [
+    {
+      "id": "dg-1",
+      "type": "multiple-choice",
+      "lessonId": "01-present-simple",
+      "level": "A2",
+      "taskTitle": "Present Simple: he/she/it",
+      "instruction": "Choose the correct option to complete the sentence.",
+      "prompt": "My sister ___ in a bank.",
+      "options": [
+        "works",
+        "work",
+        "is work",
+        "working"
+      ],
+      "correctIndex": 0,
+      "hint": "Who is the subject? 'My sister' = she.",
+      "explanation": "For he/she/it the Present Simple verb takes -s: 'My sister works'. 'Is work' mixes 'be' with a base verb, and 'working' needs an auxiliary.",
+      "audioText": "My sister works in a bank."
+    },
+    {
+      "id": "dg-2",
+      "type": "timeline-pick",
+      "lessonId": "02-present-continuous",
+      "level": "A2",
+      "taskTitle": "Happening Right Now",
+      "instruction": "Choose the option whose timeline matches the meaning of the sentence.",
+      "prompt": "Please be quiet — the baby ___.",
+      "options": [
+        {
+          "label": "is sleeping",
+          "timeline": "present-now"
+        },
+        {
+          "label": "sleeps",
+          "timeline": "present-habit"
+        },
+        {
+          "label": "slept",
+          "timeline": "past-point"
+        }
+      ],
+      "correctIndex": 0,
+      "hint": "The action is happening at this very moment.",
+      "explanation": "An action in progress right now takes the Present Continuous: 'is sleeping'. 'Sleeps' describes a habit, 'slept' a finished past action.",
+      "audioText": "Please be quiet — the baby is sleeping."
+    },
+    {
+      "id": "dg-3",
+      "type": "fill-blank",
+      "lessonId": "05-past-simple",
+      "level": "A2",
+      "taskTitle": "Past Simple Negative",
+      "instruction": "Type the missing words to complete the sentence.",
+      "prompt": "We ___ (not / watch) TV last night.",
+      "answers": [
+        "didn't watch",
+        "did not watch"
+      ],
+      "hint": "Past negative = did not + base verb.",
+      "explanation": "'Last night' is finished past time, so we use the Past Simple. The negative is 'didn't' + base verb: 'didn't watch' (not 'didn't watched').",
+      "audioText": "We didn't watch TV last night."
+    },
+    {
+      "id": "dg-4",
+      "type": "multiple-choice",
+      "lessonId": "09-future-simple",
+      "level": "A2",
+      "taskTitle": "Spontaneous Decision",
+      "instruction": "Choose the correct option to complete the sentence.",
+      "prompt": "It's cold in here. Wait, I ___ the window.",
+      "options": [
+        "am close",
+        "close",
+        "closed",
+        "will close"
+      ],
+      "correctIndex": 3,
+      "hint": "You decide to do it at the moment of speaking.",
+      "explanation": "A decision made at the moment of speaking uses 'will': 'I will (I'll) close the window'. The bare present 'I close' cannot express this offer.",
+      "audioText": "It's cold in here. Wait, I'll close the window."
+    },
+    {
+      "id": "dg-5",
+      "type": "multiple-choice",
+      "lessonId": "15-articles",
+      "level": "A2",
+      "taskTitle": "Article with a Job",
+      "instruction": "Choose the correct option to complete the sentence.",
+      "prompt": "My father is ___ engineer.",
+      "options": [
+        "an",
+        "a",
+        "the",
+        "— (no article)"
+      ],
+      "correctIndex": 0,
+      "hint": "Jobs need an article; listen to the first sound of 'engineer'.",
+      "explanation": "Professions take the indefinite article, and 'engineer' starts with a vowel sound, so we use 'an': 'My father is an engineer.'",
+      "audioText": "My father is an engineer."
+    },
+    {
+      "id": "dg-6",
+      "type": "fill-blank",
+      "lessonId": "21-comparatives-superlatives",
+      "level": "A2",
+      "taskTitle": "Comparative Spelling",
+      "instruction": "Type the missing words to complete the sentence.",
+      "prompt": "This box is ___ (heavy) than that one.",
+      "answers": [
+        "heavier"
+      ],
+      "hint": "Consonant + y → change y to i and add -er.",
+      "explanation": "'Heavy' is a short adjective ending in consonant + y, so the comparative is 'heavier'. Do not add 'more'.",
+      "audioText": "This box is heavier than that one."
+    },
+    {
+      "id": "dg-7",
+      "type": "multiple-choice",
+      "lessonId": "31-countable-uncountable",
+      "level": "A2",
+      "taskTitle": "much vs many",
+      "instruction": "Choose the correct option to complete the sentence.",
+      "prompt": "How ___ water do you drink every day?",
+      "options": [
+        "many",
+        "much",
+        "few",
+        "a few"
+      ],
+      "correctIndex": 1,
+      "hint": "Can you count 'water'?",
+      "explanation": "'Water' is uncountable, so we ask 'How much…?'. 'Many', 'few' and 'a few' go with plural countable nouns.",
+      "audioText": "How much water do you drink every day?"
+    },
+    {
+      "id": "dg-8",
+      "type": "timeline-pick",
+      "lessonId": "03-present-perfect",
+      "level": "B1",
+      "taskTitle": "Since + Present Perfect",
+      "instruction": "Choose the option whose timeline matches the meaning of the sentence.",
+      "prompt": "I ___ in this city since 2015.",
+      "options": [
+        {
+          "label": "lived",
+          "timeline": "past-point"
+        },
+        {
+          "label": "live",
+          "timeline": "present-habit"
+        },
+        {
+          "label": "have lived",
+          "timeline": "present-span-from-past"
+        },
+        {
+          "label": "had lived",
+          "timeline": "past-before-past"
+        }
+      ],
+      "correctIndex": 2,
+      "hint": "'Since 2015' — from the past up to now.",
+      "explanation": "A situation that started in the past and continues now, with 'since', takes the Present Perfect: 'I have lived here since 2015'. Russian uses the present tense here, but English does not.",
+      "audioText": "I have lived in this city since 2015."
+    },
+    {
+      "id": "dg-9",
+      "type": "timeline-pick",
+      "lessonId": "06-past-continuous",
+      "level": "B1",
+      "taskTitle": "Interrupted Action",
+      "instruction": "Choose the option whose timeline matches the meaning of the sentence.",
+      "prompt": "I ___ a shower when the phone rang.",
+      "options": [
+        {
+          "label": "was taking",
+          "timeline": "past-span"
+        },
+        {
+          "label": "took",
+          "timeline": "past-point"
+        },
+        {
+          "label": "had taken",
+          "timeline": "past-before-past"
+        }
+      ],
+      "correctIndex": 0,
+      "hint": "The shower was in progress; the phone interrupted it.",
+      "explanation": "The longer background action in progress takes the Past Continuous ('was taking'); the short interrupting event takes the Past Simple ('rang').",
+      "audioText": "I was taking a shower when the phone rang."
+    },
+    {
+      "id": "dg-10",
+      "type": "timeline-pick",
+      "lessonId": "10-future-continuous",
+      "level": "B1",
+      "taskTitle": "In Progress at a Future Time",
+      "instruction": "Choose the option whose timeline matches the meaning of the sentence.",
+      "prompt": "Don't call me at 8 tonight — I ___ dinner with my parents.",
+      "options": [
+        {
+          "label": "will be having",
+          "timeline": "future-span"
+        },
+        {
+          "label": "will have",
+          "timeline": "future-point"
+        },
+        {
+          "label": "will have had",
+          "timeline": "future-before-point"
+        }
+      ],
+      "correctIndex": 0,
+      "hint": "At 8 p.m. the dinner will be in progress.",
+      "explanation": "An action that will be in progress at a specific future moment takes the Future Continuous: 'I will be having dinner'.",
+      "audioText": "Don't call me at 8 tonight — I will be having dinner with my parents."
+    },
+    {
+      "id": "dg-11",
+      "type": "multiple-choice",
+      "lessonId": "13-past-simple-vs-present-perfect",
+      "level": "B1",
+      "taskTitle": "Finished Time Marker",
+      "instruction": "Choose the correct option to complete the sentence.",
+      "prompt": "We ___ that film last weekend.",
+      "options": [
+        "saw",
+        "have seen",
+        "see",
+        "had seen"
+      ],
+      "correctIndex": 0,
+      "hint": "'Last weekend' is a finished time.",
+      "explanation": "With a finished past time expression like 'last weekend' we use the Past Simple ('saw'), never the Present Perfect.",
+      "audioText": "We saw that film last weekend."
+    },
+    {
+      "id": "dg-12",
+      "type": "multiple-choice",
+      "lessonId": "14-present-simple-vs-continuous",
+      "level": "B1",
+      "taskTitle": "Stative Verb",
+      "instruction": "Choose the correct option to complete the sentence.",
+      "prompt": "Sorry, I ___ what you mean.",
+      "options": [
+        "am not understanding",
+        "don't understand",
+        "not understand",
+        "doesn't understand"
+      ],
+      "correctIndex": 1,
+      "hint": "'Understand' describes a mental state, not an action.",
+      "explanation": "'Understand' is a stative verb, so it stays in the Present Simple even when we talk about right now: 'I don't understand'.",
+      "audioText": "Sorry, I don't understand what you mean."
+    },
+    {
+      "id": "dg-13",
+      "type": "multiple-choice",
+      "lessonId": "16-modal-verbs",
+      "level": "B1",
+      "taskTitle": "mustn't vs don't have to",
+      "instruction": "Choose the correct option to complete the sentence.",
+      "prompt": "You ___ pay for the museum today — entry is free.",
+      "options": [
+        "can't",
+        "mustn't",
+        "don't have to",
+        "shouldn't"
+      ],
+      "correctIndex": 2,
+      "hint": "Is paying forbidden, or just not necessary?",
+      "explanation": "'Don't have to' means it is not necessary. 'Mustn't' would mean paying is forbidden, which makes no sense here.",
+      "audioText": "You don't have to pay for the museum today — entry is free."
+    },
+    {
+      "id": "dg-14",
+      "type": "multiple-choice",
+      "lessonId": "23-gerunds-infinitives",
+      "level": "B1",
+      "taskTitle": "look forward to + -ing",
+      "instruction": "Choose the correct option to complete the sentence.",
+      "prompt": "She is looking forward to ___ you.",
+      "options": [
+        "to see",
+        "see",
+        "seeing",
+        "saw"
+      ],
+      "correctIndex": 2,
+      "hint": "In 'look forward to', 'to' is a preposition.",
+      "explanation": "'To' in 'look forward to' is a preposition, and prepositions are followed by the -ing form: 'looking forward to seeing you'.",
+      "audioText": "She is looking forward to seeing you."
+    },
+    {
+      "id": "dg-15",
+      "type": "multiple-choice",
+      "lessonId": "28-used-to-would",
+      "level": "B1",
+      "taskTitle": "Past Habit",
+      "instruction": "Choose the correct option to complete the sentence.",
+      "prompt": "When I was a child, I ___ play football every weekend.",
+      "options": [
+        "used to",
+        "use to",
+        "am used to",
+        "was used to"
+      ],
+      "correctIndex": 0,
+      "hint": "A past habit that no longer exists.",
+      "explanation": "'Used to + base verb' describes past habits. 'Be used to' means 'be accustomed to' and is followed by a noun or -ing form.",
+      "audioText": "When I was a child, I used to play football every weekend."
+    },
+    {
+      "id": "dg-16",
+      "type": "multiple-choice",
+      "lessonId": "33-make-do-say-tell",
+      "level": "B1",
+      "taskTitle": "say vs tell",
+      "instruction": "Choose the correct option to complete the sentence.",
+      "prompt": "Excuse me, could you ___ me the time, please?",
+      "options": [
+        "talk",
+        "say",
+        "speak",
+        "tell"
+      ],
+      "correctIndex": 3,
+      "hint": "Which verb takes a person directly after it?",
+      "explanation": "'Tell' is followed directly by the listener ('tell me'). 'Say' needs 'to' before a person, and 'tell the time' is a fixed phrase.",
+      "audioText": "Excuse me, could you tell me the time, please?"
+    },
+    {
+      "id": "dg-17",
+      "type": "timeline-pick",
+      "lessonId": "07-past-perfect",
+      "level": "B2",
+      "taskTitle": "Earlier Past Action",
+      "instruction": "Choose the option whose timeline matches the meaning of the sentence.",
+      "prompt": "When we arrived at the station, the train ___.",
+      "options": [
+        {
+          "label": "left",
+          "timeline": "past-point"
+        },
+        {
+          "label": "had already left",
+          "timeline": "past-before-past"
+        },
+        {
+          "label": "was leaving",
+          "timeline": "past-span"
+        }
+      ],
+      "correctIndex": 1,
+      "hint": "Which happened first — the arrival or the departure?",
+      "explanation": "The train left before we arrived, so the earlier action takes the Past Perfect: 'had already left'. 'Left' would mean it departed after we arrived.",
+      "audioText": "When we arrived at the station, the train had already left."
+    },
+    {
+      "id": "dg-18",
+      "type": "timeline-pick",
+      "lessonId": "11-future-perfect",
+      "level": "B2",
+      "taskTitle": "Before a Future Deadline",
+      "instruction": "Choose the option whose timeline matches the meaning of the sentence.",
+      "prompt": "By the end of next year, I ___ my degree.",
+      "options": [
+        {
+          "label": "will have finished",
+          "timeline": "future-before-point"
+        },
+        {
+          "label": "will be finishing",
+          "timeline": "future-span"
+        },
+        {
+          "label": "will finish",
+          "timeline": "future-point"
+        }
+      ],
+      "correctIndex": 0,
+      "hint": "'By' + a future time = completed before that point.",
+      "explanation": "An action completed before a future deadline ('by the end of next year') takes the Future Perfect: 'will have finished'.",
+      "audioText": "By the end of next year, I will have finished my degree."
+    },
+    {
+      "id": "dg-19",
+      "type": "multiple-choice",
+      "lessonId": "14-present-simple-vs-continuous",
+      "level": "B2",
+      "taskTitle": "Stative 'taste'",
+      "instruction": "Choose the correct option to complete the sentence.",
+      "prompt": "This soup ___ amazing — what did you put in it?",
+      "options": [
+        "taste",
+        "is tasting",
+        "tastes",
+        "has tasted"
+      ],
+      "correctIndex": 2,
+      "hint": "Here 'taste' describes a quality of the soup, not an action.",
+      "explanation": "When 'taste' means 'has a flavour', it is stative and takes the Present Simple: 'This soup tastes amazing'. 'Is tasting' is only for the action of trying food.",
+      "audioText": "This soup tastes amazing — what did you put in it?"
+    },
+    {
+      "id": "dg-20",
+      "type": "fill-blank",
+      "lessonId": "17-conditionals",
+      "level": "B2",
+      "taskTitle": "Third Conditional",
+      "instruction": "Type the missing words to complete the sentence.",
+      "prompt": "If I had known about the party, I ___ (come).",
+      "answers": [
+        "would have come"
+      ],
+      "hint": "Unreal past result: would + have + V3.",
+      "explanation": "The third conditional describes an imagined past: 'If + had + V3, would have + V3'. So: 'I would have come'.",
+      "audioText": "If I had known about the party, I would have come."
+    },
+    {
+      "id": "dg-21",
+      "type": "multiple-choice",
+      "lessonId": "25-else-and-indirect-questions",
+      "level": "B2",
+      "taskTitle": "Indirect Question Word Order",
+      "instruction": "Choose the correct option to complete the sentence.",
+      "prompt": "Could you tell me where ___?",
+      "options": [
+        "the station is",
+        "is the station",
+        "does the station is",
+        "the station does be"
+      ],
+      "correctIndex": 0,
+      "hint": "After 'Could you tell me…', use statement word order.",
+      "explanation": "Indirect questions use normal statement order (subject + verb): 'where the station is', not 'where is the station'.",
+      "audioText": "Could you tell me where the station is?"
+    },
+    {
+      "id": "dg-22",
+      "type": "multiple-choice",
+      "lessonId": "27-reported-speech",
+      "level": "B2",
+      "taskTitle": "Backshift",
+      "instruction": "Choose the correct option to complete the sentence.",
+      "prompt": "He said, \"I am tired.\" → He said that he ___ tired.",
+      "options": [
+        "had",
+        "were",
+        "has been",
+        "was"
+      ],
+      "correctIndex": 3,
+      "hint": "After a past reporting verb, move the tense one step back.",
+      "explanation": "In reported speech after 'said', the Present Simple 'am' usually shifts back to the Past Simple: 'he was tired'.",
+      "audioText": "He said that he was tired."
+    },
+    {
+      "id": "dg-23",
+      "type": "fill-blank",
+      "lessonId": "29-wish-if-only",
+      "level": "B2",
+      "taskTitle": "Wish About the Present",
+      "instruction": "Type the missing words to complete the sentence.",
+      "prompt": "I wish I ___ (know) the answer — then I could help you.",
+      "answers": [
+        "knew"
+      ],
+      "hint": "A wish about the present uses a past form.",
+      "explanation": "To wish that the present were different, we use 'wish + Past Simple': 'I wish I knew'. Russian «жаль, что я не знаю» becomes an affirmative past form in English.",
+      "audioText": "I wish I knew the answer — then I could help you."
+    },
+    {
+      "id": "dg-24",
+      "type": "multiple-choice",
+      "lessonId": "34-linking-words",
+      "level": "B2",
+      "taskTitle": "despite vs although",
+      "instruction": "Choose the correct option to complete the sentence.",
+      "prompt": "___ the rain, we went for a walk.",
+      "options": [
+        "However",
+        "Although",
+        "Despite",
+        "Despite of"
+      ],
+      "correctIndex": 2,
+      "hint": "A noun ('the rain') follows the gap, not a clause.",
+      "explanation": "'Despite' is followed by a noun or -ing form: 'Despite the rain'. 'Although' needs a full clause, 'However' links sentences, and 'despite of' does not exist.",
+      "audioText": "Despite the rain, we went for a walk."
+    }
+  ]
+}

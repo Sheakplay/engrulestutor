@@ -8,14 +8,15 @@
       "prompt": "My brother ___ his own bakery in Portland three years ago.",
       "options": [
         "has opened",
-        "opened",
+        "opens",
         "has been opening",
-        "opens"
+        "opened"
       ],
-      "correctIndex": 1,
+      "correctIndex": 3,
       "hint": "Look at the time marker 'three years ago'—is that time period finished or still open?",
       "explanation": "'Three years ago' marks a specific, finished point in the past, so you MUST use Past Simple ('opened'). Present Perfect ('has opened') cannot be paired with 'ago'.",
-      "audioText": "My brother opened his own bakery in Portland three years ago."
+      "audioText": "My brother opened his own bakery in Portland three years ago.",
+      "ruTrap": "Совершенный вид («открыл») не равен Present Perfect. С указанием прошлого времени (three years ago) — только Past Simple: opened."
     },
     {
       "id": "pspp-2",
@@ -25,14 +26,15 @@
       "prompt": "\"Is Hannah in the office today?\" — \"No, she ___ to Milan for a design fair; she won't be back until Thursday.\"",
       "options": [
         "has been",
-        "has gone",
+        "was going",
         "went",
-        "was going"
+        "has gone"
       ],
-      "correctIndex": 1,
+      "correctIndex": 3,
       "hint": "Hannah is STILL in Milan right now—she hasn't returned yet.",
       "explanation": "Use 'has gone to' when someone went to a place and is STILL there (or on the way). 'Has been to' means they visited and already came back.",
-      "audioText": "Is Hannah in the office today? No, she has gone to Milan for a design fair; she won't be back until Thursday."
+      "audioText": "Is Hannah in the office today? No, she has gone to Milan for a design fair; she won't be back until Thursday.",
+      "ruTrap": "«Она уехала в Милан» (и ещё там) = has gone to Milan; «она была в Милане» (и вернулась) = has been to Milan. Русское «была» соответствует been."
     },
     {
       "id": "pspp-3",
@@ -60,7 +62,8 @@
       ],
       "hint": "Questions starting with 'When...?' ask for a specific finished moment in the past.",
       "explanation": "'When' asks for a definite past time, so it takes Past Simple: 'did you buy' (never 'have you bought').",
-      "audioText": "When did you buy that vintage leather jacket?"
+      "audioText": "When did you buy that vintage leather jacket?",
+      "ruTrap": "«Когда ты купил куртку?» — вопрос с when спрашивает о моменте в прошлом, поэтому When did you buy, а не When have you bought."
     },
     {
       "id": "pspp-5",
@@ -94,7 +97,8 @@
       ],
       "hint": "Question order: Have + subject + ever + V3 + object?",
       "explanation": "Place 'ever' between the subject ('you') and the past participle ('tried') to ask about general life experiences up to now: 'Have you ever tried scuba diving?'",
-      "audioText": "Have you ever tried scuba diving?"
+      "audioText": "Have you ever tried scuba diving?",
+      "ruTrap": "«Ты когда-нибудь пробовал дайвинг?» — по-русски прошедшее время, но жизненный опыт без даты = Present Perfect: Have you ever tried…?"
     },
     {
       "id": "pspp-7",
@@ -133,7 +137,8 @@
       ],
       "hint": "Check the time expression at the end of the sentence: 'last night'.",
       "explanation": "'Last night' is a closed, finished past time, which cannot be used with Present Perfect. Replace 'have watched' with Past Simple 'watched'.",
-      "audioText": "We watched an incredible documentary about volcanoes last night."
+      "audioText": "We watched an incredible documentary about volcanoes last night.",
+      "ruTrap": "«Мы вчера вечером посмотрели документалку» — совершенный вид подталкивает к have watched, но last night = законченное время → watched."
     },
     {
       "id": "pspp-9",
@@ -151,7 +156,8 @@
       ],
       "hint": "When a state started in the past ('since we were twelve') and is still true now, which tense does English require?",
       "explanation": "Unlike many other languages, English does NOT use Present Simple with 'since' or 'for' to express duration up to now. Use Present Perfect: 'have known'.",
-      "audioText": "I have known my best friend Daniel since we were twelve years old."
+      "audioText": "I have known my best friend Daniel since we were twelve years old.",
+      "ruTrap": "«Я знаю Даниэля с двенадцати лет» — по-русски настоящее, а в английском с since нужен Present Perfect: I have known."
     },
     {
       "id": "pspp-10",
@@ -235,7 +241,8 @@
       "correctIndex": 1,
       "hint": "Even with 'right now', mental state verbs like 'understand' cannot take continuous (-ing) forms.",
       "explanation": "'Understand' is a stative verb describing a mental state, so it stays in Present Simple ('don't understand') even when paired with 'right now'. 'Am not understanding' is incorrect in standard English.",
-      "audioText": "Could you explain step three again? I don't understand how this formula works right now."
+      "audioText": "Could you explain step three again? I don't understand how this formula works right now.",
+      "ruTrap": "«Я сейчас не понимаю» — даже со словом «сейчас» understand остаётся глаголом состояния: I don't understand, а не I'm not understanding."
     },
     {
       "id": "psc-2",
@@ -245,14 +252,15 @@
       "prompt": "Why are you staring out the window? — Sorry, I ___ about how to solve this coding bug.",
       "options": [
         "think",
-        "am thinking",
+        "am think",
         "thinks",
-        "am think"
+        "am thinking"
       ],
-      "correctIndex": 1,
+      "correctIndex": 3,
       "hint": "Here 'think about' means actively reflecting or considering right now—not stating a fixed opinion.",
       "explanation": "When 'think' means 'have an opinion', it is stative ('I think this movie is great'). When 'think about' means 'actively consider or reflect', it is dynamic and takes Present Continuous ('am thinking').",
-      "audioText": "Why are you staring out the window? Sorry, I am thinking about how to solve this coding bug."
+      "audioText": "Why are you staring out the window? Sorry, I am thinking about how to solve this coding bug.",
+      "ruTrap": "В русском «думаю» одно, а в английском два смысла: I think (= считаю) и I'm thinking (= обдумываю сейчас). Здесь процесс размышления → am thinking."
     },
     {
       "id": "psc-3",
@@ -353,7 +361,8 @@
       ],
       "hint": "Does 'have' here mean 'own/possess' or 'eat/experience'?",
       "explanation": "When 'have' means possession or ownership ('three rescue dogs and a huge garden'), it is a stative verb and must be in Present Simple ('have'), NOT Present Continuous.",
-      "audioText": "Our neighbors have three rescue dogs and a huge garden."
+      "audioText": "Our neighbors have three rescue dogs and a huge garden.",
+      "ruTrap": "«У соседей три собаки» — русская конструкция «у кого-то есть» переводится через have: Our neighbors have…, и это have в значении владения не ставится в Continuous."
     },
     {
       "id": "psc-9",
@@ -369,7 +378,8 @@
       ],
       "hint": "Asking 'What ... of ...?' asks for someone's opinion, not an active mental process.",
       "explanation": "Asking for an opinion uses stative 'think' in Present Simple: 'What do you think of...?' (Compare with 'What are you thinking about?' for what is currently on someone's mind.)",
-      "audioText": "What do you think of the new coffee shop across the street?"
+      "audioText": "What do you think of the new coffee shop across the street?",
+      "ruTrap": "«Что ты думаешь о новом кафе?» — вопрос о мнении: What do you think of…, а не What are you thinking of."
     },
     {
       "id": "psc-10",
