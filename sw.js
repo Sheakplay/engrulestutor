@@ -6,21 +6,21 @@
  * Fetch: same-origin GET → stale-while-revalidate (instant from cache,
  * refreshed in the background). Bump CACHE_VERSION on every release.
  */
-const CACHE_VERSION = 'ega-v9';
+const CACHE_VERSION = 'ega-v10';
 
 const SHELL = [
   './',
   './index.html',
   './manifest.webmanifest',
-  './css/styles.css?v=9',
-  './css/widgets.css?v=9',
-  './js/markdown.js?v=9',
-  './js/speech.js?v=9',
-  './js/irregular-verbs.js?v=9',
-  './js/exercises.js?v=9',
-  './js/features.js?v=9',
-  './js/views.js?v=9',
-  './js/app.js?v=9',
+  './css/styles.css?v=10',
+  './css/widgets.css?v=10',
+  './js/markdown.js?v=10',
+  './js/speech.js?v=10',
+  './js/irregular-verbs.js?v=10',
+  './js/exercises.js?v=10',
+  './js/features.js?v=10',
+  './js/views.js?v=10',
+  './js/app.js?v=10',
   './data/curriculum.json',
   './icons/icon.svg',
   './icons/icon-192.png',

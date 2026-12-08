@@ -540,6 +540,8 @@ input:focus-visible,
    ========================================================================== */
 .workspace {
   height: calc(100vh - var(--topbar-h));
+  /* Mobile browsers: 100vh ignores the URL bar and hides the bottom Action Bar. dvh = the actually visible height. */
+  height: calc(100dvh - var(--topbar-h));
   display: flex;
   flex-direction: row;
   position: relative;
@@ -2047,6 +2049,8 @@ input:focus-visible,
    ========================================================================== */
 .action-bar {
   padding: 10px 18px;
+  /* Keep buttons above the Android gesture bar / iPhone home indicator */
+  padding-bottom: calc(10px + env(safe-area-inset-bottom, 0px));
   background: var(--bg-rail);
   border-top: 1px solid var(--border);
   display: flex;
